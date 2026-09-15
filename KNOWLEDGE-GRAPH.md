@@ -46,9 +46,13 @@ to absorb 30–50 topics by adding categories and coordinates, not new code.
    connector curves), connection cards with the relationship sentences,
    learning-path steppers, and a CTA to /map/.
 
-3. **Home page** (`_layouts/home.html`) — hero CTA leads with the map; a
-   static "One living map of computing" section lists all exhibits grouped
-   by category (styles in `assets/css/jekyll-theme-chirpy.scss`, `.tmap-*`).
+3. **Home page** (`_layouts/home.html`) — the hero leads with the map; a
+   static cross-section shows four selected relationships (CPU–GPU, OS–Cloud,
+   Internet–Cryptography, ML–LLM), followed by three featured exhibits.
+   The cross-section is not a prerequisite chain or a complete topic registry.
+   Styles live in the Home/About-only `assets/css/editorial.css`; the full
+   collection and learning paths remain on `/map/`. Keep these selected pairs
+   consistent with `EDGES` when changing the graph.
 
 ## Design language
 
@@ -65,8 +69,8 @@ journey that follows one prompt end-to-end and links *into* the foundational
 exhibits rather than repeating them. Mechanically it is a normal topic entry
 plus `capstone: true` and `cat: 'capstone'` (category color `#F8FAFC`):
 `map.js` renders capstones as larger **hexagonal** nodes with a glow
-(`.tm-node-capstone`), and the static index/home mirrors use
-`.tm-card-capstone` / a Capstone group. The page itself
+(`.tm-node-capstone`), and the map's static index uses
+`.tm-card-capstone`. The page itself
 (`_tabs/chatgpt.html`, `assets/css/chatgpt.css`, `assets/js/chatgpt.js`,
 `.cg-*` classes) also renders a mini constellation of the shared graph that
 illuminates node-by-node as chapters are read (session-local, separate from

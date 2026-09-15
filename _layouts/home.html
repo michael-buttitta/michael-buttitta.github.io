@@ -4,97 +4,131 @@ layout: default
 
 {% include lang.html %}
 
-<!-- ============================================================
-  Hero block — shown above the post list on the home/index page.
-  Edit the placeholder text in the sections marked OWNER-EDIT.
-  Source reference: https://github.com/cotes2020/jekyll-theme-chirpy/blob/v7.5.0/_layouts/home.html
-============================================================ -->
-
 <section class="hero-section" aria-label="Introduction">
   <h1 class="hero-name">Michael Buttitta</h1>
-
-  <!-- OWNER-EDIT: one-line positioning tagline (shows in teal under your name) -->
   <p class="hero-tagline">Strategic Finance @ Crypto Startup | ex-GitHub, ex-Microsoft</p>
-
-  <!-- OWNER-EDIT: one-sentence value proposition (keep under ~120 chars) -->
   <p class="hero-positioning">Trying to understand the world's most impactful technology</p>
-
   <div class="hero-ctas">
-    <a href="{{ '/map/' | relative_url }}" class="hero-cta-primary">Explore the Technology Map</a>
-    <a href="{{ '/about/' | relative_url }}" class="hero-cta-secondary">About me</a>
-    <!-- Consulting CTA removed while /consulting/ is published: false — restoring the
-         tab means restoring this button too (html-proofer fails on a dead link). -->
-
+    <a href="{{ '/map/' | relative_url }}" class="editorial-link">Explore the Technology Map <span aria-hidden="true">↗</span></a>
+    <a href="{{ '/about/' | relative_url }}" class="editorial-link">About me <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
-<!-- ============================================================
-  Technology Map feature — the site's central navigation experience.
-  The map page (/map/) renders the full interactive knowledge graph;
-  this section is a hand-curated teaser (static HTML: no JS required,
-  html-proofer-visible links). Topic list mirrors assets/js/knowledge-graph.js.
+<section class="personal-lens" aria-labelledby="lens-title">
+  <h2 id="lens-title">What I'm thinking about</h2>
+  <dl class="lens-notes">
+    <div>
+      <dt>Exploring</dt>
+      <dd>AI and crypto, starting from the ground up.</dd>
+    </div>
+    <div>
+      <dt>Professional lens</dt>
+      <dd>The overlap between finance and technology. AI GTM strategy, economics, and pricing.</dd>
+    </div>
+    <div>
+      <dt>Beyond the site</dt>
+      <dd><a href="https://michael-buttitta.github.io/league-war-room/">League War Room</a> — a fantasy football draft-order lottery, run as a live reveal show.</dd>
+    </div>
+  </dl>
+</section>
 
-  The exhibit count is derived, not written: every exhibit uses `layout: gpu`, and
-  /map/ is the only non-exhibit that does. Adding a fourteenth exhibit updates the
-  sentence with no edit here.
-============================================================ -->
 {% assign exhibit_tabs = site.tabs | where: 'layout', 'gpu' | where_exp: 't', 't.url != "/map/"' %}
-<section class="tmap-feature" aria-label="The Technology Map">
-  <div class="tmap-feature-head">
-    <p class="tmap-kicker">Interactive exhibits</p>
-    <h2 class="tmap-title">One living map of computing</h2>
-    <p class="tmap-sub">
-      {{ exhibit_tabs.size }} interactive exhibits, one connected system — every topic links to
-      the ideas it's built on and the ones it unlocks.
-    </p>
+<section class="stack-section" aria-labelledby="stack-title">
+  <div class="editorial-section-head">
+    <h2 id="stack-title">A section through the stack</h2>
+    <p>From silicon to systems, networks, trust, and intelligence.</p>
+  </div>
+  <!--
+  Static, deliberately selected relationships from knowledge-graph.js:
+  cpu—gpu, os—cloud, internet—cryptography, machine-learning—llm.
+  This is a cross-section, not a prerequisite chain or a second topic registry.
+  All links and relationship labels work without JavaScript or motion.
+  -->
+  <figure class="stack-drawing">
+    <ol class="stack-strata">
+      <li class="stack-stratum stack-hardware">
+        <div class="stack-layer"><span class="stack-number" aria-hidden="true">01</span>Silicon</div>
+        <div class="stack-pair">
+          <a href="{{ '/cpu/' | relative_url }}">CPU</a>
+          <span class="stack-relation">directs parallel work</span>
+          <a href="{{ '/gpu/' | relative_url }}">GPU</a>
+        </div>
+      </li>
+      <li class="stack-stratum stack-systems">
+        <div class="stack-layer"><span class="stack-number" aria-hidden="true">02</span>Systems</div>
+        <div class="stack-pair">
+          <a href="{{ '/operating-systems/' | relative_url }}">Operating systems</a>
+          <span class="stack-relation">virtual machines &amp; containers</span>
+          <a href="{{ '/cloud/' | relative_url }}">Cloud</a>
+        </div>
+      </li>
+      <li class="stack-stratum stack-trust">
+        <div class="stack-layer"><span class="stack-number" aria-hidden="true">03</span>Networks &amp; trust</div>
+        <div class="stack-pair">
+          <a href="{{ '/internet/' | relative_url }}">Internet</a>
+          <span class="stack-relation">connections secured by TLS</span>
+          <a href="{{ '/cryptography/' | relative_url }}">Cryptography</a>
+        </div>
+      </li>
+      <li class="stack-stratum stack-intelligence">
+        <div class="stack-layer"><span class="stack-number" aria-hidden="true">04</span>Intelligence</div>
+        <div class="stack-pair">
+          <a href="{{ '/machine-learning/' | relative_url }}">Machine learning</a>
+          <span class="stack-relation">training scaled to text</span>
+          <a href="{{ '/llm/' | relative_url }}">Language models</a>
+        </div>
+      </li>
+    </ol>
+    <figcaption>Selected relationships from the Technology Map. Each line names what connects two exhibits.</figcaption>
+  </figure>
+  <p class="collection-link"><a href="{{ '/map/' | relative_url }}">All {{ exhibit_tabs.size }} exhibits &amp; learning paths <span aria-hidden="true">↗</span></a></p>
+</section>
+
+<section class="selected-exhibits" aria-labelledby="exhibits-title">
+  <div class="editorial-section-head">
+    <h2 id="exhibits-title">Three places to look closer</h2>
+    <p>Instructions, trust, and prediction. Real computation you can inspect.</p>
   </div>
 
-  <!-- Static "start here" — /cpu/ has no prerequisites in knowledge-graph.js and is
-       step 1 of two of the three learning paths. Works without JavaScript. -->
-  <p class="tmap-start"
-     style="margin: 0 0 1.35rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-color);">
-    New here? Start with
-    <a href="{{ '/cpu/' | relative_url }}" style="color: #2DD4BF; font-weight: 700;">Inside a CPU</a>
-    — it assumes nothing, and two of the map's three learning paths start there.
-  </p>
+  <article class="exhibit-feature feature-cpu" aria-labelledby="feature-cpu-title">
+    <div class="feature-copy">
+      <h3 id="feature-cpu-title"><a href="{{ '/cpu/' | relative_url }}">Inside a CPU <span aria-hidden="true">↗</span></a></h3>
+      <p>Follow an instruction from raw bytes through fetch, decode, and execute.</p>
+      <p class="feature-proof"><strong>In the exhibit</strong> Real x86-64 instruction encodings and a CPI model that recalculates as you change the CPU design.</p>
+    </div>
+    <figure class="feature-preview instruction-preview">
+      <div class="instruction-bytes" aria-label="Instruction bytes: 48, 01, D8 in hexadecimal"><span>48</span><span>01</span><span>D8</span></div>
+      <p class="instruction-decode"><code>add rax, rbx</code></p>
+      <p class="instruction-result"><code>RAX ← RAX + RBX</code></p>
+      <figcaption>One real encoding from the exhibit's fetch–decode–execute walkthrough.</figcaption>
+    </figure>
+  </article>
 
-  <div class="tmap-groups">
-    <div class="tmap-group" style="--cat: #2DD4BF">
-      <span class="tmap-group-name">Hardware</span>
-      <a href="{{ '/cpu/' | relative_url }}">CPU</a>
-      <a href="{{ '/memory/' | relative_url }}">Memory</a>
-      <a href="{{ '/gpu/' | relative_url }}">GPU</a>
+  <article class="exhibit-feature feature-bitcoin" aria-labelledby="feature-bitcoin-title">
+    <div class="feature-copy">
+      <h3 id="feature-bitcoin-title"><a href="{{ '/bitcoin/' | relative_url }}">Understanding Bitcoin <span aria-hidden="true">↗</span></a></h3>
+      <p>Generate keys, sign a message, and see what makes a transaction verifiable.</p>
+      <p class="feature-proof"><strong>In the exhibit</strong> SHA-256, RIPEMD-160, and secp256k1 signatures run in the browser.</p>
     </div>
-    <div class="tmap-group" style="--cat: #A78BFA">
-      <span class="tmap-group-name">Systems</span>
-      <a href="{{ '/operating-systems/' | relative_url }}">Operating Systems</a>
-      <a href="{{ '/cloud/' | relative_url }}">Cloud</a>
-    </div>
-    <div class="tmap-group" style="--cat: #38BDF8">
-      <span class="tmap-group-name">Networks</span>
-      <a href="{{ '/internet/' | relative_url }}">Internet</a>
-    </div>
-    <div class="tmap-group" style="--cat: #FBBF24">
-      <span class="tmap-group-name">Security &amp; Trust</span>
-      <a href="{{ '/cryptography/' | relative_url }}">Cryptography</a>
-      <a href="{{ '/blockchain/' | relative_url }}">Blockchain</a>
-      <a href="{{ '/bitcoin/' | relative_url }}">Bitcoin</a>
-    </div>
-    <div class="tmap-group" style="--cat: #FB7185">
-      <span class="tmap-group-name">Intelligence</span>
-      <a href="{{ '/ai/' | relative_url }}">AI</a>
-      <a href="{{ '/machine-learning/' | relative_url }}">Machine Learning</a>
-      <a href="{{ '/llm/' | relative_url }}">Large Language Models</a>
-    </div>
-    <div class="tmap-group" style="--cat: #F8FAFC">
-      <span class="tmap-group-name">Capstone</span>
-      <a href="{{ '/chatgpt/' | relative_url }}">How ChatGPT Works</a>
-    </div>
-  </div>
+    <figure class="feature-preview key-preview">
+      <div class="key-derivation"><code>private key = 1</code><span aria-hidden="true">↓</span><span>secp256k1 public key</span><span aria-hidden="true">↓</span><span>hashes + Base58Check</span></div>
+      <code class="key-address">1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH</code>
+      <figcaption>A reproducible P2PKH address test vector. Public example key; never use it for funds.</figcaption>
+    </figure>
+  </article>
 
-  <a class="tmap-cta" href="{{ '/map/' | relative_url }}">
-    See how it all connects &rarr;
-  </a>
+  <article class="exhibit-feature feature-llm" aria-labelledby="feature-llm-title">
+    <div class="feature-copy">
+      <h3 id="feature-llm-title"><a href="{{ '/llm/' | relative_url }}">Large Language Models <span aria-hidden="true">↗</span></a></h3>
+      <p>Tokenize your own text and inspect a transformer, matrix by matrix.</p>
+      <p class="feature-proof"><strong>In the exhibit</strong> A real BPE tokenizer and a forward pass through a tiny, deliberately untrained transformer.</p>
+    </div>
+    <figure class="feature-preview attention-preview">
+      <div class="attention-inputs"><span>Q<span>queries</span></span><span>K<span>keys</span></span><span>V<span>values</span></span></div>
+      <p class="attention-formula" aria-label="Attention equals softmax of Q times K transpose divided by the square root of d k, times V"><code>softmax(QKᵀ / √dₖ) V</code></p>
+      <figcaption>Scaled dot-product attention. The exhibit computes the scores, weights, and output.</figcaption>
+    </figure>
+  </article>
 </section>
 
 {% assign all_pinned = site.posts | where: 'pin', 'true' %}
@@ -140,7 +174,7 @@ layout: default
 {% endif %}
 
 {% if posts.size > 0 %}
-  <h2 style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted-color);margin-bottom:1.25rem;">Recent writing</h2>
+  <h2 class="recent-writing-title">Recent writing</h2>
 
   <div id="post-list" class="flex-grow-1 px-xl-1">
     {% for post in posts %}
@@ -231,10 +265,6 @@ layout: default
   </div>
   <!-- #post-list -->
 
-{% else %}
-  <div class="no-posts-message">
-    <p>Writing coming soon — check back shortly.</p>
-  </div>
 {% endif %}
 
 {% if paginator.total_pages > 1 %}

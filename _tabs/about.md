@@ -69,18 +69,6 @@ learning paths through them. A few to start with:
 
 ---
 
-## Focus areas
-
-*Coming soon.*
-
----
-
-## Interests
-
-*Coming soon.*
-
----
-
 ## Get in touch
 
 → Reach me directly at [michaelbuttitta52@gmail.com](mailto:michaelbuttitta52@gmail.com).

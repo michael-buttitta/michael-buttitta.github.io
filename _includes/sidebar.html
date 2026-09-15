@@ -1,60 +1,21 @@
 <!-- The Side Bar -->
 <!-- Override of Chirpy v7.5 sidebar.html
      Source: https://github.com/cotes2020/jekyll-theme-chirpy/blob/v7.5.0/_includes/sidebar.html
-     Change 1: filter site.tabs by published != false so tabs with `published: false`
-             are hidden from the sidebar nav (they still build as pages if output:true,
-             but published:false prevents output AND hides from nav).
-     Change 2: emit one divider <li> before the first exhibit tab, separating the site
-             tabs (About, Technology Map) from the thirteen exhibits. Keyed off the
-             first `layout: gpu` tab that is not /map/ (which shares that layout).
-             Styled by `.nav-divider` in assets/css/jekyll-theme-chirpy.scss. -->
+     Changes: use the shared three-link primary navigation, omit the initials avatar
+     and empty subtitle, use a normal mailto link, and hide RSS
+     until there are posts. The contact loop and theme-mode hook remain intact. -->
 
 <aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
   <header class="profile-wrapper">
-    <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
-      {%- if site.avatar != empty and site.avatar -%}
-        {%- capture avatar_url -%}
-          {% include media-url.html src=site.avatar %}
-        {%- endcapture -%}
-        <img src="{{- avatar_url -}}" width="112" height="112" alt="avatar" onerror="this.style.display='none'">
-      {%- endif -%}
-    </a>
-
     <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
+    {% if site.tagline and site.tagline != empty %}
+      <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
+    {% endif %}
   </header>
   <!-- .profile-wrapper -->
 
-  <nav class="flex-column flex-grow-1 w-100 ps-0">
-    <ul class="nav">
-      <!-- home -->
-      <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
-        <a href="{{ '/' | relative_url }}" class="nav-link">
-          <i class="fa-fw fas fa-home"></i>
-          <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
-        </a>
-      </li>
-      <!-- the real tabs (published: false tabs are excluded from nav) -->
-      {% assign exhibits_started = false %}
-      {% for tab in site.tabs %}
-        {% if tab.published == false %}
-          {% continue %}
-        {% endif %}
-        {% if exhibits_started == false and tab.layout == 'gpu' and tab.url != '/map/' %}
-          {% assign exhibits_started = true %}
-          <li class="nav-divider" aria-hidden="true"></li>
-        {% endif %}
-        <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
-          <a href="{{ tab.url | relative_url }}" class="nav-link">
-            <i class="fa-fw {{ tab.icon }}"></i>
-            {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
-
-            <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
-          </a>
-        </li>
-        <!-- .nav-item -->
-      {% endfor %}
-    </ul>
+  <nav class="flex-column w-100 ps-0" aria-label="Primary">
+    {% include primary-nav.html %}
   </nav>
 
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
@@ -83,11 +44,11 @@
           {%- unless site.social.email -%}
             {%- continue -%}
           {%- endunless -%}
-          {%- assign email = site.social.email | split: '@' -%}
           {%- capture url -%}
-            javascript:location.href = 'mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@')
+            mailto:{{ site.social.email }}
           {%- endcapture -%}
         {% when 'rss' %}
+          {% if site.posts.size == 0 %}{% continue %}{% endif %}
           {% assign url = '/feed.xml' | relative_url %}
         {% else %}
           {% assign url = entry.url %}

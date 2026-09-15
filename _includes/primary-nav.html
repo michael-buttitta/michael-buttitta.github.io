@@ -1,0 +1,17 @@
+{% comment %}Shared by the desktop sidebar and the always-visible mobile navigation.{% endcomment %}
+<ul class="nav">
+  <li class="nav-item{% if page.layout == 'home' %} active{% endif %}">
+    <a href="{{ '/' | relative_url }}" class="nav-link"{% if page.layout == 'home' %} aria-current="page"{% endif %}>Home</a>
+  </li>
+  {% for tab in site.tabs %}
+    {% if tab.published == false %}{% continue %}{% endif %}
+    {% unless tab.url == '/about/' or tab.url == '/map/' %}{% continue %}{% endunless %}
+    {% assign in_collection = false %}
+    {% if tab.url == '/map/' and page.layout == 'gpu' %}{% assign in_collection = true %}{% endif %}
+    <li class="nav-item{% if tab.url == page.url or in_collection %} active{% endif %}">
+      <a href="{{ tab.url | relative_url }}" class="nav-link"{% if tab.url == page.url %} aria-current="page"{% elsif in_collection %} aria-current="location"{% endif %}>
+        {% if tab.url == '/about/' %}About{% else %}Technology Map{% endif %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

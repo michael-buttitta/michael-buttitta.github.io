@@ -457,12 +457,14 @@ function buildPage(urlPath, route) {
     const exhibits = [...ROUTES.values()].filter(r => r.mode === 'rich').length - 1;
     const authored = resolveLiquidForDisplay(marked.body, exhibits);
 
-    /* Everything after the Technology Map section — the post list or the
-       "Writing coming soon" empty state — comes from the deployed page. */
+    /* Keep actual deployed writing, independent of the home feature markup.
+       Older cached shells include an empty-state message; never bring it back. */
     const deployedMain = shell.slice(mainGt + 1, mainClose);
-    const cta = deployedMain.indexOf('tmap-cta');
-    const secEnd = cta === -1 ? -1 : deployedMain.indexOf('</section>', cta);
-    inner = authored + (secEnd === -1 ? '' : deployedMain.slice(secEnd + '</section>'.length));
+    const postList = deployedMain.indexOf('id="post-list"');
+    const writingHeading = postList === -1 ? -1 : deployedMain.lastIndexOf('<h2', postList);
+    const writingStart = writingHeading === -1 && postList !== -1
+      ? deployedMain.lastIndexOf('<div', postList) : writingHeading;
+    inner = authored + (writingStart === -1 ? '' : deployedMain.slice(writingStart));
     count = marked.count;
   } else if (route.mode === 'md') {
     const { bodyStart } = splitFrontMatter(src);

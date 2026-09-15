@@ -9,6 +9,7 @@ layout: compress
        - <main> spans col-12 (no right panel aside) for a full-width canvas
        - tail/footer also col-12 so the footer aligns with the content
        - page-declared `extra_js` scripts are loaded at the end of <body>
+       - a skip link targets the focusable main content region
      Everything else (head, sidebar, topbar, search, PWA, back-to-top) is kept
      identical so the page behaves like any other page on the site. -->
 
@@ -26,6 +27,7 @@ layout: compress
   {% include head.html lang=lang %}
 
   <body>
+    <a class="site-skip-link" href="#main-content">Skip to content</a>
     {% include sidebar.html lang=lang %}
 
     <div id="main-wrapper" class="d-flex justify-content-center">
@@ -33,7 +35,7 @@ layout: compress
         {% include topbar.html lang=lang %}
 
         <div class="row flex-grow-1">
-          <main aria-label="Main Content" class="col-12 px-md-4">
+          <main id="main-content" tabindex="-1" aria-label="Main Content" class="col-12 px-md-4">
             {{ content }}
           </main>
         </div>
