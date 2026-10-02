@@ -16,34 +16,21 @@ now work in strategic finance at a crypto startup.
 
 ## Background & experience
 
-I've always gravitated toward the overlap between finance and technology. At UNC, that meant
-splitting my time between Kenan-Flagler and the CS department. After graduating, I joined
-Microsoft's finance rotation program, which dropped me into four very different seats in two
-years: supply chain, sales, the CEE regional HQ in Prague, and Azure cloud finance.
+I have always gravitated toward the overlap between finance and technology. At UNC, that meant splitting my time between Kenan-Flagler and the CS department. After graduating, I joined Microsoft's finance rotation program, which put me in four very different roles in two years: supply chain, central sales finance, the CEE regional HQ in Prague (highly recommend traveling abroad for work), and Azure cloud finance.
 
-After the program, I worked on Azure for Operators — at the time a brand-new push into
-telecom cloud — and then moved to GitHub.
+After the program, I worked on Azure for Operators — at the time a brand-new push into telecom cloud. From there, I was recruited internally to join GitHub's Strategic Finance team.
 
-The GitHub role is the one that reshaped how I think. Focused mainly on GitHub Copilot, pricing a nascent AI product forces
-you to answer, in dollars, questions the industry usually debates in abstractions: how to
-allocate GPUs, [what inference actually costs](/llm/),
-[how usage shifts across models](/machine-learning/), and how margins behave when the
-underlying model changes every month. It also meant working directly with OpenAI and
-Anthropic on capacity, and keeping a close eye on what Cursor, Lovable, and the rest of the
-ecosystem were building.
+The GitHub role is the one that reshaped how I think. I started off covering GitHub's self-service customers — those who sign up directly through GitHub's website. As the team changed, I took on the sales-assisted business as well and became the finance lead covering all GitHub revenue. As the business shifted and Satya Nadella put more emphasis on GitHub Copilot, I focused mainly on helping Microsoft compete in the agentic coding space.
 
-Now I'm on the FP&A and strategic finance team at a crypto startup — finally working in the
-other space I've been drawn to for years.
+Pricing a nascent AI product means balancing the financials with pricing that can win share. It forces you to get specific about how to allocate GPUs, [what inference actually costs](/llm/), [how usage shifts across models](/machine-learning/), and how margins behave when the underlying model changes every month. It also meant working directly with OpenAI and Anthropic on capacity, and keeping a close eye on what Cursor, Lovable, and the rest of the ecosystem were building — and how they were pricing it.
+
+Now I am on the FP&A and strategic finance team at a crypto startup, finally working in the other space I have been drawn to for years.
 
 ---
 
 ## What I've built
 
-Most of the projects so far are the interactive exhibits on this site as I have attempted to learn and document — each one a walkthrough of
-how a single piece of computing actually works, from a CPU up to a language model. None of
-them are animations of the idea: every exhibit runs at least one genuine algorithm live in
-the browser, from SHA-256 and secp256k1 signatures to gradient descent and a transformer
-forward pass.
+Most of what I have built so far is the collection of interactive exhibits on this site — my way of learning and documenting how computing actually works, from a CPU up to a language model. Every exhibit runs at least one genuine algorithm live in the browser, from SHA-256 and secp256k1 signatures to gradient descent and a transformer forward pass. I have always been a visual learner and hope these help others as well.
 
 The **[Technology Map](/map/)** is the way in — it connects every exhibit and lays out
 learning paths through them. A few to start with:
