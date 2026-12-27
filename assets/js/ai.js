@@ -12,7 +12,7 @@
 
    Honesty notes: the pathfinding demo, the perceptron classifier, and the
    Q-learning gridworld are real implementations of the real algorithms —
-   small, but genuinely computing. The hero scene, hype curve, deep-network
+   small, but genuinely computing. The hype curve, deep-network
    animation, Markov text toy, and diffusion slider are honest cartoons built
    to teach concepts; the captions in the HTML say so where it matters.
    ============================================================================ */
@@ -46,13 +46,7 @@
      Shared canvas / animation utilities
      ========================================================================== */
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d', free: '#273449'
-  };
+  var C = window.exhibitColors;
 
   /* Fit a canvas's backing store to its CSS box (devicePixelRatio-aware).
      Guards against zero-size layout while the page is hidden/prerendered. */
@@ -189,180 +183,6 @@
       var el = document.getElementById(id);
       if (el) { io.observe(el); }
     });
-  }
-
-  /* ==========================================================================
-     HERO — one set of nodes morphing through three eras of AI:
-     a logic-circuit grid, a search tree, and a layered neural network.
-     ========================================================================== */
-
-  function initHero() {
-    var canvas = $('#ai-hero-canvas');
-    if (!canvas) { return; }
-    var refit = null; /* set below once a draw function exists */
-    var cv = setupCanvas(canvas, function () { if (refit) { refit(); } });
-    var ctx = cv.ctx, st = cv.state;
-    var rng = makeRng(19560718);
-
-    var N = 24;
-    var i, j;
-
-    /* Each era assigns every node a position in unit space (x,y in 0..1)
-       plus an alpha (some nodes sit out an era), and an edge list. */
-    function circuitLayout() {
-      var pos = [], edges = [];
-      var cols = 6, rows = 4;
-      for (i = 0; i < N; i++) {
-        var cx = i % cols, cy = Math.floor(i / cols);
-        pos.push({ x: 0.14 + (cx / (cols - 1)) * 0.72, y: 0.16 + (cy / (rows - 1)) * 0.68, a: 1 });
-      }
-      for (i = 0; i < N; i++) {
-        if (i % cols < cols - 1) { edges.push([i, i + 1]); }
-        if (Math.floor(i / cols) < rows - 1 && (i % 3 === 0)) { edges.push([i, i + cols]); }
-      }
-      return { pos: pos, edges: edges, square: true };
-    }
-
-    function treeLayout() {
-      var pos = [], edges = [];
-      /* binary tree with 15 nodes; the other 9 fade out */
-      var depth, idx = 0, levels = 4;
-      for (depth = 0; depth < levels; depth++) {
-        var count = Math.pow(2, depth);
-        for (j = 0; j < count; j++) {
-          pos[idx] = {
-            x: (j + 0.5) / count * 0.84 + 0.08,
-            y: 0.14 + (depth / (levels - 1)) * 0.7,
-            a: 1
-          };
-          if (idx > 0) { edges.push([Math.floor((idx - 1) / 2), idx]); }
-          idx++;
-        }
-      }
-      for (; idx < N; idx++) {
-        pos[idx] = { x: 0.5 + (rng() - 0.5) * 0.7, y: 1.15, a: 0 };
-      }
-      return { pos: pos, edges: edges, square: false };
-    }
-
-    function netLayout() {
-      var pos = [], edges = [];
-      var layers = [5, 7, 7, 5];
-      var lx = [0.14, 0.38, 0.62, 0.86];
-      var idx = 0, L, start = [];
-      for (L = 0; L < layers.length; L++) {
-        start.push(idx);
-        for (j = 0; j < layers[L]; j++) {
-          pos[idx] = { x: lx[L], y: 0.5 + (j - (layers[L] - 1) / 2) * (0.72 / layers[L]), a: 1 };
-          idx++;
-        }
-      }
-      for (L = 0; L < layers.length - 1; L++) {
-        for (i = 0; i < layers[L]; i++) {
-          for (j = 0; j < layers[L + 1]; j++) {
-            if ((i + j * 3) % 3 !== 1) { edges.push([start[L] + i, start[L + 1] + j]); }
-          }
-        }
-      }
-      return { pos: pos, edges: edges, square: false };
-    }
-
-    var eras = [circuitLayout(), treeLayout(), netLayout()];
-    var labels = ['1950s — logic', '1970s — search', 'today — learning'];
-    var HOLD = 3800, FADE = 1600, ERA = HOLD + FADE;
-    var wob = [];
-    for (i = 0; i < N; i++) { wob.push({ p: rng() * Math.PI * 2, s: 0.5 + rng() * 0.8 }); }
-    var pulses = [];
-    for (i = 0; i < 7; i++) { pulses.push({ e: 0, p: rng(), v: 0.00012 + rng() * 0.00018 }); }
-
-    function nodeXY(era, k, t) {
-      var p = eras[era].pos[k];
-      var wx = Math.sin(t * 0.00045 * wob[k].s + wob[k].p) * 0.008;
-      var wy = Math.cos(t * 0.0005 * wob[k].s + wob[k].p) * 0.008;
-      return { x: (p.x + wx) * st.w, y: (p.y + wy) * st.h, a: p.a };
-    }
-
-    function drawEra(era, alpha, t) {
-      if (alpha <= 0.01) { return; }
-      var lay = eras[era];
-      ctx.globalAlpha = alpha * 0.5;
-      ctx.strokeStyle = C.lineStrong;
-      ctx.lineWidth = 1;
-      lay.edges.forEach(function (e) {
-        var a = nodeXY(era, e[0], t), b = nodeXY(era, e[1], t);
-        if (a.a === 0 || b.a === 0) { return; }
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      });
-      /* pulses travel along a few edges of the visible era */
-      ctx.globalAlpha = alpha;
-      pulses.forEach(function (pu, k) {
-        var e = lay.edges[(k * 5 + era * 3) % lay.edges.length];
-        var a = nodeXY(era, e[0], t), b = nodeXY(era, e[1], t);
-        if (a.a === 0 || b.a === 0) { return; }
-        var pp = (pu.p + t * pu.v) % 1;
-        ctx.beginPath();
-        ctx.arc(a.x + (b.x - a.x) * pp, a.y + (b.y - a.y) * pp, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = C.teal;
-        ctx.fill();
-      });
-      for (var k = 0; k < N; k++) {
-        var p = nodeXY(era, k, t);
-        if (p.a === 0) { continue; }
-        ctx.globalAlpha = alpha * 0.95;
-        if (lay.square) {
-          ctx.fillStyle = C.free;
-          ctx.strokeStyle = 'rgba(45, 212, 191, 0.55)';
-          ctx.lineWidth = 1.2;
-          ctx.fillRect(p.x - 5, p.y - 5, 10, 10);
-          ctx.strokeRect(p.x - 5, p.y - 5, 10, 10);
-        } else {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
-          ctx.fillStyle = C.free;
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(45, 212, 191, 0.55)';
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = alpha * 0.8;
-      ctx.font = '600 11px Inter, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'bottom';
-      ctx.fillStyle = C.faint;
-      ctx.fillText(labels[era], st.w - 18, st.h - 14);
-      ctx.globalAlpha = 1;
-    }
-
-    function draw(t) {
-      if (st.w < 60 || st.h < 60) { return; }
-      ctx.clearRect(0, 0, st.w, st.h);
-      var cyc = t % (ERA * 3);
-      var era = Math.floor(cyc / ERA);
-      var inEra = cyc % ERA;
-      var next = (era + 1) % 3;
-      var mix = inEra < HOLD ? 0 : easeInOut((inEra - HOLD) / FADE);
-      drawEra(era, 1 - mix, t);
-      drawEra(next, mix, t);
-    }
-
-    if (reduced()) {
-      /* single static frame of the modern era */
-      var drawStatic = function () {
-        if (st.w < 60 || st.h < 60) { return; }
-        ctx.clearRect(0, 0, st.w, st.h);
-        drawEra(2, 1, 0);
-      };
-      refit = drawStatic;
-      drawStatic();
-      onScreen(canvas, drawStatic);
-      return;
-    }
-    var loop = makeLoop(function (t) { draw(t); });
-    onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
   }
 
   /* ==========================================================================
@@ -557,7 +377,7 @@
         WINTERS.forEach(function (w) {
           ctx.fillStyle = 'rgba(2, 132, 199, 0.08)';
           ctx.fillRect(xOf(w[0]), 12, xOf(w[1]) - xOf(w[0]), st.h - 44);
-          ctx.font = '600 10px Inter, sans-serif';
+          ctx.font = '600 10px "IBM Plex Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillStyle = 'rgba(125, 211, 252, 0.6)';
           ctx.fillText('AI winter', (xOf(w[0]) + xOf(w[1])) / 2, 24);
@@ -570,7 +390,7 @@
         ctx.moveTo(40, st.h - 32);
         ctx.lineTo(st.w - 14, st.h - 32);
         ctx.stroke();
-        ctx.font = '600 10px Inter, sans-serif';
+        ctx.font = '600 10px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = C.faint;
         ctx.textAlign = 'center';
         [1950, 1970, 1990, 2010, 2025].forEach(function (yr) {
@@ -615,7 +435,7 @@
           ctx.arc(mx, my, 5, 0, Math.PI * 2);
           ctx.fillStyle = C.amber;
           ctx.fill();
-          ctx.font = '700 11px Inter, sans-serif';
+          ctx.font = '700 11px "IBM Plex Sans", sans-serif';
           ctx.textAlign = mx > st.w - 80 ? 'right' : 'left';
           ctx.fillStyle = C.strong;
           ctx.fillText(String(marker), mx + (mx > st.w - 80 ? -10 : 10), my - 8);
@@ -1066,7 +886,7 @@
       }
       drawCell(START.x, START.y, C.sky, 1);
       drawCell(GOAL.x, GOAL.y, C.amber, 1);
-      ctx.font = '700 10px Inter, sans-serif';
+      ctx.font = '700 10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = C.faint;
       ctx.fillText('start', g.ox + START.x * g.s, g.oy + START.y * g.s - 4);
@@ -1323,7 +1143,7 @@
       ctx.lineTo(padL, st.h - padB);
       ctx.lineTo(st.w - padR, st.h - padB);
       ctx.stroke();
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = C.faint;
       ctx.textAlign = 'center';
       ctx.fillText('weight (kg) →', (padL + st.w - padR) / 2, st.h - 12);
@@ -1374,7 +1194,7 @@
       });
 
       /* legend */
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = C.sky;
       ctx.fillText('● cats', st.w - 106, padT + 12);
@@ -1589,7 +1409,7 @@
           ctx.fillRect(g.left + i * cell + 1, imgY + j * cell + 1, cell - 2, cell - 2);
         }
       }
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = C.muted;
       ctx.fillText('input: ' + pat.name, g.left + g.imgS / 2, imgY + g.imgS + 18);
@@ -1652,7 +1472,7 @@
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
-        ctx.font = '600 11px Inter, sans-serif';
+        ctx.font = '600 11px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = C.muted;
         ctx.textAlign = 'center';
         ctx.fillText(LAYER_NAMES[i], g.cols[i], neuronY(i, LAYERS[i] - 1) + 26);
@@ -1666,7 +1486,7 @@
         ctx.fillRect(g.outX, outYs[k] - 8, 84, 16);
         ctx.fillStyle = k === pattern ? C.teal : C.faint;
         ctx.fillRect(g.outX, outYs[k] - 8, 84 * val, 16);
-        ctx.font = '600 11px Inter, sans-serif';
+        ctx.font = '600 11px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = C.text;
         ctx.fillText(OUT_NAMES[k] + (aOut >= 1 ? ' ' + Math.round(conf[k] * 100) + '%' : ''), g.outX + 88, outYs[k] + 4);
       }
@@ -1833,7 +1653,7 @@
         var b = clamp(-v / 8, 0, 1);
         return 'rgba(225, 29, 72, ' + (0.06 + b * 0.3) + ')';
       }
-      return 'rgba(39, 52, 73, 0.5)';
+      return 'rgba(217, 234, 245, 0.5)';
     }
 
     function draw() {
@@ -1853,19 +1673,19 @@
 
           if (isPit(x, y)) {
             ctx.fillStyle = C.rose;
-            ctx.font = '700 ' + Math.round(g.s * 0.34) + 'px Inter, sans-serif';
+            ctx.font = '700 ' + Math.round(g.s * 0.34) + 'px "IBM Plex Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('✕', px + g.s / 2, py + g.s / 2);
           } else if (x === GOAL.x && y === GOAL.y) {
             ctx.fillStyle = C.teal;
-            ctx.font = '700 ' + Math.round(g.s * 0.34) + 'px Inter, sans-serif';
+            ctx.font = '700 ' + Math.round(g.s * 0.34) + 'px "IBM Plex Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('+', px + g.s / 2, py + g.s / 2);
           } else if (Math.abs(v) > 0.4) {
-            ctx.fillStyle = 'rgba(241, 245, 249, 0.75)';
-            ctx.font = '600 ' + Math.round(g.s * 0.3) + 'px Inter, sans-serif';
+            ctx.fillStyle = 'rgba(19, 41, 75, 0.75)';
+            ctx.font = '600 ' + Math.round(g.s * 0.3) + 'px "IBM Plex Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(ARROWS[bestA(x, y)], px + g.s / 2, py + g.s / 2);
@@ -1873,7 +1693,7 @@
         }
       }
       /* labels */
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = C.faint;
@@ -1891,7 +1711,7 @@
       ctx.stroke();
 
       /* reward chart */
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = C.faint;
       ctx.fillText('reward per episode', g.ox, g.chartY - 3);
@@ -2554,7 +2374,7 @@
      ========================================================================== */
 
   function boot() {
-    [initReveal, initRail, initHero, initIntel, initHistory, initMap,
+    [initReveal, initRail, initIntel, initHistory, initMap,
      initRules, initSearch, initMl, initDeep, initRl, initGen,
      initDiffusion, initLife, initLimits, initExplorer].forEach(function (fn) {
       try { fn(); } catch (e) {

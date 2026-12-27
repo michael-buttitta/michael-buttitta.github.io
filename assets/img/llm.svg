@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" fill="none" stroke="#13294b" stroke-width="1.6">
+  <style>:root { --exhibit-llm: #9064dc; }</style>
+  <defs>
+    <g id="edges" stroke="var(--exhibit-llm)" stroke-width="1.2">
+      <path d="M39 38 119 15 39 68 119 42 39 38 119 69 39 68 119 96 39 98 119 122 39 68M39 38 119 96M39 98 119 69M39 98 119 42"/>
+    </g>
+    <circle id="node" r="7"/>
+    <g id="layers">
+      <use href="#edges"/>
+      <g fill="var(--exhibit-llm)">
+        <use href="#node" x="39" y="38"/><use href="#node" x="39" y="68"/><use href="#node" x="39" y="98"/>
+      </g>
+      <g fill="white">
+        <use href="#node" x="119" y="15"/><use href="#node" x="119" y="42"/><use href="#node" x="119" y="69" fill="var(--exhibit-llm)"/>
+        <use href="#node" x="119" y="96"/><use href="#node" x="119" y="122"/>
+      </g>
+    </g>
+  </defs>
+  <path stroke="var(--exhibit-llm)" stroke-width="1.2" d="M119 15H201L119 42H201L119 69H201L119 96H201L119 122H201L119 96M119 69 201 96 119 42M119 15 201 69 119 122M201 15 119 69M119 15 201 42 119 96M119 69 201 122"/>
+  <path d="M119 69 201 42"/>
+  <use href="#layers"/><use href="#layers" transform="translate(320) scale(-1 1)"/>
+</svg>

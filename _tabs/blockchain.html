@@ -49,7 +49,15 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="bc-hero" id="top">
-    <canvas id="bc-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <g id="block">
+        <path d="M10 48l44-24 44 24v46l-44 24-44-24z" fill="white"/>
+        <path class="signal" d="M54 72l44-24v46l-44 24z"/>
+        <path d="M10 48l44 24v46M21 66l22 12m-22-4 22 12m-22-4 12 7M54 37l20 11-20 11-20-11z"/>
+      </g>
+      <use href="#block" x="106"/><use href="#block" x="212"/>
+      <path d="M85 80h43m63 0h43" stroke-width="8"/><path d="M85 80h43m63 0h43" stroke="white" stroke-width="4"/>
+    </svg>
     <div class="bc-hero-inner">
       <p class="bc-kicker">An interactive exhibit</p>
       <h1 class="bc-hero-title">Understanding Blockchain</h1>
@@ -63,7 +71,6 @@ extra_js:
         <span class="bc-hero-hint">13 chapters &middot; live cryptography &middot; no installs</span>
       </div>
     </div>
-    <div class="bc-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <!-- ================================================================

@@ -1,0 +1,23 @@
+- title: Liquidity tracker
+  status: Built
+  problem: With cash spread across accounts, it was hard to see runway at a glance.
+  build: I built a private tracker with manual entries, generic account labels, and storage only I can access. The public version shows no real accounts.
+  result: One screen answers “How liquid am I?” without exposing my finances.
+
+- title: LLM token cost model
+  status: In progress
+  problem: When model prices or the mix of requests change, so do AI product margins.
+  build: I’m building on my Copilot pricing work with an API that calculates COGS and margin per request from token and capacity costs.
+  result: The goal is to set prices based on measured cost per use.
+
+- title: Board reporting system
+  status: Built at work
+  problem: We prepared monthly close reports and board decks by hand on tight deadlines.
+  build: I paired an AI-assisted deck builder with forecasts of headcount and spending for executive reviews.
+  result: We can run the same process each month without rebuilding the slides.
+
+- title: Credit diligence lab
+  status: In progress
+  problem: A lender's first pass through a borrower's 10-K and credit agreement is slow, manual reading.
+  build: I built a Python retrieval system that searches the full filing, supplies the top page passages to an LLM, and returns structured numeric facts with citations checked against the source lines.
+  result: Covenant and leverage questions get cited answers in minutes, with missing information flagged instead of guessed.

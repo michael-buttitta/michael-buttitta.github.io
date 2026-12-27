@@ -1,272 +1,137 @@
 ---
-layout: default
 ---
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf7f2">
+    <title>{{ site.title | escape }}</title>
+    {% seo title=false %}
+    {% include_cached favicons.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/menu.js' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/knowledge-graph.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
+  </head>
+  <body>
+    {% include masthead.html %}
 
-{% include lang.html %}
-
-<section class="hero-section" aria-label="Introduction">
-  <h1 class="hero-name">Michael Buttitta</h1>
-  <p class="hero-tagline">Strategic Finance @ Crypto Startup | ex-GitHub, ex-Microsoft</p>
-  <p class="hero-positioning">Trying to understand the world's most impactful technology</p>
-  <div class="hero-ctas">
-    <a href="{{ '/map/' | relative_url }}" class="editorial-link">Explore the Technology Map <span aria-hidden="true">↗</span></a>
-    <a href="{{ '/about/' | relative_url }}" class="editorial-link">About me <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
-
-<section class="personal-lens" aria-labelledby="lens-title">
-  <h2 id="lens-title">What I'm thinking about</h2>
-  <dl class="lens-notes">
-    <div>
-      <dt>Exploring</dt>
-      <dd>AI and crypto, starting from the ground up.</dd>
-    </div>
-    <div>
-      <dt>Professional lens</dt>
-      <dd>The overlap between finance and technology. AI GTM strategy, economics, and pricing.</dd>
-    </div>
-    <div>
-      <dt>Beyond the site</dt>
-      <dd><a href="https://michael-buttitta.github.io/league-war-room/">League War Room</a> — a fantasy football draft-order lottery, run as a live reveal show.</dd>
-    </div>
-  </dl>
-</section>
-
-{% assign exhibit_tabs = site.tabs | where: 'layout', 'gpu' | where_exp: 't', 't.url != "/map/"' %}
-<section class="stack-section" aria-labelledby="stack-title">
-  <div class="editorial-section-head">
-    <h2 id="stack-title">A section through the stack</h2>
-    <p>From silicon to systems, networks, trust, and intelligence.</p>
-  </div>
-  <!--
-  Static, deliberately selected relationships from knowledge-graph.js:
-  cpu—gpu, os—cloud, internet—cryptography, machine-learning—llm.
-  This is a cross-section, not a prerequisite chain or a second topic registry.
-  All links and relationship labels work without JavaScript or motion.
-  -->
-  <figure class="stack-drawing">
-    <ol class="stack-strata">
-      <li class="stack-stratum stack-hardware">
-        <div class="stack-layer"><span class="stack-number" aria-hidden="true">01</span>Silicon</div>
-        <div class="stack-pair">
-          <a href="{{ '/cpu/' | relative_url }}">CPU</a>
-          <span class="stack-relation">directs parallel work</span>
-          <a href="{{ '/gpu/' | relative_url }}">GPU</a>
-        </div>
-      </li>
-      <li class="stack-stratum stack-systems">
-        <div class="stack-layer"><span class="stack-number" aria-hidden="true">02</span>Systems</div>
-        <div class="stack-pair">
-          <a href="{{ '/operating-systems/' | relative_url }}">Operating systems</a>
-          <span class="stack-relation">virtual machines &amp; containers</span>
-          <a href="{{ '/cloud/' | relative_url }}">Cloud</a>
-        </div>
-      </li>
-      <li class="stack-stratum stack-trust">
-        <div class="stack-layer"><span class="stack-number" aria-hidden="true">03</span>Networks &amp; trust</div>
-        <div class="stack-pair">
-          <a href="{{ '/internet/' | relative_url }}">Internet</a>
-          <span class="stack-relation">connections secured by TLS</span>
-          <a href="{{ '/cryptography/' | relative_url }}">Cryptography</a>
-        </div>
-      </li>
-      <li class="stack-stratum stack-intelligence">
-        <div class="stack-layer"><span class="stack-number" aria-hidden="true">04</span>Intelligence</div>
-        <div class="stack-pair">
-          <a href="{{ '/machine-learning/' | relative_url }}">Machine learning</a>
-          <span class="stack-relation">training scaled to text</span>
-          <a href="{{ '/llm/' | relative_url }}">Language models</a>
-        </div>
-      </li>
-    </ol>
-    <figcaption>Selected relationships from the Technology Map. Each line names what connects two exhibits.</figcaption>
-  </figure>
-  <p class="collection-link"><a href="{{ '/map/' | relative_url }}">All {{ exhibit_tabs.size }} exhibits &amp; learning paths <span aria-hidden="true">↗</span></a></p>
-</section>
-
-<section class="selected-exhibits" aria-labelledby="exhibits-title">
-  <div class="editorial-section-head">
-    <h2 id="exhibits-title">Three places to look closer</h2>
-    <p>Instructions, trust, and prediction. Real computation you can inspect.</p>
-  </div>
-
-  <article class="exhibit-feature feature-cpu" aria-labelledby="feature-cpu-title">
-    <div class="feature-copy">
-      <h3 id="feature-cpu-title"><a href="{{ '/cpu/' | relative_url }}">Inside a CPU <span aria-hidden="true">↗</span></a></h3>
-      <p>Follow an instruction from raw bytes through fetch, decode, and execute.</p>
-      <p class="feature-proof"><strong>In the exhibit</strong> Real x86-64 instruction encodings and a CPI model that recalculates as you change the CPU design.</p>
-    </div>
-    <figure class="feature-preview instruction-preview">
-      <div class="instruction-bytes" aria-label="Instruction bytes: 48, 01, D8 in hexadecimal"><span>48</span><span>01</span><span>D8</span></div>
-      <p class="instruction-decode"><code>add rax, rbx</code></p>
-      <p class="instruction-result"><code>RAX ← RAX + RBX</code></p>
-      <figcaption>One real encoding from the exhibit's fetch–decode–execute walkthrough.</figcaption>
-    </figure>
-  </article>
-
-  <article class="exhibit-feature feature-bitcoin" aria-labelledby="feature-bitcoin-title">
-    <div class="feature-copy">
-      <h3 id="feature-bitcoin-title"><a href="{{ '/bitcoin/' | relative_url }}">Understanding Bitcoin <span aria-hidden="true">↗</span></a></h3>
-      <p>Generate keys, sign a message, and see what makes a transaction verifiable.</p>
-      <p class="feature-proof"><strong>In the exhibit</strong> SHA-256, RIPEMD-160, and secp256k1 signatures run in the browser.</p>
-    </div>
-    <figure class="feature-preview key-preview">
-      <div class="key-derivation"><code>private key = 1</code><span aria-hidden="true">↓</span><span>secp256k1 public key</span><span aria-hidden="true">↓</span><span>hashes + Base58Check</span></div>
-      <code class="key-address">1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH</code>
-      <figcaption>A reproducible P2PKH address test vector. Public example key; never use it for funds.</figcaption>
-    </figure>
-  </article>
-
-  <article class="exhibit-feature feature-llm" aria-labelledby="feature-llm-title">
-    <div class="feature-copy">
-      <h3 id="feature-llm-title"><a href="{{ '/llm/' | relative_url }}">Large Language Models <span aria-hidden="true">↗</span></a></h3>
-      <p>Tokenize your own text and inspect a transformer, matrix by matrix.</p>
-      <p class="feature-proof"><strong>In the exhibit</strong> A real BPE tokenizer and a forward pass through a tiny, deliberately untrained transformer.</p>
-    </div>
-    <figure class="feature-preview attention-preview">
-      <div class="attention-inputs"><span>Q<span>queries</span></span><span>K<span>keys</span></span><span>V<span>values</span></span></div>
-      <p class="attention-formula" aria-label="Attention equals softmax of Q times K transpose divided by the square root of d k, times V"><code>softmax(QKᵀ / √dₖ) V</code></p>
-      <figcaption>Scaled dot-product attention. The exhibit computes the scores, weights, and output.</figcaption>
-    </figure>
-  </article>
-</section>
-
-{% assign all_pinned = site.posts | where: 'pin', 'true' %}
-{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
-
-{% assign posts = '' | split: '' %}
-
-<!-- Get pinned posts on current page -->
-
-{% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign visible_end = visible_start | plus: paginator.per_page %}
-
-{% if all_pinned.size > visible_start %}
-  {% if all_pinned.size > visible_end %}
-    {% assign pinned_size = paginator.per_page %}
-  {% else %}
-    {% assign pinned_size = all_pinned.size | minus: visible_start %}
-  {% endif %}
-
-  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
-    {% assign posts = posts | push: all_pinned[i] %}
-  {% endfor %}
-{% else %}
-  {% assign pinned_size = 0 %}
-{% endif %}
-
-<!-- Get normal posts on current page -->
-
-{% assign normal_size = paginator.posts | size | minus: pinned_size %}
-
-{% if normal_size > 0 %}
-  {% if pinned_size > 0 %}
-    {% assign normal_start = 0 %}
-  {% else %}
-    {% assign normal_start = visible_start | minus: all_pinned.size %}
-  {% endif %}
-
-  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
-
-  {% for i in (normal_start..normal_end) %}
-    {% assign posts = posts | push: all_normal[i] %}
-  {% endfor %}
-{% endif %}
-
-{% if posts.size > 0 %}
-  <h2 class="recent-writing-title">Recent writing</h2>
-
-  <div id="post-list" class="flex-grow-1 px-xl-1">
-    {% for post in posts %}
-      <article class="card-wrapper card">
-        <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
-          {% assign card_body_col = '12' %}
-
-          {% if post.image %}
-            {% assign src = post.image.path | default: post.image %}
-
-            {% if post.media_subpath %}
-              {% unless src contains '://' %}
-                {% assign src = post.media_subpath
-                  | append: '/'
-                  | append: src
-                  | replace: '///', '/'
-                  | replace: '//', '/'
-                %}
-              {% endunless %}
-            {% endif %}
-
-            {% if post.image.lqip %}
-              {% assign lqip = post.image.lqip %}
-
-              {% if post.media_subpath %}
-                {% unless lqip contains 'data:' %}
-                  {% assign lqip = post.media_subpath
-                    | append: '/'
-                    | append: lqip
-                    | replace: '///', '/'
-                    | replace: '//', '/'
-                  %}
-                {% endunless %}
-              {% endif %}
-
-              {% assign lqip_attr = 'lqip="' | append: lqip | append: '"' %}
-            {% endif %}
-
-            {% assign alt = post.image.alt | xml_escape | default: 'Preview Image' %}
-
-            <div class="col-md-5">
-              <img src="{{ src }}" alt="{{ alt }}" {{ lqip_attr }}>
-            </div>
-
-            {% assign card_body_col = '7' %}
-          {% endif %}
-
-          <div class="col-md-{{ card_body_col }}">
-            <div class="card-body d-flex flex-column">
-              <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
-
-              <div class="card-text content mt-0 mb-3">
-                <p>{% include post-summary.html %}</p>
-              </div>
-
-              <div class="post-meta flex-grow-1 d-flex align-items-end">
-                <div class="me-auto">
-                  <!-- posted date -->
-                  <i class="far fa-calendar fa-fw me-1"></i>
-                  {% include datetime.html date=post.date lang=lang %}
-
-                  <!-- categories -->
-                  {% if post.categories.size > 0 %}
-                    <i class="far fa-folder-open fa-fw me-1"></i>
-                    <span class="categories">
-                      {% for category in post.categories %}
-                        {{ category }}
-                        {%- unless forloop.last -%},{%- endunless -%}
-                      {% endfor %}
-                    </span>
-                  {% endif %}
-                </div>
-
-                {% if post.pin %}
-                  <div class="pin ms-1">
-                    <i class="fas fa-thumbtack fa-fw"></i>
-                    <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
-                  </div>
-                {% endif %}
-              </div>
-              <!-- .post-meta -->
-            </div>
-            <!-- .card-body -->
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="hello">
+        <div class="bio">
+          <p class="label kicker">Strategic finance &amp; technology</p>
+          <h1 id="hello">Hi, I’m Michael<span>.</span></h1>
+          <p class="lead">I build tools to track cash, price AI products, and automate board reporting.</p>
+          <p>I work in strategic finance at a crypto startup. I spent a year at GitHub on Copilot pricing and AI capacity planning with OpenAI and Anthropic. I studied business and computer science at UNC.</p>
+          <div class="actions">
+            <a class="primary" href="#projects">See projects <span aria-hidden="true">↓</span></a>
+            <a href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">↗</span></a>
           </div>
-        </a>
-      </article>
-    {% endfor %}
-  </div>
-  <!-- #post-list -->
+        </div>
 
-{% endif %}
+        <figure class="demo" aria-label="SHA-256 demonstration">
+          <figcaption>
+            <span class="label live" hidden>Live demo</span>
+            <a class="label" href="{{ '/cryptography/#hashing' | relative_url }}">SHA-256 <span aria-hidden="true">↗</span></a>
+          </figcaption>
+          <div class="plot">
+            <svg class="hash" aria-hidden="true" viewBox="-230 -235 460 375"></svg>
+            <noscript>Enable JavaScript to try the live demo.</noscript>
+          </div>
+          <label for="message">I turned each hash digit into a column. Try typing.</label>
+          <div class="hash-row">
+            <div class="entry">
+              <input id="message" type="text" value="Hello, world!" maxlength="256" autocomplete="off" spellcheck="false" disabled>
+              <button type="button" aria-label="Reset text" title="Reset text" disabled>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3v5h5M3 8a7.3 7.3 0 1 1 0 5"/></svg>
+              </button>
+            </div>
+            <span aria-hidden="true">→</span>
+            <output for="message" aria-label="SHA-256 hash" aria-live="polite"></output>
+          </div>
+        </figure>
+      </section>
 
-{% if paginator.total_pages > 1 %}
-  {% include post-paginator.html %}
-{% endif %}
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ol class="projects">
+          {% for project in site.data.projects %}
+            <li>
+              <div>
+                <p class="status"><span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ project.status | escape }}</p>
+                <h3>{{ project.title | escape }}</h3>
+              </div>
+              <dl>
+                <dt>Problem</dt>
+                <dd>{{ project.problem | escape }}</dd>
+                <dt>Build</dt>
+                <dd>{{ project.build | escape }}</dd>
+                <dt>Result</dt>
+                <dd>{{ project.result | escape }}</dd>
+              </dl>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section id="writing" class="section" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing</h2>
+        {% if site.posts.size > 0 %}
+          <div>
+            <p>Weekly build logs about what I built, what broke, and what I learned.</p>
+            <ul class="posts">
+              {% for post in site.posts limit: 5 %}
+                <li>
+                  <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% else %}
+          <p>My first weekly build log is coming soon.</p>
+        {% endif %}
+      </section>
+
+      <section id="explainers" class="section" aria-labelledby="exhibits">
+        <div class="heading">
+          <h2 id="exhibits">Interactive explainers</h2>
+          <span class="label" id="progress" aria-live="polite"></span>
+        </div>
+        <p>I learn by building demos. Run a CPU instruction or split a sentence into tokens.</p>
+        {% assign exhibits = site.data.exhibits %}
+        {% assign tabs = site.tabs | where: 'layout', 'gpu' %}
+        {% assign layers = exhibits | group_by: 'layer' %}
+        {% assign offset = 0 %}
+        <div id="stack">
+          {% for layer in layers %}
+            <div class="stratum">
+              <h3>{{ layer.name }}</h3>
+              {% for item in layer.items %}
+                {% assign slug = item.slug | default: item.id %}
+                {% assign tab = tabs | where: 'slug', slug | first %}
+                <a data-topic="{{ item.id }}" href="{{ tab.url | relative_url }}#{{ item.section }}" title="{{ item.action | escape }}">
+                  <span class="number" aria-hidden="true">{{ forloop.index | plus: offset | prepend: '0' | slice: -2, 2 }}</span>
+                  <span class="topic-name">{{ item.title | escape }}</span>
+                  <span class="short-name">{{ tab.title | escape }}</span>
+                </a>
+              {% endfor %}
+            </div>
+            {% assign offset = offset | plus: layer.size %}
+          {% endfor %}
+        </div>
+        <a class="map-link" href="{{ '/map/' | relative_url }}">Explore the technology map <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <h2>Get in touch</h2>
+        <p>Working on a pricing, reporting, or automation problem? Curious about an explainer?</p>
+        <a href="mailto:{{ site.social.email }}">Email me <span aria-hidden="true">↗</span></a>
+      </div>
+      <small>© {{ 'now' | date: '%Y' }} {{ site.title }}<br>Updated <time datetime="2026-12-26">December 2026</time></small>
+    </footer>
+  </body>
+</html>

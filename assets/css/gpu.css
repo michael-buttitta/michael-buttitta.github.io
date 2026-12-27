@@ -1,60 +1,5 @@
-/* =============================================================================
-   Inside a Modern GPU — page styles
-   Loaded only on /gpu/ via `extra_css` front matter (see _includes/metadata-hook.html).
-
-   Scoping: every rule lives under #gpu-experience (or targets .gx-* classes)
-   so nothing leaks into the Chirpy theme. Colors extend the site's "modern
-   fintech" skin: slate surfaces, teal accent (#2DD4BF / #14B8A6), Inter type.
-
-   Data-series palette (validated for contrast + color-vision-deficiency
-   separation on these dark surfaces): teal #0D9488, amber #D97706,
-   sky #0284C7, rose #E11D48, violet #8B5CF6, lime #65A30D.
-   Semantic assignments used consistently across all chapters:
-     compute/GPU = teal · host/CPU = amber · memory = violet ·
-     AI/tensor = sky · ray tracing = rose
-   ========================================================================== */
-
-/* Smooth in-page scrolling, only on this page and only if motion is OK */
-@media (prefers-reduced-motion: no-preference) {
-  html:has(#gpu-experience) {
-    scroll-behavior: smooth;
-  }
-}
-
-#gpu-experience {
-  /* surfaces & lines */
-  --gx-bg: #0f172a;
-  --gx-deep: #0b1120;
-  --gx-panel: rgba(30, 41, 59, 0.45);
-  --gx-panel-solid: #151f36;
-  --gx-line: #1e293b;
-  --gx-line-strong: #334155;
-
-  /* text */
-  --gx-text: #cbd5e1;
-  --gx-text-strong: #f1f5f9;
-  --gx-muted: #94a3b8;
-  --gx-faint: #64748b;
-
-  /* brand accents (UI only) */
-  --gx-teal: #2dd4bf;
-  --gx-teal-deep: #14b8a6;
-
-  /* data series (validated) */
-  --gx-c-teal: #0d9488;
-  --gx-c-amber: #d97706;
-  --gx-c-sky: #0284c7;
-  --gx-c-rose: #e11d48;
-  --gx-c-violet: #8b5cf6;
-  --gx-c-lime: #65a30d;
-  --gx-c-free: #273449;
-
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: var(--gx-text);
-  overflow-wrap: break-word;
-}
-
-/* ---------- primitives ------------------------------------------------- */
+.illustration { --exhibit-gpu: #76b900; }
+.illustration .signal { fill: var(--exhibit-gpu); }
 
 #gpu-experience .gx-visually-hidden {
   position: absolute;
@@ -68,12 +13,6 @@
   border: 0;
 }
 
-#gpu-experience :is(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--gx-teal);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 #gpu-experience canvas {
   display: block;
   width: 100%;
@@ -82,33 +21,11 @@
 #gpu-experience .gx-noscript {
   margin: 1rem 0;
   padding: 0.9rem 1.1rem;
-  border: 1px solid var(--gx-line-strong);
-  border-left: 3px solid var(--gx-teal);
+  border: 1px solid var(--focus);
+  border-left: 3px solid var(--link);
   border-radius: 8px;
-  background: var(--gx-panel);
-  color: var(--gx-muted);
-}
-
-#gpu-experience .gx-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gx-teal);
-}
-
-#gpu-experience .gx-kicker-num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 2rem;
-  padding: 0.2rem 0.35rem;
-  border: 1px solid rgba(45, 212, 191, 0.35);
-  border-radius: 6px;
-  font-variant-numeric: tabular-nums;
+  background: var(--white);
+  color: var(--link);
 }
 
 #gpu-experience h2 {
@@ -117,38 +34,22 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.12;
-  color: var(--gx-text-strong);
-}
-
-#gpu-experience .gx-lede {
-  max-width: 62ch;
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.7;
-  color: var(--gx-muted);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-lede em,
 #gpu-experience .gx-lede strong {
-  color: var(--gx-text);
-}
-
-#gpu-experience .gx-subhead {
-  margin: 2.5rem 0 1rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-interlude {
   max-width: 62ch;
   margin: 0 auto;
   padding: 1.1rem 1.3rem;
-  border-left: 3px solid var(--gx-line-strong);
+  border-left: 3px solid var(--focus);
   font-size: 0.95rem;
   line-height: 1.7;
-  color: var(--gx-muted);
+  color: var(--link);
   text-wrap: pretty;
 }
 
@@ -157,92 +58,42 @@
   margin: 1rem 0 0;
   font-size: 0.88rem;
   line-height: 1.65;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 #gpu-experience .gx-caption strong,
 #gpu-experience .gx-caption em {
-  color: var(--gx-muted);
-}
-
-#gpu-experience .gx-section {
-  max-width: 1120px;
-  margin-inline: auto;
-  padding: clamp(4rem, 9vh, 6.5rem) 0;
-  border-top: 1px solid var(--gx-line);
-  scroll-margin-top: 4.5rem;
-}
-
-#gpu-experience .gx-section-head {
-  margin-bottom: 2.25rem;
+  color: var(--link);
 }
 
 /* buttons */
-#gpu-experience .gx-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.62rem 1.4rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  text-decoration: none !important;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-#gpu-experience .gx-btn-primary {
-  background-color: var(--gx-teal-deep);
-  color: #0f172a !important;
-}
-
-#gpu-experience .gx-btn-primary:hover {
-  background-color: var(--gx-teal);
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
-}
-
-#gpu-experience .gx-btn-ghost {
-  background-color: transparent;
-  border-color: var(--gx-line-strong);
-  color: var(--gx-text) !important;
-}
-
-#gpu-experience .gx-btn-ghost:hover {
-  border-color: var(--gx-teal-deep);
-  color: var(--gx-teal) !important;
-}
 
 /* segmented control */
 #gpu-experience .gx-seg {
   display: inline-flex;
-  border: 1px solid var(--gx-line-strong);
+  border: 1px solid var(--focus);
   border-radius: 9px;
   overflow: hidden;
-  background: var(--gx-deep);
+  background: var(--white);
 }
 
 #gpu-experience .gx-seg button {
   padding: 0.5rem 1.05rem;
   border: 0;
   background: transparent;
-  color: var(--gx-muted);
+  color: var(--link);
   font: 600 0.85rem/1.2 inherit;
   font-family: inherit;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 #gpu-experience .gx-seg button + button {
-  border-left: 1px solid var(--gx-line-strong);
+  border-left: 1px solid var(--focus);
 }
 
 #gpu-experience .gx-seg button[aria-pressed='true'] {
-  background: rgba(45, 212, 191, 0.14);
-  color: var(--gx-teal);
+  background: var(--wash);
+  color: var(--link);
 }
 
 /* chips, stats, cards */
@@ -251,13 +102,13 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.28rem 0.7rem;
-  border: 1px solid var(--gx-line-strong);
-  border-radius: 999px;
-  font-size: 0.72rem;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--gx-muted);
+  color: var(--link);
   white-space: nowrap;
 }
 
@@ -269,21 +120,21 @@
   border-radius: 50%;
 }
 
-#gpu-experience .gx-chip-cpu::before { background: var(--gx-c-amber); }
-#gpu-experience .gx-chip-gpu::before { background: var(--gx-teal); }
+#gpu-experience .gx-chip-cpu::before { background: var(--series-amber); }
+#gpu-experience .gx-chip-gpu::before { background: var(--link); }
 
 #gpu-experience .gx-card {
   padding: 1.4rem 1.5rem;
-  border: 1px solid var(--gx-line);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.25));
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #gpu-experience .gx-card h3 {
   margin: 0 0 0.6rem;
   font-size: 1.08rem;
   font-weight: 700;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-card p {
@@ -319,24 +170,24 @@
   flex-direction: column;
   gap: 0.3rem;
   padding: 0.8rem 1rem;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--gx-panel);
+  background: var(--white);
 }
 
 #gpu-experience .gx-stat-label {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 #gpu-experience .gx-stat output {
   font-size: 1.15rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-stat-inline {
@@ -358,33 +209,33 @@
 
 #gpu-experience .gx-slider label {
   grid-column: 1 / -1;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
 #gpu-experience .gx-slider input[type='range'] {
   width: 100%;
-  accent-color: var(--gx-teal);
+  accent-color: var(--link);
 }
 
 #gpu-experience .gx-slider output {
   min-width: 3.2ch;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.9rem;
-  color: var(--gx-text-strong);
+  color: var(--ink);
   text-align: right;
 }
 
 #gpu-experience .gx-slider select {
   grid-column: 1 / -1;
   padding: 0.55rem 0.7rem;
-  border: 1px solid var(--gx-line-strong);
+  border: 1px solid var(--focus);
   border-radius: 8px;
-  background: var(--gx-deep);
-  color: var(--gx-text);
+  background: var(--white);
+  color: var(--ink);
   font-family: inherit;
   font-size: 0.9rem;
 }
@@ -393,7 +244,7 @@
 #gpu-experience .gx-table-wrap {
   margin-top: 2rem;
   overflow-x: auto;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
 }
 
@@ -409,22 +260,22 @@
   padding: 0.85rem 1.1rem;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--gx-line);
+  border-bottom: 1px solid var(--rule);
   line-height: 1.55;
 }
 
 #gpu-experience .gx-compare thead th {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gx-teal);
-  background: var(--gx-deep);
+  color: var(--link);
+  background: var(--white);
 }
 
 #gpu-experience .gx-compare tbody th {
   font-weight: 600;
-  color: var(--gx-text-strong);
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -433,152 +284,7 @@
 }
 
 #gpu-experience .gx-compare tbody tr:nth-child(odd) :is(th, td) {
-  background: rgba(30, 41, 59, 0.3);
-}
-
-/* ---------- reveal-on-scroll (JS adds html.gx-js and .is-in) ----------- */
-
-html.gx-js #gpu-experience [data-gx-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-}
-
-html.gx-js #gpu-experience [data-gx-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------- chapter rail ------------------------------------------------ */
-
-#gpu-experience .gx-rail {
-  display: none;
-}
-
-@media (min-width: 1200px) {
-  #gpu-experience .gx-rail {
-    position: fixed;
-    top: 50%;
-    right: 14px;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    transform: translateY(-50%);
-  }
-
-  #gpu-experience .gx-rail-dot {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 16px;
-    height: 16px;
-  }
-
-  #gpu-experience .gx-rail-dot span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gx-line-strong);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-  }
-
-  #gpu-experience .gx-rail-dot:hover span,
-  #gpu-experience .gx-rail-dot:focus-visible span {
-    background: var(--gx-muted);
-    transform: scale(1.3);
-  }
-
-  #gpu-experience .gx-rail-dot.is-active span {
-    background: var(--gx-teal);
-    transform: scale(1.45);
-  }
-
-  #gpu-experience .gx-rail-dot::after {
-    content: attr(data-label);
-    position: absolute;
-    right: 22px;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 0.25rem 0.6rem;
-    border: 1px solid var(--gx-line-strong);
-    border-radius: 6px;
-    background: var(--gx-deep);
-    color: var(--gx-text);
-    font-size: 0.72rem;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-  }
-
-  #gpu-experience .gx-rail-dot:hover::after,
-  #gpu-experience .gx-rail-dot:focus-visible::after {
-    opacity: 1;
-  }
-}
-
-/* ---------- hero -------------------------------------------------------- */
-
-#gpu-experience .gx-hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: min(86vh, 780px);
-  margin-top: 0.75rem;
-  border: 1px solid var(--gx-line);
-  border-radius: 20px;
-  overflow: hidden;
-  background:
-    radial-gradient(1100px 500px at 50% 115%, rgba(20, 184, 166, 0.16), transparent 60%),
-    radial-gradient(700px 380px at 85% -10%, rgba(56, 189, 248, 0.08), transparent 60%),
-    var(--gx-deep);
-}
-
-#gpu-experience #gx-hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#gpu-experience .gx-hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 760px;
-  padding: 4rem 1.5rem;
-  text-align: center;
-}
-
-#gpu-experience .gx-hero-inner .gx-kicker {
-  justify-content: center;
-}
-
-#gpu-experience .gx-hero-title {
-  margin: 0 0 1.1rem;
-  font-size: clamp(2.5rem, 7vw, 4.4rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  color: var(--gx-text-strong);
-  text-wrap: balance;
-}
-
-#gpu-experience .gx-hero-sub {
-  max-width: 56ch;
-  margin: 0 auto;
-  font-size: clamp(1rem, 1.6vw, 1.18rem);
-  line-height: 1.7;
-  color: var(--gx-muted);
-  text-wrap: pretty;
-  padding: 0.9rem clamp(1.1rem, 3vw, 1.5rem);
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  border-radius: 14px;
-  background: rgba(11, 17, 32, 0.38);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--white);
 }
 
 #gpu-experience .gx-hero-q {
@@ -586,68 +292,17 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   margin: 0.9rem auto 0;
   font-size: clamp(0.95rem, 1.4vw, 1.05rem);
   line-height: 1.65;
-  color: var(--gx-faint);
+  color: var(--muted);
   text-wrap: pretty;
   padding: 0.9rem clamp(1.1rem, 3vw, 1.5rem);
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  border-radius: 14px;
-  background: rgba(11, 17, 32, 0.38);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #gpu-experience .gx-hero-q em {
   font-style: normal;
-  color: var(--gx-text);
-}
-
-#gpu-experience .gx-hero-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  margin-top: 2.25rem;
-}
-
-#gpu-experience .gx-hero-cta .gx-btn {
-  padding: 0.8rem 2rem;
-  font-size: 1rem;
-}
-
-#gpu-experience .gx-hero-hint {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gx-faint);
-}
-
-#gpu-experience .gx-hero-scrollhint {
-  position: absolute;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 22px;
-  height: 34px;
-  border: 1.5px solid var(--gx-line-strong);
-  border-radius: 11px;
-}
-
-#gpu-experience .gx-hero-scrollhint span {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 3px;
-  height: 7px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--gx-teal);
-  animation: gx-scrollhint 1.8s ease-in-out infinite;
-}
-
-@keyframes gx-scrollhint {
-  0%   { transform: translateY(0); opacity: 1; }
-  70%  { transform: translateY(12px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
+  color: var(--ink);
 }
 
 /* ---------- 01 · race --------------------------------------------------- */
@@ -660,13 +315,13 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 
 #gpu-experience .gx-race-panel {
   padding: 1.1rem 1.2rem;
-  border: 1px solid var(--gx-line);
-  border-radius: 14px;
-  background: var(--gx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
-#gpu-experience .gx-race-panel[data-kind='cpu'] { border-top: 3px solid var(--gx-c-amber); }
-#gpu-experience .gx-race-panel[data-kind='gpu'] { border-top: 3px solid var(--gx-teal-deep); }
+#gpu-experience .gx-race-panel[data-kind='cpu'] { border-top: 3px solid var(--link); }
+#gpu-experience .gx-race-panel[data-kind='gpu'] { border-top: 3px solid var(--focus); }
 
 #gpu-experience .gx-race-head {
   display: flex;
@@ -681,25 +336,25 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-race-canvas {
   aspect-ratio: 16 / 10;
   border-radius: 8px;
-  background: var(--gx-deep);
+  background: var(--white);
 }
 
 #gpu-experience .gx-race-meta {
   margin: 0.8rem 0 0;
-  font-size: 0.85rem;
-  color: var(--gx-muted);
+  font-size: 0.875rem;
+  color: var(--link);
   font-variant-numeric: tabular-nums;
 }
 
 #gpu-experience .gx-race-meta output {
   font-weight: 600;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-race-foot {
@@ -716,7 +371,7 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   min-height: 1.4em;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 /* ---------- 02 · die explorer ------------------------------------------ */
@@ -745,36 +400,36 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 }
 
 /* svg block styling */
-#gpu-experience .gx-svg-board { fill: var(--gx-deep); stroke: var(--gx-line); }
-#gpu-experience .gx-svg-die   { fill: #111c33; stroke: var(--gx-line-strong); stroke-width: 1.5; }
-#gpu-experience .gx-svg-block { fill: #1e293b; stroke: var(--gx-line-strong); }
-#gpu-experience .gx-svg-filler{ fill: #131d33; stroke: var(--gx-line); }
-#gpu-experience .gx-svg-sm    { fill: rgba(20, 184, 166, 0.1); stroke: rgba(45, 212, 191, 0.4); }
-#gpu-experience .gx-svg-l2    { fill: rgba(2, 132, 199, 0.14); stroke: rgba(56, 189, 248, 0.4); }
-#gpu-experience .gx-svg-vram  { fill: rgba(139, 92, 246, 0.14); stroke: rgba(139, 92, 246, 0.5); }
-#gpu-experience .gx-svg-mc    { fill: rgba(139, 92, 246, 0.1); stroke: rgba(139, 92, 246, 0.35); }
-#gpu-experience .gx-svg-pcie  { fill: rgba(217, 119, 6, 0.14); stroke: rgba(217, 119, 6, 0.55); }
-#gpu-experience .gx-svg-tensor{ fill: rgba(2, 132, 199, 0.16); stroke: rgba(56, 189, 248, 0.45); }
-#gpu-experience .gx-svg-rt    { fill: rgba(225, 29, 72, 0.14); stroke: rgba(251, 113, 133, 0.45); }
-#gpu-experience .gx-svg-reg   { fill: #182338; stroke: var(--gx-line-strong); }
-#gpu-experience .gx-svg-shader{ fill: rgba(20, 184, 166, 0.07); stroke: rgba(45, 212, 191, 0.3); }
+#gpu-experience .gx-svg-board { fill: var(--white); stroke: var(--rule); }
+#gpu-experience .gx-svg-die   { fill: var(--white); stroke: var(--focus); stroke-width: 1.5; }
+#gpu-experience .gx-svg-block { fill: var(--white); stroke: var(--focus); }
+#gpu-experience .gx-svg-filler{ fill: var(--white); stroke: var(--rule); }
+#gpu-experience .gx-svg-sm    { fill: var(--wash); stroke: var(--focus); }
+#gpu-experience .gx-svg-l2    { fill: var(--wash); stroke: var(--focus); }
+#gpu-experience .gx-svg-vram  { fill: var(--wash); stroke: var(--focus); }
+#gpu-experience .gx-svg-mc    { fill: var(--wash); stroke: var(--focus); }
+#gpu-experience .gx-svg-pcie  { fill: var(--wash); stroke: var(--focus); }
+#gpu-experience .gx-svg-tensor{ fill: var(--wash); stroke: var(--focus); }
+#gpu-experience .gx-svg-rt    { fill: var(--wash); stroke: var(--focus); }
+#gpu-experience .gx-svg-reg   { fill: var(--white); stroke: var(--focus); }
+#gpu-experience .gx-svg-shader{ fill: var(--wash); stroke: var(--focus); }
 
 #gpu-experience .gx-svg-label {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sans);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  fill: var(--gx-muted);
+  fill: var(--link);
   pointer-events: none;
 }
 
-#gpu-experience .gx-svg-label-dim { fill: var(--gx-faint); }
+#gpu-experience .gx-svg-label-dim { fill: var(--muted); }
 
 #gpu-experience .gx-svg-die-name {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.12em;
-  fill: var(--gx-faint);
+  fill: var(--muted);
 }
 
 #gpu-experience .gx-part {
@@ -782,31 +437,23 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   outline: none;
 }
 
-#gpu-experience .gx-part rect {
-  transition: filter 0.15s ease, stroke 0.15s ease;
-}
-
 #gpu-experience .gx-part:hover rect,
 #gpu-experience .gx-part:focus-visible rect {
-  stroke: var(--gx-teal);
-  filter: brightness(1.35);
+  stroke: var(--link);
 }
 
 #gpu-experience .gx-part.is-active rect {
-  stroke: var(--gx-teal);
+  stroke: var(--link);
   stroke-width: 2;
-  filter: brightness(1.45);
 }
 
 #gpu-experience .gx-part-card {
   position: sticky;
   top: 5rem;
   padding: 1.4rem 1.5rem;
-  border: 1px solid var(--gx-line);
-  border-radius: 14px;
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 @media (max-width: 900px) {
@@ -817,24 +464,24 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 
 #gpu-experience .gx-part-eyebrow {
   margin: 0 0 0.4rem;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gx-teal);
+  color: var(--link);
 }
 
 #gpu-experience .gx-part-card h3 {
   margin: 0 0 0.35rem;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-part-tag {
   margin: 0 0 0.9rem;
-  font-size: 0.8rem;
-  color: var(--gx-faint);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 #gpu-experience .gx-part-card #gx-part-body p {
@@ -846,9 +493,9 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 #gpu-experience .gx-part-card #gx-part-body p:last-child { margin-bottom: 0; }
 
 #gpu-experience .gx-part-card #gx-part-body p strong {
-  color: var(--gx-teal);
+  color: var(--link);
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -865,9 +512,9 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 
 #gpu-experience #gx-par-canvas {
   aspect-ratio: 16 / 8;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-deep);
+  background: var(--white);
 }
 
 #gpu-experience .gx-stats {
@@ -897,8 +544,8 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 
 #gpu-experience .gx-pipe li:not(:last-child)::after {
   content: '\2192';
-  color: var(--gx-faint);
-  font-size: 0.85rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 #gpu-experience .gx-stage {
@@ -906,14 +553,13 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   align-items: center;
   gap: 0.5rem;
   padding: 0.42rem 0.85rem 0.42rem 0.5rem;
-  border: 1px solid var(--gx-line-strong);
-  border-radius: 999px;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
   background: transparent;
-  color: var(--gx-muted);
+  color: var(--link);
   font: 600 0.82rem/1.2 inherit;
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 #gpu-experience .gx-stage-num {
@@ -922,25 +568,25 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   width: 21px;
   height: 21px;
   border-radius: 50%;
-  background: var(--gx-line);
-  font-size: 0.7rem;
-  color: var(--gx-muted);
+  background: var(--wash);
+  font-size: 0.875rem;
+  color: var(--link);
 }
 
 #gpu-experience .gx-stage:hover {
-  border-color: var(--gx-teal-deep);
-  color: var(--gx-text);
+  border-color: var(--focus);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-stage[aria-pressed='true'] {
-  border-color: var(--gx-teal);
-  background: rgba(45, 212, 191, 0.12);
-  color: var(--gx-teal);
+  border-color: var(--link);
+  background: var(--wash);
+  color: var(--link);
 }
 
 #gpu-experience .gx-stage[aria-pressed='true'] .gx-stage-num {
-  background: var(--gx-teal);
-  color: #0f172a;
+  background: var(--link);
+  color: var(--white);
 }
 
 #gpu-experience .gx-pipe-stage-view {
@@ -959,9 +605,9 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 #gpu-experience #gx-pipe-canvas {
   aspect-ratio: 16 / 10;
   height: 100%;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-deep);
+  background: var(--white);
 }
 
 #gpu-experience .gx-stage-info {
@@ -970,15 +616,15 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.3rem 1.4rem;
-  border: 1px solid var(--gx-line);
-  border-radius: 14px;
-  background: var(--gx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #gpu-experience .gx-stage-info h3 {
   margin: 0 0 0.5rem;
   font-size: 1.15rem;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-stage-info p {
@@ -1009,72 +655,83 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 
 #gpu-experience .gx-mem-total {
   margin: 0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.9rem;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
 #gpu-experience .gx-memmap {
   display: flex;
   gap: 2px;
-  height: 72px;
+  min-height: 72px;
   padding: 4px;
-  border: 1px solid var(--gx-line-strong);
+  border: 1px solid var(--focus);
   border-radius: 12px;
-  background: var(--gx-deep);
+  background: var(--white);
   overflow: hidden;
 }
 
-#gpu-experience .gx-memseg {
+#gpu-experience .gx-memmap .gx-memseg {
   flex-grow: var(--gb, 1);
   flex-basis: 0;
-  min-width: 0;
+  min-width: 64px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  padding: 0 0.5rem;
+  padding: 8px 4px;
+  color: var(--white);
   border: 0;
   border-radius: 7px;
   cursor: pointer;
   overflow: hidden;
-  transition: flex-grow 0.6s ease, filter 0.15s ease;
 }
+
+#gpu-experience .gx-memseg[aria-hidden="true"] { display: none; }
 
 #gpu-experience .gx-memseg:hover,
 #gpu-experience .gx-memseg.is-active {
-  filter: brightness(1.3);
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 
 #gpu-experience .gx-memseg .gx-memseg-name,
 #gpu-experience .gx-memseg .gx-memseg-size {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.68rem;
+  line-height: 1.2;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(241, 245, 249, 0.92);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 #gpu-experience .gx-memseg .gx-memseg-size {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mono);
   font-weight: 500;
-  text-transform: none;
-  color: rgba(241, 245, 249, 0.75);
 }
 
-#gpu-experience .gx-memseg[data-kind='textures'] { background: var(--gx-c-teal); }
-#gpu-experience .gx-memseg[data-kind='meshes']   { background: var(--gx-c-sky); }
-#gpu-experience .gx-memseg[data-kind='targets']  { background: var(--gx-c-violet); }
-#gpu-experience .gx-memseg[data-kind='buffers']  { background: var(--gx-c-lime); }
-#gpu-experience .gx-memseg[data-kind='weights']  { background: var(--gx-c-amber); }
-#gpu-experience .gx-memseg[data-kind='kv']       { background: var(--gx-c-rose); }
+#gpu-experience .gx-memseg[data-kind='textures'] { background: var(--series-teal); }
+#gpu-experience .gx-memseg[data-kind='meshes']   { background: var(--link); }
+#gpu-experience .gx-memseg[data-kind='targets']  { background: var(--series-violet); }
+#gpu-experience .gx-memseg[data-kind='buffers']  { background: var(--series-lime); }
+#gpu-experience .gx-memseg[data-kind='weights']  { background: var(--series-amber); }
+#gpu-experience .gx-memseg[data-kind='kv']       { background: var(--series-rose); }
 #gpu-experience .gx-memseg[data-kind='free'] {
-  background: repeating-linear-gradient(45deg, var(--gx-c-free) 0 8px, #1c2940 8px 16px);
+  background: var(--wash);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  #gpu-experience .gx-memmap {
+    flex-direction: column;
+  }
+  #gpu-experience .gx-memmap .gx-memseg {
+    flex: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+  }
+  #gpu-experience .gx-memseg .gx-memseg-name {
+    text-align: left;
+  }
+  #gpu-experience .gx-memseg .gx-memseg-size { flex: none; }
 }
 
 #gpu-experience .gx-mem-detail {
@@ -1082,16 +739,16 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   margin: 0.9rem 0 0;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
-#gpu-experience .gx-mem-detail strong { color: var(--gx-text-strong); }
+#gpu-experience .gx-mem-detail strong { color: var(--ink); }
 
 #gpu-experience #gx-bw-canvas {
   aspect-ratio: 16 / 6;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-deep);
+  background: var(--white);
 }
 
 /* latency ladder + precision bars share row anatomy */
@@ -1104,15 +761,15 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
 }
 
 #gpu-experience :is(.gx-lat-name, .gx-prec-name) {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--gx-text);
+  color: var(--ink);
 }
 
 #gpu-experience :is(.gx-lat-val, .gx-prec-val) {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  color: var(--gx-muted);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--link);
   text-align: right;
   white-space: nowrap;
 }
@@ -1121,8 +778,8 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   display: block;
   height: 12px;
   border-radius: 6px;
-  background: var(--gx-deep);
-  border: 1px solid var(--gx-line);
+  background: var(--white);
+  border: 1px solid var(--rule);
   overflow: hidden;
 }
 
@@ -1133,16 +790,15 @@ html.gx-js #gpu-experience [data-gx-reveal].is-in {
   border-radius: 6px;
 }
 
-#gpu-experience .gx-lat-bar i { background: var(--gx-c-violet); }
+#gpu-experience .gx-lat-bar i { background: var(--series-violet); }
 
-#gpu-experience .gx-prec-row:nth-child(1) .gx-prec-bar i { background: #0f766e; }
-#gpu-experience .gx-prec-row:nth-child(2) .gx-prec-bar i { background: #0d9488; }
-#gpu-experience .gx-prec-row:nth-child(3) .gx-prec-bar i { background: #14b8a6; }
+#gpu-experience .gx-prec-row:nth-child(1) .gx-prec-bar i { background: var(--white); }
+#gpu-experience .gx-prec-row:nth-child(2) .gx-prec-bar i { background: var(--white); }
+#gpu-experience .gx-prec-row:nth-child(3) .gx-prec-bar i { background: var(--white); }
 
 /* grow-in animation for bars when revealed */
 html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal] :is(.gx-lat-bar, .gx-prec-bar) i {
   width: 0;
-  transition: width 0.9s ease 0.25s;
 }
 
 html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-lat-bar, .gx-prec-bar) i {
@@ -1169,19 +825,19 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 #gpu-experience .gx-mm-label {
   margin: 0 0 0.5rem;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-mm-label span {
   font-weight: 500;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 #gpu-experience .gx-mm-op {
   font-size: 1.4rem;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 #gpu-experience .gx-mm-matrix {
@@ -1195,39 +851,37 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   place-items: center;
   width: clamp(34px, 5vw, 46px);
   height: clamp(34px, 5vw, 46px);
-  border: 1px solid var(--gx-line-strong);
+  border: 1px solid var(--focus);
   border-radius: 8px;
-  background: var(--gx-deep);
-  font-family: 'JetBrains Mono', monospace;
+  background: var(--white);
+  font-family: var(--mono);
   font-size: 0.88rem;
-  color: var(--gx-muted);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  color: var(--link);
 }
 
 #gpu-experience .gx-mm-cell.is-hl {
-  border-color: var(--gx-teal);
-  background: rgba(45, 212, 191, 0.13);
-  color: var(--gx-text-strong);
+  border-color: var(--link);
+  background: var(--wash);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-mm-cell.is-done {
-  color: var(--gx-text-strong);
-  background: rgba(45, 212, 191, 0.07);
+  color: var(--ink);
+  background: var(--wash);
 }
 
 #gpu-experience .gx-mm-cell.is-target {
-  border-color: var(--gx-teal);
-  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35);
-  color: var(--gx-text-strong);
+  border-color: var(--link);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-mm-read {
   min-height: 1.6em;
   margin: 0 0 1rem;
   text-align: center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mono);
   font-size: 0.88rem;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
 #gpu-experience .gx-mm-controls {
@@ -1246,9 +900,9 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 
 #gpu-experience #gx-rt-canvas {
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-deep);
+  background: var(--white);
   cursor: ew-resize;
   touch-action: pan-y;
 }
@@ -1257,24 +911,24 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   position: absolute;
   top: 0.7rem;
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--gx-line-strong);
-  background: rgba(11, 17, 32, 0.8);
-  font-size: 0.7rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--focus);
+  background: var(--white);
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--gx-muted);
+  color: var(--link);
   pointer-events: none;
 }
 
 #gpu-experience .gx-rt-tag-left { left: 0.7rem; }
-#gpu-experience .gx-rt-tag-right { right: 0.7rem; color: var(--gx-teal); border-color: rgba(45, 212, 191, 0.4); }
+#gpu-experience .gx-rt-tag-right { right: 0.7rem; color: var(--link); border-color: var(--focus); }
 
 #gpu-experience #gx-rt-divider {
   width: 100%;
   margin-top: 0.7rem;
-  accent-color: var(--gx-teal);
+  accent-color: var(--link);
 }
 
 #gpu-experience .gx-rt-controls {
@@ -1291,14 +945,14 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   gap: 0.5rem;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--gx-text);
+  color: var(--ink);
   cursor: pointer;
 }
 
 #gpu-experience .gx-check input {
   width: 16px;
   height: 16px;
-  accent-color: var(--gx-teal);
+  accent-color: var(--link);
 }
 
 /* ---------- 08 · architecture widgets ----------------------------------- */
@@ -1314,17 +968,17 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 #gpu-experience .gx-code {
   margin: 0 0 0.9rem;
   padding: 0.65rem 0.9rem;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--gx-deep);
+  background: var(--white);
   overflow-x: auto;
 }
 
 #gpu-experience .gx-code code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
   line-height: 1.6;
-  color: #7dd3fc;
+  color: var(--link);
   background: none;
   padding: 0;
 }
@@ -1344,11 +998,11 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 
 #gpu-experience .gx-pass-label {
   flex: 0 0 92px;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 #gpu-experience .gx-pass-lanes {
@@ -1361,12 +1015,12 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   width: 9px;
   height: 15px;
   border-radius: 3px;
-  background: var(--gx-c-teal);
+  background: var(--series-teal);
 }
 
 #gpu-experience .gx-th.is-masked {
   background: transparent;
-  border: 1px dashed var(--gx-line-strong);
+  border: 1px dashed var(--focus);
 }
 
 #gpu-experience .gx-widget-note {
@@ -1374,10 +1028,10 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   min-height: 2.4em;
   font-size: 0.88rem;
   line-height: 1.6;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
-#gpu-experience .gx-widget-note strong { color: var(--gx-text-strong); }
+#gpu-experience .gx-widget-note strong { color: var(--ink); }
 
 #gpu-experience .gx-occ-slots {
   display: grid;
@@ -1389,13 +1043,13 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 #gpu-experience .gx-occ-slot {
   height: 15px;
   border-radius: 3px;
-  border: 1px dashed var(--gx-line-strong);
+  border: 1px dashed var(--focus);
   background: transparent;
 }
 
 #gpu-experience .gx-occ-slot.is-filled {
   border: 0;
-  background: var(--gx-c-teal);
+  background: var(--series-teal);
 }
 
 #gpu-experience .gx-coal-viz {
@@ -1412,38 +1066,38 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 
 #gpu-experience .gx-coal-row-label {
   margin: 0.4rem 0 0.1rem;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 #gpu-experience .gx-coal-thread {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--gx-c-teal);
+  background: var(--series-teal);
 }
 
 #gpu-experience .gx-coal-sector {
   width: 22px;
   height: 14px;
   border-radius: 3px;
-  border: 1px solid var(--gx-line-strong);
-  background: var(--gx-deep);
+  border: 1px solid var(--focus);
+  background: var(--white);
 }
 
 #gpu-experience .gx-coal-sector.is-hit {
-  background: var(--gx-c-violet);
-  border-color: var(--gx-c-violet);
+  background: var(--series-violet);
+  border-color: var(--link);
 }
 
 #gpu-experience .gx-coal-more {
   align-self: center;
-  font-size: 0.75rem;
-  color: var(--gx-faint);
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-family: var(--mono);
 }
 
 /* ---------- 09 · metrics ------------------------------------------------ */
@@ -1455,14 +1109,13 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 }
 
 #gpu-experience .gx-metric {
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-panel);
-  transition: border-color 0.15s ease;
+  background: var(--white);
 }
 
 #gpu-experience .gx-metric[open] {
-  border-color: rgba(45, 212, 191, 0.45);
+  border-color: var(--focus);
 }
 
 #gpu-experience .gx-metric summary {
@@ -1473,7 +1126,7 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   padding: 0.95rem 1.2rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--gx-text-strong);
+  color: var(--ink);
   cursor: pointer;
   list-style: none;
 }
@@ -1481,11 +1134,11 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
 #gpu-experience .gx-metric summary::-webkit-details-marker { display: none; }
 
 #gpu-experience .gx-metric summary .gx-chip {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mono);
   text-transform: none;
   letter-spacing: 0;
-  color: var(--gx-teal);
-  border-color: rgba(45, 212, 191, 0.3);
+  color: var(--link);
+  border-color: var(--focus);
 }
 
 #gpu-experience .gx-metric-body {
@@ -1496,10 +1149,10 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   margin: 0 0 0.55rem;
   font-size: 0.9rem;
   line-height: 1.62;
-  color: var(--gx-text);
+  color: var(--ink);
 }
 
-#gpu-experience .gx-metric-body p strong { color: var(--gx-teal); }
+#gpu-experience .gx-metric-body p strong { color: var(--link); }
 
 /* ---------- 10 · timeline ----------------------------------------------- */
 
@@ -1517,23 +1170,22 @@ html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal].is-in :is(.gx-
   padding: 0.25rem 0.25rem 1.1rem;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
-  scrollbar-color: var(--gx-line-strong) transparent;
+  scrollbar-color: var(--focus) transparent;
 }
 
 #gpu-experience .gx-era {
   flex: 0 0 clamp(240px, 28vw, 310px);
   scroll-snap-align: start;
   padding: 1.2rem 1.3rem;
-  border: 1px solid var(--gx-line);
-  border-left: 3px solid var(--gx-teal-deep);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--focus);
   border-radius: 12px;
-  background: var(--gx-panel);
+  background: var(--white);
 }
 
 html.gx-js #gpu-experience .gx-era {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
 html.gx-js #gpu-experience .gx-era.is-in {
@@ -1544,24 +1196,24 @@ html.gx-js #gpu-experience .gx-era.is-in {
 #gpu-experience .gx-era-year {
   display: inline-block;
   margin-bottom: 0.6rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--gx-teal);
+  color: var(--link);
 }
 
 #gpu-experience .gx-era h3 {
   margin: 0 0 0.5rem;
   font-size: 1.02rem;
   font-weight: 700;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-era p {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.6;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
 /* ---------- 11 · playground --------------------------------------------- */
@@ -1572,18 +1224,18 @@ html.gx-js #gpu-experience .gx-era.is-in {
   gap: 1.1rem 1.6rem;
   align-items: end;
   padding: 1.4rem 1.5rem;
-  border: 1px solid var(--gx-line);
-  border-radius: 14px;
-  background: var(--gx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
   margin-bottom: 1.25rem;
 }
 
 #gpu-experience .gx-pg-peak {
   grid-column: 1 / -1;
   margin: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.82rem;
-  color: var(--gx-faint);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 #gpu-experience #gx-pg-run {
@@ -1606,9 +1258,9 @@ html.gx-js #gpu-experience .gx-era.is-in {
 #gpu-experience #gx-pg-canvas {
   aspect-ratio: 16 / 9;
   height: 100%;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-deep);
+  background: var(--white);
 }
 
 #gpu-experience .gx-pg-results {
@@ -1616,9 +1268,9 @@ html.gx-js #gpu-experience .gx-era.is-in {
   flex-direction: column;
   gap: 1rem;
   padding: 1.3rem 1.4rem;
-  border: 1px solid var(--gx-line);
-  border-radius: 14px;
-  background: var(--gx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #gpu-experience .gx-bar-row {
@@ -1630,17 +1282,17 @@ html.gx-js #gpu-experience .gx-era.is-in {
 }
 
 #gpu-experience .gx-bar-name {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
 #gpu-experience .gx-bar-track {
   display: block;
   height: 12px;
   border-radius: 6px;
-  background: var(--gx-deep);
-  border: 1px solid var(--gx-line);
+  background: var(--white);
+  border: 1px solid var(--rule);
   overflow: hidden;
 }
 
@@ -1649,18 +1301,17 @@ html.gx-js #gpu-experience .gx-era.is-in {
   width: 0%;
   height: 100%;
   border-radius: 6px;
-  transition: width 0.7s ease;
 }
 
-#gpu-experience .gx-bar-row[data-bar='compute'] .gx-bar-track i { background: var(--gx-c-teal); }
-#gpu-experience .gx-bar-row[data-bar='memory'] .gx-bar-track i { background: var(--gx-c-violet); }
-#gpu-experience .gx-bar-row[data-bar='pcie'] .gx-bar-track i { background: var(--gx-c-amber); }
+#gpu-experience .gx-bar-row[data-bar='compute'] .gx-bar-track i { background: var(--series-teal); }
+#gpu-experience .gx-bar-row[data-bar='memory'] .gx-bar-track i { background: var(--series-violet); }
+#gpu-experience .gx-bar-row[data-bar='pcie'] .gx-bar-track i { background: var(--series-amber); }
 
 #gpu-experience .gx-bar-val {
   min-width: 64px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  color: var(--gx-muted);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--link);
   text-align: right;
 }
 
@@ -1671,37 +1322,37 @@ html.gx-js #gpu-experience .gx-era.is-in {
   gap: 1rem;
   margin: 0;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--gx-line);
+  border-top: 1px solid var(--rule);
 }
 
 #gpu-experience .gx-pg-total span {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 #gpu-experience .gx-pg-total output {
   font-size: 1.55rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--gx-text-strong);
+  color: var(--ink);
 }
 
 #gpu-experience .gx-pg-verdict {
   margin: 0;
   padding: 0.75rem 0.9rem;
-  border-left: 3px solid var(--gx-teal);
+  border-left: 3px solid var(--link);
   border-radius: 0 8px 8px 0;
-  background: rgba(45, 212, 191, 0.07);
+  background: var(--wash);
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--gx-text);
+  color: var(--ink);
 }
 
-#gpu-experience .gx-pg-verdict.is-mem { border-left-color: var(--gx-c-violet); background: rgba(139, 92, 246, 0.08); }
-#gpu-experience .gx-pg-verdict.is-spill { border-left-color: var(--gx-c-amber); background: rgba(217, 119, 6, 0.08); }
+#gpu-experience .gx-pg-verdict.is-mem { border-left-color: var(--link); background: var(--wash); }
+#gpu-experience .gx-pg-verdict.is-spill { border-left-color: var(--link); background: var(--wash); }
 
 #gpu-experience .gx-pg-roofline {
   margin-top: 1.5rem;
@@ -1710,9 +1361,9 @@ html.gx-js #gpu-experience .gx-era.is-in {
 #gpu-experience #gx-pg-roof {
   max-width: 780px;
   aspect-ratio: 16 / 7;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-deep);
+  background: var(--white);
 }
 
 /* ---------- next stops --------------------------------------------------- */
@@ -1731,16 +1382,15 @@ html.gx-js #gpu-experience .gx-era.is-in {
 #gpu-experience .gx-next {
   display: block;
   padding: 1.1rem;
-  border: 1px solid var(--gx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--gx-panel);
+  background: var(--white);
   text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 #gpu-experience .gx-next:hover,
 #gpu-experience .gx-next:focus-visible {
-  border-color: var(--gx-teal);
+  border-color: var(--link);
   transform: translateY(-2px);
 }
 
@@ -1749,14 +1399,14 @@ html.gx-js #gpu-experience .gx-era.is-in {
   margin-bottom: 0.45rem;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--gx-teal);
+  color: var(--link);
 }
 
 #gpu-experience .gx-next p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--gx-muted);
+  color: var(--link);
 }
 
 /* ---------- outro -------------------------------------------------------- */
@@ -1765,7 +1415,7 @@ html.gx-js #gpu-experience .gx-era.is-in {
   max-width: 1120px;
   margin-inline: auto;
   padding: 4rem 0 2.5rem;
-  border-top: 1px solid var(--gx-line);
+  border-top: 1px solid var(--rule);
   text-align: center;
   /* This outro is a <footer>, and Chirpy's theme sets a bare `footer { height:
      5rem }` for the SITE footer. With border-box, that fixed height collapses
@@ -1784,7 +1434,7 @@ html.gx-js #gpu-experience .gx-era.is-in {
   margin: 0 auto 2rem;
   font-size: 1.02rem;
   line-height: 1.75;
-  color: var(--gx-muted);
+  color: var(--link);
   text-align: left;
   text-wrap: pretty;
 }
@@ -1794,20 +1444,20 @@ html.gx-js #gpu-experience .gx-era.is-in {
   font-size: clamp(1.1rem, 2.4vw, 1.45rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--gx-text-strong);
+  color: var(--ink);
   text-wrap: balance;
 }
 
 #gpu-experience .gx-outro-line span {
-  color: var(--gx-teal);
+  color: var(--link);
 }
 
 #gpu-experience .gx-outro-small {
   max-width: 64ch;
   margin: 0 auto;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.7;
-  color: var(--gx-faint);
+  color: var(--muted);
 }
 
 /* ---------- reduced motion ----------------------------------------------- */
@@ -1817,21 +1467,12 @@ html.gx-js #gpu-experience .gx-era.is-in {
   html.gx-js #gpu-experience .gx-era {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 
   html.gx-js #gpu-experience :is(.gx-lat, .gx-prec)[data-gx-reveal] :is(.gx-lat-bar, .gx-prec-bar) i {
     width: var(--w, 0%);
-    transition: none;
-  }
-
-  #gpu-experience .gx-hero-scrollhint span {
-    animation: none;
   }
 
   #gpu-experience .gx-memseg,
   #gpu-experience .gx-bar-track i,
-  #gpu-experience .gx-part rect {
-    transition: none;
-  }
 }

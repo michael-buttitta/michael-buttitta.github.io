@@ -48,7 +48,13 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="ai-hero" id="top">
-    <canvas id="ai-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <path d="M32 16h256v104H32z" fill="white"/>
+      <path d="M64 16v52H32m64-52v26h64v52h-32M96 68v26H64m32 26V94m32-52v26m64-26h64v26h-32v26h-32V68m64 26h32"/>
+      <path d="M48 30v24h32v26h32v28h64V29h94v50h-29v29" stroke-width="8"/>
+      <path class="trace" d="M48 30v24h32v26h32v28h64V29h94v50h-29v29" stroke-width="5"/>
+      <circle cx="48" cy="30" r="7" fill="white"/><circle class="signal" cx="241" cy="108" r="7"/>
+    </svg>
     <div class="ai-hero-inner">
       <p class="ai-kicker">An interactive exhibit</p>
       <h1 class="ai-hero-title">Understanding Artificial Intelligence</h1>
@@ -62,7 +68,6 @@ extra_js:
         <span class="ai-hero-hint">14 chapters &middot; live simulations &middot; no hype</span>
       </div>
     </div>
-    <div class="ai-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <!-- ================================================================

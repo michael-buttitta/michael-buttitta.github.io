@@ -142,13 +142,7 @@
      Shared canvas / animation utilities
      ========================================================================== */
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d', free: '#273449'
-  };
+  var C = window.exhibitColors;
 
   /* Fit a canvas's backing store to its CSS box (devicePixelRatio-aware).
      Guards against zero-size layout while the page is hidden/prerendered. */
@@ -280,132 +274,6 @@
   }
 
   /* ==========================================================================
-     HERO — an ambient network exchanging blocks
-     ========================================================================== */
-
-  function initHero() {
-    var canvas = $('#bc-hero-canvas');
-    if (!canvas) { return; }
-    var cv = setupCanvas(canvas);
-    var ctx = cv.ctx, st = cv.state;
-    var rng = makeRng(20080131);
-
-    var N = 42;
-    var nodes = [];
-    var i, j;
-    for (i = 0; i < N; i++) {
-      nodes.push({
-        x: rng(), y: rng(),
-        vx: (rng() - 0.5) * 0.004, vy: (rng() - 0.5) * 0.004,
-        pulse: 0
-      });
-    }
-    var packets = [];   /* {a, b, t, speed, block} */
-
-    function neighbors(idx, k) {
-      var n = nodes[idx];
-      return nodes
-        .map(function (m, mi) {
-          var dx = m.x - n.x, dy = m.y - n.y;
-          return { i: mi, d: dx * dx + dy * dy };
-        })
-        .filter(function (e) { return e.i !== idx; })
-        .sort(function (a, b) { return a.d - b.d; })
-        .slice(0, k)
-        .map(function (e) { return e.i; });
-    }
-
-    function spawnPacket() {
-      var a = Math.floor(rng() * N);
-      var ns = neighbors(a, 4);
-      var b = ns[Math.floor(rng() * ns.length)];
-      var block = rng() < 0.22;
-      packets.push({ a: a, b: b, t: 0, speed: 0.35 + rng() * 0.5, block: block });
-      if (block) { nodes[a].pulse = 1; }
-    }
-
-    function draw(dt) {
-      var w = st.w, h = st.h;
-      if (w < 2) { return; }
-      ctx.clearRect(0, 0, w, h);
-
-      var k;
-      for (k = 0; k < N; k++) {
-        var n = nodes[k];
-        n.x += n.vx * dt * 0.06;
-        n.y += n.vy * dt * 0.06;
-        if (n.x < 0.02 || n.x > 0.98) { n.vx *= -1; }
-        if (n.y < 0.02 || n.y > 0.98) { n.vy *= -1; }
-        n.pulse = Math.max(0, n.pulse - dt / 900);
-      }
-
-      /* edges to near neighbors */
-      ctx.lineWidth = 1;
-      for (k = 0; k < N; k++) {
-        var ns = neighbors(k, 3);
-        for (j = 0; j < ns.length; j++) {
-          if (ns[j] < k) { continue; }
-          var m = nodes[ns[j]];
-          ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
-          ctx.beginPath();
-          ctx.moveTo(nodes[k].x * w, nodes[k].y * h);
-          ctx.lineTo(m.x * w, m.y * h);
-          ctx.stroke();
-        }
-      }
-
-      /* packets */
-      packets = packets.filter(function (p) {
-        p.t += (dt / 1000) * p.speed;
-        var a = nodes[p.a], b = nodes[p.b];
-        if (p.t >= 1) { b.pulse = Math.max(b.pulse, 0.7); return false; }
-        var x = (a.x + (b.x - a.x) * p.t) * w;
-        var y = (a.y + (b.y - a.y) * p.t) * h;
-        if (p.block) {
-          ctx.fillStyle = C.teal;
-          roundRect(ctx, x - 4, y - 4, 8, 8, 2);
-          ctx.fill();
-        } else {
-          ctx.fillStyle = 'rgba(2, 132, 199, 0.85)';
-          ctx.beginPath();
-          ctx.arc(x, y, 2.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        return true;
-      });
-
-      /* nodes */
-      for (k = 0; k < N; k++) {
-        var nd = nodes[k];
-        var x2 = nd.x * w, y2 = nd.y * h;
-        if (nd.pulse > 0) {
-          ctx.fillStyle = 'rgba(45, 212, 191, ' + (0.25 * nd.pulse) + ')';
-          ctx.beginPath();
-          ctx.arc(x2, y2, 10 + 8 * (1 - nd.pulse), 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = nd.pulse > 0.4 ? C.teal : C.lineStrong;
-        ctx.beginPath();
-        ctx.arc(x2, y2, 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    if (reduced()) {
-      draw(0);
-      return;
-    }
-
-    var acc = 0;
-    var loop = makeLoop(function (t, dt) {
-      acc += dt;
-      if (acc > 260) { acc = 0; spawnPacket(); }
-      draw(dt);
-    });
-    onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
-  }
-
-  /* ==========================================================================
      01 · THE TRUST PROBLEM
      ========================================================================== */
 
@@ -471,7 +339,7 @@
         roundRect(ctx, cx - 16, cy - 12, 32, 24, 5);
         ctx.fill();
         ctx.fillStyle = C.strong;
-        ctx.font = '600 9px Inter, sans-serif';
+        ctx.font = '600 9px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('LEDGER', cx, cy + 3);
       }
@@ -516,7 +384,7 @@
         ctx.fill();
         ctx.stroke();
         /* mini ledger lines */
-        ctx.strokeStyle = fl < -0.05 ? 'rgba(225, 29, 72, 0.8)' : 'rgba(148, 163, 184, 0.55)';
+        ctx.strokeStyle = fl < -0.05 ? 'rgba(225, 29, 72, 0.8)' : 'rgba(19, 41, 75, 0.55)';
         ctx.lineWidth = 1;
         var l;
         for (l = 0; l < 3; l++) {
@@ -639,7 +507,7 @@
       if (mode === 'central') {
         for (i = 0; i < NP; i++) {
           var p = peerPos(i);
-          ctx.strokeStyle = downSet[-1] ? 'rgba(225, 29, 72, 0.18)' : 'rgba(51, 65, 85, 0.55)';
+          ctx.strokeStyle = downSet[-1] ? 'rgba(225, 29, 72, 0.18)' : 'rgba(19, 41, 75, 0.55)';
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(cx, cy); ctx.stroke();
         }
       } else {
@@ -648,7 +516,7 @@
             var d = Math.min((j - i), NP - (j - i));
             if (d > 3) { continue; }
             var a = peerPos(i), b = peerPos(j);
-            ctx.strokeStyle = (downSet[i] || downSet[j]) ? 'rgba(225, 29, 72, 0.12)' : 'rgba(51, 65, 85, 0.45)';
+            ctx.strokeStyle = (downSet[i] || downSet[j]) ? 'rgba(225, 29, 72, 0.12)' : 'rgba(19, 41, 75, 0.45)';
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
@@ -681,7 +549,7 @@
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = dn ? C.rose : C.strong;
-        ctx.font = '700 9px Inter, sans-serif';
+        ctx.font = '700 9px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(dn ? 'DOWN' : 'SERVER', cx, cy + 3);
       }
@@ -1142,7 +1010,7 @@
         if (e < a) { return C.lineStrong; }
         if (e < a + 320) { return C.sky; }
         if (e < a + 950) { return C.amber; }
-        return 'rgba(148, 163, 184, 0.8)';
+        return 'rgba(19, 41, 75, 0.8)';
       }
       /* fork */
       var tA = sim.dA[i] / V * 1000;
@@ -1176,7 +1044,7 @@
 
       /* faint links inside clusters for texture */
       ctx.lineWidth = 0.6;
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.28)';
+      ctx.strokeStyle = 'rgba(19, 41, 75, 0.28)';
       for (i = 0; i < N; i += 3) {
         var j = (i + 7) % N;
         if (dist(i, j) < 0.16) {
@@ -1820,7 +1688,7 @@
      page becomes visible or the user first interacts. */
   function boot() {
     var inits = [
-      initReveal, initRail, initHero, initTrust, initSystems, initAnatomy,
+      initReveal, initRail, initTrust, initSystems, initAnatomy,
       initHashing, initTamper, initConsensusNet, initMechanisms,
       initContracts, initQuiz, initPlayground
     ];

@@ -41,10 +41,6 @@
     return node;
   }
 
-  function catColor(t) {
-    var cat = G.categories[t.cat];
-    return cat ? cat.color : '#2DD4BF';
-  }
 
   function radiusOf(t) {
     if (t.capstone) { return R + 12; }
@@ -133,7 +129,7 @@
           (t.url ? '' : ' — coming soon') +
           (stateText(t.id) ? ', ' + stateText(t.id) : '') + '. Opens details.'
       }, gNodes);
-      g.style.setProperty('--cat', catColor(t));
+
       g.dataset.id = t.id;
 
       var float = el('g', { 'class': 'tm-node-float' }, g);
@@ -157,7 +153,7 @@
         'class': 'tm-node-glyph',
         y: t.url ? -4 : -2,
         'font-size': t.url ? 26 : 19
-      }, float).textContent = t.fa;
+      }, float).textContent = t.url ? String(G.topics.indexOf(t) + 1).padStart(2, '0') : '…';
 
       el('text', {
         'class': 'tm-node-label',
@@ -276,7 +272,7 @@
     hideTooltip();
 
     var html = '';
-    html += '<span class="tm-panel-cat" style="--cat:' + catColor(t) + '">' +
+    html += '<span class="tm-panel-cat">' +
       (G.categories[t.cat] ? G.categories[t.cat].name : '') + '</span>';
     html += '<h3 id="tm-panel-title" tabindex="-1">' + t.name + '</h3>';
     html += '<p>' + (t.blurb || t.tagline) + '</p>';
@@ -312,7 +308,7 @@
       html += '<a class="tm-panel-cta" href="' + t.url + '">' +
         (G.progress.stateOf(id) === 2 ? 'Revisit' : 'Explore') + ' ' + t.short +
         ' →</a>';
-      if (st) html += ' <span class="tm-panel-cat" style="--cat:#2DD4BF">' + st + '</span>';
+      if (st) html += ' <span class="tm-panel-cat">' + st + '</span>';
     } else {
       html += '<span class="tm-panel-soon">Coming soon to the map</span>';
     }
@@ -522,16 +518,16 @@
 
   function initFilters() {
     var wrap = document.getElementById('tm-filters');
-    var cats = [{ key: null, name: 'All', color: '#2DD4BF' }];
+    var cats = [{ key: null, name: 'All' }];
     Object.keys(G.categories).forEach(function (key) {
-      cats.push({ key: key, name: G.categories[key].name, color: G.categories[key].color });
+      cats.push({ key: key, name: G.categories[key].name });
     });
 
     cats.forEach(function (c) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tm-chip' + (c.key === null ? ' is-on' : '');
-      btn.style.setProperty('--cat', c.color);
+
       btn.setAttribute('aria-pressed', c.key === null ? 'true' : 'false');
       btn.innerHTML = '<span class="tm-chip-dot" aria-hidden="true"></span>' + c.name;
       btn.addEventListener('click', function () {
@@ -606,7 +602,7 @@
     }
     wrap.innerHTML =
       '<a class="tm-continue-card" href="' + target.url + '">' +
-      '<span class="tm-continue-icon"><i class="fas fa-location-arrow" aria-hidden="true"></i></span>' +
+      '<span class="tm-continue-icon">→</span>' +
       '<span><span class="tm-continue-kicker">' + kicker + '</span>' +
       '<span class="tm-continue-name">' + target.name + '</span></span>' +
       '<span class="tm-continue-arrow" aria-hidden="true">→</span></a>';

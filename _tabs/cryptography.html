@@ -48,7 +48,13 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="cy-hero" id="top">
-    <canvas id="cy-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <path d="M39 28h241M39 54h241M39 80h241M39 106h241" stroke-dasharray="3 5"/>
+      <path d="M129 64V43a31 31 0 0 1 62 0v21h-12V43a19 19 0 0 0-38 0v21z" fill="white"/>
+      <rect x="114" y="57" width="92" height="66" rx="7" class="signal"/>
+      <path fill="white" d="M156 91a10 10 0 1 1 8 0l3 16h-14z"/>
+      <path d="M63 16v46m19-35v46M50 34h46M50 50h46m188 13v30m-32-19h62" transform="translate(-8 4)"/>
+    </svg>
     <div class="cy-hero-inner">
       <p class="cy-kicker">An interactive exhibit</p>
       <h1 class="cy-hero-title">Understanding Cryptography</h1>
@@ -61,7 +67,6 @@ extra_js:
         <span class="cy-hero-hint">13 chapters &middot; real cryptography, live in your browser &middot; no installs</span>
       </div>
     </div>
-    <div class="cy-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <!-- ================================================================

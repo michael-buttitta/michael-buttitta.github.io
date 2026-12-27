@@ -50,7 +50,14 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="cl-hero" id="top">
-    <canvas id="cl-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <path fill="white" d="M122 84a29 29 0 1 1-8-57 43 43 0 0 1 78 6 26 26 0 1 1 5 51z"/>
+      <path d="M35 101V63h32m218 38V63h-32M35 101H285M160 55v46"/>
+      <g id="server"><rect width="74" height="18" x="6" y="89" fill="white"/><rect width="74" height="17" x="6" y="107" class="signal"/>
+      <path d="M14 98h5m4 0h5m8 0h34m-56 17h5m4 0h5m8 0h34"/></g>
+      <use href="#server" x="117"/><use href="#server" x="234"/>
+      <circle class="signal" cx="160" cy="52" r="9"/>
+    </svg>
     <div class="cl-hero-inner">
       <p class="cl-kicker">An interactive exhibit</p>
       <h1 class="cl-hero-title">Understanding Cloud Computing</h1>
@@ -63,7 +70,6 @@ extra_js:
         <span class="cl-hero-hint">15 chapters &middot; live simulations &middot; no vendor pitch</span>
       </div>
     </div>
-    <div class="cl-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <!-- ================================================================

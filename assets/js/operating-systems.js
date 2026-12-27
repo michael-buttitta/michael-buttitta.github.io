@@ -14,7 +14,7 @@
    of FCFS / Round Robin / Priority over a fixed workload — the Gantt chart,
    wait times, and switch counts are computed, not staged. The memory grid,
    virtual-memory translator, and file-system blocks track real state
-   (allocations, mappings, refcounts). The hero board, context-switch scene,
+   (allocations, mappings, refcounts). The context-switch scene,
    and control center are honest cartoons built to teach concepts, and the
    page copy says so where it matters.
    ============================================================================ */
@@ -44,13 +44,7 @@
     if (kind === 'bad') { el.classList.add('is-bad'); }
   }
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d', free: '#273449'
-  };
+  var C = window.exhibitColors;
 
   /* Fit a canvas's backing store to its CSS box (devicePixelRatio-aware). */
   function setupCanvas(canvas, onResize) {
@@ -133,7 +127,7 @@
     ctx.stroke();
     if (opts.label) {
       ctx.fillStyle = opts.color || C.text;
-      ctx.font = (opts.font || '600 12px') + ' Inter, sans-serif';
+      ctx.font = (opts.font || '600 12px') + ' "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(opts.label, x + w / 2, y + h / 2 + (opts.dy || 0));
@@ -183,16 +177,7 @@
     });
   }
 
-  /* ==========================================================================
-     Hero — a motherboard waking up as the OS boots
-     ========================================================================== */
-
   function initHero() {
-    var canvas = $('#os-hero-canvas');
-    if (!canvas) { return; }
-    var cv = setupCanvas(canvas, function () { draw(performance.now()); });
-    var ctx = cv.ctx, st = cv.state;
-
     var BOOTLINES = [
       'Reached target: Graphical Interface',
       'Started scheduler on 8 CPUs',
@@ -205,162 +190,18 @@
     var lineEl = $('#os-hero-bootline');
     var lineIdx = 0;
 
-    function layout() {
-      var w = st.w, h = st.h;
-      var cx = w / 2, cy = h / 2;
-      var cpu = { x: cx - 46, y: cy - 46, w: 92, h: 92 };
-      var parts = [
-        { x: cx + 150, y: cy - 110, w: 26, h: 88, label: 'RAM' },
-        { x: cx + 190, y: cy - 110, w: 26, h: 88, label: 'RAM' },
-        { x: cx - 230, y: cy - 120, w: 74, h: 46, label: 'NIC' },
-        { x: cx - 250, y: cy + 60, w: 90, h: 52, label: 'SSD' },
-        { x: cx + 140, y: cy + 60, w: 110, h: 58, label: 'GPU' },
-        { x: cx - 60, y: cy - 170, w: 120, h: 30, label: 'FIRMWARE' }
-      ];
-      var traces = parts.map(function (p) {
-        var px = p.x + p.w / 2, py = p.y + p.h / 2;
-        var midx = px, midy = cy;
-        if (Math.abs(py - cy) > Math.abs(px - cx)) { midx = cx; midy = py; }
-        return [{ x: cx, y: cy }, { x: midx, y: midy }, { x: px, y: py }];
-      });
-      return { cpu: cpu, parts: parts, traces: traces, cx: cx, cy: cy };
-    }
-
-    var pulses = [];
-    var procs = [];
-    var t0 = performance.now();
-
-    function tracePoint(tr, p) {
-      var seg = p < 0.5 ? 0 : 1;
-      var lp = (p - seg * 0.5) * 2;
-      var a = tr[seg], b = tr[seg + 1];
-      return { x: a.x + (b.x - a.x) * lp, y: a.y + (b.y - a.y) * lp };
-    }
-
-    function draw(now) {
-      var w = st.w, h = st.h;
-      if (w < 60 || h < 60) { return; }
-      var L = layout();
-      var age = reduced() ? 60000 : now - t0;
-      var boot = clamp(age / 14000, 0, 1);
-      ctx.clearRect(0, 0, w, h);
-
-      /* faint board grid */
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.55)';
-      ctx.lineWidth = 1;
-      for (var gx = 0; gx < w; gx += 46) {
-        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-      }
-      for (var gy = 0; gy < h; gy += 46) {
-        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-      }
-
-      /* traces light up as boot progresses */
-      L.traces.forEach(function (tr, i) {
-        var lit = boot > (i + 1) / (L.traces.length + 1);
-        ctx.strokeStyle = lit ? 'rgba(45, 212, 191, 0.4)' : 'rgba(51, 65, 85, 0.7)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(tr[0].x, tr[0].y);
-        ctx.lineTo(tr[1].x, tr[1].y);
-        ctx.lineTo(tr[2].x, tr[2].y);
-        ctx.stroke();
-      });
-
-      /* components */
-      L.parts.forEach(function (p, i) {
-        var lit = boot > (i + 1) / (L.parts.length + 1);
-        drawBox(ctx, p.x, p.y, p.w, p.h, {
-          r: 6,
-          fill: lit ? 'rgba(20, 184, 166, 0.08)' : 'rgba(11, 17, 32, 0.9)',
-          stroke: lit ? 'rgba(45, 212, 191, 0.5)' : C.lineStrong,
-          label: p.w > 40 ? p.label : '',
-          color: lit ? C.teal : C.faint,
-          font: '700 9px'
-        });
-        if (p.w <= 40) {
-          ctx.save();
-          ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
-          ctx.rotate(-Math.PI / 2);
-          ctx.fillStyle = lit ? C.teal : C.faint;
-          ctx.font = '700 9px Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(p.label, 0, 3);
-          ctx.restore();
-        }
-      });
-
-      /* CPU */
-      var glow = 0.25 + 0.75 * boot;
-      drawBox(ctx, L.cpu.x, L.cpu.y, L.cpu.w, L.cpu.h, {
-        r: 10,
-        fill: 'rgba(45, 212, 191, ' + (0.05 + 0.08 * boot) + ')',
-        stroke: 'rgba(45, 212, 191, ' + glow + ')',
-        lw: 2, label: 'KERNEL', color: C.teal, font: '800 13px'
-      });
-
-      if (!reduced()) {
-        /* pulses along lit traces */
-        if (Math.random() < 0.06 + 0.2 * boot) {
-          var ti = Math.floor(Math.random() * L.traces.length);
-          if (boot > (ti + 1) / (L.traces.length + 1)) {
-            pulses.push({ tr: ti, p: 0, out: Math.random() < 0.5 });
-          }
-        }
-        pulses = pulses.filter(function (pl) { return pl.p < 1; });
-        pulses.forEach(function (pl) {
-          pl.p += 0.014;
-          var pt = tracePoint(L.traces[pl.tr], pl.out ? pl.p : 1 - pl.p);
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = pl.out ? C.teal : C.sky;
-          ctx.fill();
-        });
-
-        /* processes appear around the kernel as the system comes alive */
-        var want = Math.floor(boot * 10);
-        while (procs.length < want) {
-          procs.push({ a: Math.random() * Math.PI * 2, r: 90 + Math.random() * 40, s: 0.0002 + Math.random() * 0.0004 });
-        }
-        procs.forEach(function (pr) {
-          pr.a += pr.s * 16;
-          var px = L.cx + Math.cos(pr.a) * pr.r * 1.6;
-          var py = L.cy + Math.sin(pr.a) * pr.r * 0.75;
-          ctx.beginPath();
-          ctx.arc(px, py, 3, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(2, 132, 199, 0.7)';
-          ctx.fill();
-        });
-      } else {
-        /* static final state: everything lit */
-        for (var k = 0; k < 10; k++) {
-          var a = (k / 10) * Math.PI * 2;
-          ctx.beginPath();
-          ctx.arc(L.cx + Math.cos(a) * 150, L.cy + Math.sin(a) * 78, 3, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(2, 132, 199, 0.7)';
-          ctx.fill();
-        }
-      }
-    }
-
-    var loop = makeLoop(function (t) { draw(t); });
-    if (reduced()) {
-      draw(performance.now());
-    } else {
-      /* The boot-log ticker rides the same on-screen gate as the animation, so it
-         stops cycling once the hero scrolls away instead of running forever. */
+    if (lineEl && !reduced()) {
       var lineTimer = null;
-      onScreen(canvas, function () {
-        loop.start();
-        if (lineEl && lineTimer === null) {
+      onScreen(lineEl, function () {
+        if (lineTimer === null) {
           lineTimer = setInterval(function () {
             lineIdx = (lineIdx + 1) % BOOTLINES.length;
             lineEl.textContent = BOOTLINES[lineIdx];
           }, 2600);
         }
       }, function () {
-        loop.stop();
-        if (lineTimer !== null) { clearInterval(lineTimer); lineTimer = null; }
+        clearInterval(lineTimer);
+        lineTimer = null;
       });
     }
   }
@@ -431,12 +272,12 @@
           r: 12, fill: 'rgba(139, 92, 246, 0.07)', stroke: 'rgba(139, 92, 246, 0.55)',
           label: '', lw: 1.5
         });
-        ctx.fillStyle = '#c4b5fd';
-        ctx.font = '700 12px Inter, sans-serif';
+        ctx.fillStyle = '#63418f';
+        ctx.font = '700 12px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('OPERATING SYSTEM', L.os.x + L.os.w / 2, L.os.y + 20);
         ctx.fillStyle = C.faint;
-        ctx.font = '500 10px Inter, sans-serif';
+        ctx.font = '500 10px "IBM Plex Sans", sans-serif';
         ctx.fillText('checks · queues · dispatches', L.os.x + L.os.w / 2, L.os.y + 36);
         /* the queue, drawn as stacked slots */
         queue.forEach(function (q, i) {
@@ -923,7 +764,7 @@
         var x = timeX(L, tick, total);
         ctx.beginPath(); ctx.moveTo(x, 74); ctx.lineTo(x, h - 30); ctx.stroke();
         ctx.fillStyle = C.faint;
-        ctx.font = '500 10px Inter, sans-serif';
+        ctx.font = '500 10px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(tick + ' ms', x, h - 16);
       }
@@ -932,15 +773,15 @@
       PROCS.forEach(function (p, i) {
         var y = L.rowY(i);
         ctx.fillStyle = C.text;
-        ctx.font = '600 11px Inter, sans-serif';
+        ctx.font = '600 11px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(p.name, 10, y + L.rowH / 2);
         ctx.fillStyle = C.faint;
-        ctx.font = '500 9px Inter, sans-serif';
+        ctx.font = '500 9px "IBM Plex Sans", sans-serif';
         ctx.fillText(p.burst + ' ms of work' + (policy === 'prio' ? ' · priority ' + p.prio : ''), 10, y + L.rowH / 2 + 13);
         roundRect(ctx, L.gx, y, L.gw, L.rowH, 4);
-        ctx.fillStyle = 'rgba(30, 41, 59, 0.5)';
+        ctx.fillStyle = 'rgba(217, 234, 245, 0.5)';
         ctx.fill();
       });
 
@@ -972,7 +813,7 @@
         }
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
-        ctx.font = '700 11px Inter, sans-serif';
+        ctx.font = '700 11px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = C.faint;
         ctx.fillText('CPU:', 10, L.cpuY);
         if (runningSeg !== null) {
@@ -980,8 +821,8 @@
           ctx.fillStyle = rp.color;
           roundRect(ctx, 48, L.cpuY - 10, 130, 20, 5);
           ctx.fill();
-          ctx.fillStyle = '#0b1120';
-          ctx.font = '700 10px Inter, sans-serif';
+          ctx.fillStyle = '#d9eaf5';
+          ctx.font = '700 10px "IBM Plex Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(rp.name, 48 + 65, L.cpuY);
         } else if (tNow < total) {
@@ -991,7 +832,7 @@
 
         ctx.textAlign = 'left';
         ctx.fillStyle = C.faint;
-        ctx.font = '700 11px Inter, sans-serif';
+        ctx.font = '700 11px "IBM Plex Sans", sans-serif';
         ctx.fillText('Ready:', 200, L.cpuY);
         var qx = 248;
         PROCS.forEach(function (p) {
@@ -1015,7 +856,7 @@
         });
       } else {
         ctx.fillStyle = C.faint;
-        ctx.font = '600 12px Inter, sans-serif';
+        ctx.font = '600 12px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText('Press “Run workload” to start the simulation.', 10, L.cpuY);
@@ -1183,17 +1024,17 @@
       function drawPCB(x, label, regs, color, active) {
         drawBox(ctx, x, y, boxW, boxH, {
           r: 8, stroke: active ? color : C.lineStrong, lw: active ? 2 : 1,
-          fill: 'rgba(11, 17, 32, 0.9)'
+          fill: 'rgba(217, 234, 245, 0.9)'
         });
         ctx.fillStyle = active ? color : C.muted;
-        ctx.font = '700 11px Inter, sans-serif';
+        ctx.font = '700 11px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
         ctx.fillText(label, x + boxW / 2, y + 18);
-        ctx.font = '500 9px Inter, sans-serif';
+        ctx.font = '500 9px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = C.faint;
         ctx.fillText('saved registers (PCB)', x + boxW / 2, y + 31);
-        ctx.font = '600 10px Consolas, monospace';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'left';
         var names = ['PC', 'SP', 'R1', 'R2'];
         regs.forEach(function (v, i) {
@@ -1214,14 +1055,14 @@
         fill: runningA ? 'rgba(2, 132, 199, 0.08)' : (runningB ? 'rgba(217, 119, 6, 0.08)' : 'rgba(225, 29, 72, 0.07)')
       });
       ctx.fillStyle = cpuColor;
-      ctx.font = '700 11px Inter, sans-serif';
+      ctx.font = '700 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('CPU CORE', cX + boxW / 2, y + 18);
-      ctx.font = '500 9px Inter, sans-serif';
+      ctx.font = '500 9px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = C.faint;
       ctx.fillText(runningA ? 'running A' : runningB ? 'running B' : (saving ? 'saving state…' : 'loading state…'), cX + boxW / 2, y + 31);
       var live = involvedIsA ? regsA : regsB;
-      ctx.font = '600 10px Consolas, monospace';
+      ctx.font = '600 10px "IBM Plex Mono", monospace';
       ctx.textAlign = 'left';
       var names = ['PC', 'SP', 'R1', 'R2'];
       live.forEach(function (v, i) {
@@ -1251,7 +1092,7 @@
       /* timeline strip */
       var sy = h - 52;
       ctx.fillStyle = C.faint;
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('The core’s time (blue = A, orange = B, red = switching):', 10, sy - 8);
       var x = 10;
@@ -1363,7 +1204,7 @@
           html += '<span><i style="background:' + APPS[k].color + '"></i>' + APPS[k].label + '</span>';
         });
         if (sharedRef > 0) {
-          html += '<span><i style="background:repeating-linear-gradient(45deg,' + C.lime + ' 0 3px,#3f6212 3px 6px)"></i>shared library (×' + sharedRef + ')</span>';
+          html += '<span><i style="background:repeating-linear-gradient(45deg,' + C.lime + ' 0 3px,#1d4e79 3px 6px)"></i>shared library (×' + sharedRef + ')</span>';
         }
         html += '<span><i style="background:' + C.free + '"></i>free</span>';
         legend.innerHTML = html;
@@ -1508,7 +1349,7 @@
 
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
-      ctx.font = '700 11px Inter, sans-serif';
+      ctx.font = '700 11px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = pcol;
       ctx.fillText('Process ' + proc.toUpperCase() + ' — virtual pages', L.vx, 30);
       ctx.fillStyle = C.faint;
@@ -1533,7 +1374,7 @@
           r: 6, stroke: isHi ? C.violet : C.lineStrong, lw: isHi ? 2 : 1,
           fill: isHi ? 'rgba(139, 92, 246, 0.1)' : C.deep
         });
-        ctx.font = '600 11px Consolas, monospace';
+        ctx.font = '600 11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = t[r] === 'disk' ? C.amber : C.text;
@@ -1550,7 +1391,7 @@
         drawBox(ctx, L.fx, fy, L.fw, L.frH, {
           r: 5, stroke: hiF ? C.teal : C.lineStrong, lw: hiF ? 2 : 1, fill: fill
         });
-        ctx.font = '600 10px Consolas, monospace';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = o ? C.strong : C.faint;
@@ -2377,7 +2218,7 @@
       }
       line('cpu', C.teal);
       line('mem', C.sky);
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = C.teal;
       ctx.fillText('CPU', 8, 14);

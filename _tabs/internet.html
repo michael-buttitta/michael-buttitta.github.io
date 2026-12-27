@@ -49,7 +49,14 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="net-hero" id="top">
-    <canvas id="net-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <circle cx="160" cy="68" r="59" fill="white"/>
+      <ellipse cx="160" cy="68" rx="30" ry="59"/>
+      <path d="M160 9v118M101 68h118M112 34q48 16 96 0M112 102q48-16 96 0"/>
+      <path d="M41 88Q105-17 168 40T279 56" stroke-width="7"/>
+      <path d="M41 88Q105-17 168 40T279 56" class="trace" stroke-width="4"/>
+      <g class="signal"><circle cx="41" cy="88" r="7"/><circle cx="168" cy="40" r="7"/><circle cx="279" cy="56" r="7"/></g>
+    </svg>
     <div class="net-hero-inner">
       <p class="net-kicker">An interactive exhibit</p>
       <h1 class="net-hero-title">How the Internet Works</h1>
@@ -65,7 +72,6 @@ extra_js:
         <span class="net-hero-url-scheme">https://</span><span id="net-hero-typed">www.google.com</span><span class="net-hero-caret"></span>
       </div>
     </div>
-    <div class="net-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <p class="net-prose net-framing">

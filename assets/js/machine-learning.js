@@ -14,7 +14,7 @@
    k-means clusterer, the Q-learning maze, the gradient-descent runner, the
    polynomial over/underfitting fitter, and the ML Lab's tiny neural network
    are real implementations of the real algorithms — small, but genuinely
-   computing. The hero scene, the paradigm animation, and the data-leakage
+   computing. The the paradigm animation, and the data-leakage
    numbers are honest cartoons built to teach concepts; the captions in the
    HTML say so where it matters.
    ============================================================================ */
@@ -187,13 +187,7 @@
      Shared canvas / animation utilities
      ========================================================================== */
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d', free: '#273449'
-  };
+  var C = window.exhibitColors;
   var SERIES = [C.cTeal, C.amber, C.sky, C.rose, C.violet, C.lime];
 
   function setupCanvas(canvas, onResize) {
@@ -311,7 +305,7 @@
     ctx.lineWidth = 1;
     ctx.strokeRect(pad, pad, w - 2 * pad, h - 2 * pad);
     ctx.fillStyle = C.faint;
-    ctx.font = '600 11px Inter, sans-serif';
+    ctx.font = '600 11px "IBM Plex Sans", sans-serif';
     if (xLabel) {
       ctx.textAlign = 'center';
       ctx.fillText(xLabel, w / 2, h - 8);
@@ -371,135 +365,6 @@
       var sec = document.getElementById(id);
       if (sec) { io.observe(sec); }
     });
-  }
-
-  /* ==========================================================================
-     HERO — points organize into clusters, a boundary, a regression line
-     (honest cartoon)
-     ========================================================================== */
-
-  function initHero() {
-    var canvas = $('#ml-hero-canvas');
-    if (!canvas) { return; }
-    /* refit callback so a canvas that boots with no box redraws once it has one */
-    var cv = setupCanvas(canvas, function () { redraw(); });
-    var ctx = cv.ctx;
-    var rng = makeRng(20260729);
-    var N = 210;
-    var pts = [];
-
-    var clusterCenters = [
-      { x: 0.24, y: 0.34, c: C.cTeal },
-      { x: 0.56, y: 0.72, c: C.amber },
-      { x: 0.8, y: 0.3, c: C.sky }
-    ];
-
-    for (var i = 0; i < N; i++) {
-      var k = i % 3;
-      var cc = clusterCenters[k];
-      /* one target per phase, precomputed in unit space */
-      var clu = { x: clamp(cc.x + gauss(rng) * 0.065, 0.03, 0.97), y: clamp(cc.y + gauss(rng) * 0.075, 0.05, 0.95) };
-      var side = rng() < 0.5 ? 0 : 1;
-      var bx = rng();
-      var boundaryY = 0.85 - 0.55 * bx;
-      var off = 0.06 + rng() * 0.3;
-      var cls = { x: bx, y: clamp(boundaryY + (side ? off : -off), 0.05, 0.95) };
-      var rx = rng();
-      var reg = { x: rx, y: clamp(0.75 - 0.5 * rx + gauss(rng) * 0.05, 0.05, 0.95) };
-      pts.push({
-        x: rng(), y: rng(),
-        targets: [clu, cls, reg],
-        colors: [cc.c, side ? C.rose : C.sky, C.amber]
-      });
-    }
-
-    var PHASES = 3;
-    var phase = 0;
-    var phaseT = 0;
-    var MORPH = 1700;
-    var HOLD = 3200;
-
-    function draw(t) {
-      var w = cv.state.w, h = cv.state.h;
-      if (w < 60 || h < 60) { return; }
-      ctx.clearRect(0, 0, w, h);
-      var p = clamp(phaseT / MORPH, 0, 1);
-      var e = easeInOut(p);
-      var prev = (phase + PHASES - 1) % PHASES;
-
-      /* overlays: boundary line (phase 1) / regression line (phase 2) */
-      var lineAlpha = phaseT > MORPH * 0.7 ? clamp((phaseT - MORPH * 0.7) / 600, 0, 1) : 0;
-      if (lineAlpha > 0 && phase === 1) {
-        ctx.strokeStyle = 'rgba(45,212,191,' + 0.55 * lineAlpha + ')';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 7]);
-        ctx.beginPath();
-        ctx.moveTo(0, 0.85 * h);
-        ctx.lineTo(w, (0.85 - 0.55) * h);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-      if (lineAlpha > 0 && phase === 2) {
-        ctx.strokeStyle = 'rgba(45,212,191,' + 0.55 * lineAlpha + ')';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, 0.75 * h);
-        ctx.lineTo(w, 0.25 * h);
-        ctx.stroke();
-      }
-
-      for (var i = 0; i < pts.length; i++) {
-        var pt = pts[i];
-        var a = pt.targets[prev];
-        var b = pt.targets[phase];
-        var x = (a.x + (b.x - a.x) * e) * w;
-        var y = (a.y + (b.y - a.y) * e) * h;
-        var col = e > 0.5 ? pt.colors[phase] : pt.colors[prev];
-        ctx.fillStyle = col;
-        ctx.globalAlpha = 0.75;
-        ctx.beginPath();
-        ctx.arc(x, y, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    /* static, fully-formed clusters (reduced-motion final state) */
-    function drawStatic() {
-      var w = cv.state.w, h = cv.state.h;
-      if (w < 60 || h < 60) { return; }
-      ctx.clearRect(0, 0, w, h);
-      pts.forEach(function (pt) {
-        ctx.fillStyle = pt.colors[0];
-        ctx.globalAlpha = 0.75;
-        ctx.beginPath();
-        ctx.arc(pt.targets[0].x * w, pt.targets[0].y * h, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-    }
-
-    function redraw() {
-      if (reduced()) { drawStatic(); } else { draw(); }
-    }
-
-    if (reduced()) {
-      phase = 0;
-      phaseT = MORPH;
-      drawStatic();
-      onScreen(canvas, drawStatic);
-      return;
-    }
-
-    var loop = makeLoop(function (t, dt) {
-      phaseT += dt;
-      if (phaseT > MORPH + HOLD) {
-        phaseT = 0;
-        phase = (phase + 1) % PHASES;
-      }
-      draw(t);
-    });
-    onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
   }
 
   /* ==========================================================================
@@ -722,7 +587,7 @@
 
       /* legend */
       ctx.fillStyle = C.faint;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('dashed = truth · teal = learned model', pad + 6, pad + 16);
 
@@ -895,7 +760,7 @@
       });
 
       /* legend */
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = C.rose;
       ctx.fillText('● spam', pad + 6, pad + 16);
@@ -1212,13 +1077,13 @@
           var rect = cellRect(c, r);
           var cell = GRID[r][c];
           if (cell === 1) {
-            ctx.fillStyle = '#0d1526';
+            ctx.fillStyle = '#d9eaf5';
           } else if (cell === 2) {
             ctx.fillStyle = 'rgba(225,29,72,0.28)';
           } else if (cell === 3) {
             ctx.fillStyle = 'rgba(101,163,13,0.32)';
           } else {
-            ctx.fillStyle = 'rgba(30,41,59,0.35)';
+            ctx.fillStyle = 'rgba(217, 234, 245,0.35)';
           }
           ctx.fillRect(rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2);
 
@@ -1248,13 +1113,13 @@
       }
 
       /* labels */
-      ctx.font = '700 11px Inter, sans-serif';
+      ctx.font = '700 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       var g = cellRect(8, 0);
-      ctx.fillStyle = '#bef264';
+      ctx.fillStyle = '#1d4e79';
       ctx.fillText('GOAL', g.x + g.w / 2, g.y + g.h / 2 + 4);
       var tr = cellRect(7, 4);
-      ctx.fillStyle = '#fda4af';
+      ctx.fillStyle = '#9e2642';
       ctx.fillText('TRAP', tr.x + tr.w / 2, tr.y + tr.h / 2 + 4);
       var st = cellRect(START.c, START.r);
       ctx.fillStyle = C.muted;
@@ -1276,7 +1141,7 @@
       /* live agent */
       if (agent) {
         var ar = cellRect(agent.c, agent.r);
-        ctx.fillStyle = '#fbbf24';
+        ctx.fillStyle = '#854709';
         ctx.beginPath();
         ctx.arc(ar.x + ar.w / 2, ar.y + ar.h / 2, Math.min(ar.w, ar.h) * 0.22, 0, Math.PI * 2);
         ctx.fill();
@@ -1447,7 +1312,7 @@
       });
 
       ctx.fillStyle = C.faint;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('model (teal) · errors (red stems)', pad + 6, pad + 16);
 
@@ -1456,7 +1321,7 @@
       lctx.strokeStyle = C.line;
       lctx.strokeRect(lpad, lpad, lw - 2 * lpad, lh - 2 * lpad);
       lctx.fillStyle = C.faint;
-      lctx.font = '600 11px Inter, sans-serif';
+      lctx.font = '600 11px "IBM Plex Sans", sans-serif';
       lctx.textAlign = 'center';
       lctx.fillText('loss over iterations', lw / 2, 18);
       if (history.length > 1) {
@@ -1617,7 +1482,7 @@
       });
 
       ctx.fillStyle = C.faint;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('drag the handles to move the line', pad + 6, pad + 16);
 
@@ -1769,12 +1634,12 @@
       ctx.lineTo(X(1), h - pad + 10);
       ctx.lineTo(X(0), h - pad + 10);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(30,41,59,0.5)';
+      ctx.fillStyle = 'rgba(217, 234, 245,0.5)';
       ctx.fill();
 
       /* labels */
       ctx.fillStyle = C.faint;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('plateau', X(0.1), Y(f(0.1)) - 14);
       ctx.fillText('local dip', X(0.45), Y(f(0.45)) - 14);
@@ -1792,7 +1657,7 @@
       /* ball */
       var bx = trail.length ? trail[trail.length - 1] : startX;
       bx = clamp(bx, 0, 1);
-      ctx.fillStyle = '#fbbf24';
+      ctx.fillStyle = '#854709';
       ctx.strokeStyle = C.deep;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -2029,7 +1894,7 @@
       });
 
       ctx.fillStyle = C.faint;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('solid = training · hollow = validation · dashed = truth', pad + 6, pad + 16);
 
@@ -2039,7 +1904,7 @@
       ectx.strokeStyle = C.line;
       ectx.strokeRect(epad, epad, ew - 2 * epad, eh - 2 * epad);
       ectx.fillStyle = C.faint;
-      ectx.font = '600 11px Inter, sans-serif';
+      ectx.font = '600 11px "IBM Plex Sans", sans-serif';
       ectx.textAlign = 'center';
       ectx.fillText('error vs. complexity', ew / 2, 18);
       ectx.save();
@@ -2259,7 +2124,7 @@
       ctx.lineTo(tx, pad + ih);
       ctx.stroke();
       ctx.fillStyle = C.teal;
-      ctx.font = '700 11px Inter, sans-serif';
+      ctx.font = '700 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = T > 80 ? 'right' : 'left';
       ctx.fillText('flag as spam →', tx + (T > 80 ? -6 : 6), pad + 12);
 
@@ -2662,7 +2527,7 @@
       lctx.strokeStyle = C.line;
       lctx.strokeRect(pad, pad, w - 2 * pad, h - 2 * pad);
       lctx.fillStyle = C.faint;
-      lctx.font = '600 11px Inter, sans-serif';
+      lctx.font = '600 11px "IBM Plex Sans", sans-serif';
       lctx.textAlign = 'center';
       lctx.fillText(task === 'clu' ? 'inertia over k-means steps' : 'loss over iterations (teal = train, violet = validation)', w / 2, 17);
 
@@ -2879,7 +2744,7 @@
 
   function boot() {
     [
-      initReveal, initRail, initHero, initParadigm, initLandscape,
+      initReveal, initRail, initParadigm, initLandscape,
       initData, initSupervised, initUnsupervised, initRL,
       initTraining, initLoss, initGD, initFit, initSplit, initMetrics,
       initLab

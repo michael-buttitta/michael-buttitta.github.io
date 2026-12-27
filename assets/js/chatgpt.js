@@ -36,13 +36,7 @@
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   function reduced() { return RM.matches; }
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7', skyBright: '#38bdf8',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d', free: '#273449'
-  };
+  var C = window.exhibitColors;
 
   /* Fit a canvas's backing store to its CSS box (devicePixelRatio-aware). */
   function setupCanvas(canvas, onResize) {
@@ -194,10 +188,6 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 
-  /* ==========================================================================
-     Hero — drifting token chips + Send scrolls the story open
-     ========================================================================== */
-
   function initHero() {
     var send = $('#cg-hero-send');
     if (send) {
@@ -205,52 +195,6 @@
         var target = $('#computer');
         if (target) { target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }); }
       });
-    }
-
-    var canvas = $('#cg-hero-canvas');
-    if (!canvas) { return; }
-    var fit = setupCanvas(canvas, draw);
-    var ctx = fit.ctx;
-    var words = ('Sun sets are red because blue light scatters away token vector GPU cloud ' +
-      'DNS TLS attention layer stream probability packet kernel').split(' ');
-    var rng = makeRng(20260729);
-    var chips = [];
-    for (var i = 0; i < 26; i++) {
-      chips.push({
-        w: words[i % words.length],
-        x: rng(), y: rng(),
-        v: 0.008 + rng() * 0.02,
-        s: 10 + rng() * 6,
-        a: 0.05 + rng() * 0.12
-      });
-    }
-
-    function draw(dt) {
-      var w = fit.state.w, h = fit.state.h;
-      if (w < 60 || h < 60) { return; }
-      ctx.clearRect(0, 0, w, h);
-      chips.forEach(function (c) {
-        ctx.font = '600 ' + c.s + 'px Inter, sans-serif';
-        ctx.fillStyle = 'rgba(45, 212, 191, ' + c.a + ')';
-        ctx.fillText(c.w, c.x * w, c.y * h);
-      });
-    }
-
-    function step(t, dt) {
-      if (!reduced()) {
-        chips.forEach(function (c) {
-          c.y -= c.v * (dt / 1000);
-          if (c.y < -0.05) { c.y = 1.05; c.x = rng(); }
-        });
-      }
-      draw(dt);
-    }
-
-    var loop = makeLoop(step);
-    if (reduced()) {
-      draw(0); /* static scatter */
-    } else {
-      onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
     }
   }
 
@@ -495,7 +439,7 @@
       ctx.clearRect(0, 0, L.w, L.h);
 
       /* load balancer */
-      ctx.fillStyle = '#16213a';
+      ctx.fillStyle = '#d9eaf5';
       ctx.strokeStyle = C.lineStrong;
       roundRect(ctx, L.lb.x - 34, L.lb.y - 30, 68, 60, 10, true, true);
       label('Load', L.lb.x, L.lb.y - 6);
@@ -504,7 +448,7 @@
       /* servers with load bars */
       for (var i = 0; i < SERVERS; i++) {
         var s = L.srv(i);
-        ctx.fillStyle = '#16213a';
+        ctx.fillStyle = '#d9eaf5';
         ctx.strokeStyle = C.lineStrong;
         roundRect(ctx, s.x - 40, s.y - 14, 80, 28, 7, true, true);
         label('app ' + (i + 1), s.x - 16, s.y + 1);
@@ -515,7 +459,7 @@
       }
 
       /* GPU cluster */
-      ctx.fillStyle = '#16213a';
+      ctx.fillStyle = '#d9eaf5';
       ctx.strokeStyle = 'rgba(45, 212, 191, 0.55)';
       roundRect(ctx, L.gpu.x - 44, L.gpu.y - 44, 88, 88, 10, true, true);
       label('GPU', L.gpu.x, L.gpu.y - 26);
@@ -549,7 +493,7 @@
 
     function label(text, x, y) {
       ctx.fillStyle = C.muted;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(text, x, y);
       ctx.textAlign = 'start';
@@ -692,7 +636,7 @@
     return out;
   }
 
-  var TOK_COLORS = ['#2dd4bf', '#7dd3fc', '#fbbf24', '#c4b5fd', '#fda4af'];
+  var TOK_COLORS = ['#08675e', '#1d4e79', '#854709', '#63418f', '#9e2642'];
 
   function initTokenizer() {
     var input = $('#cg-tok-input');
@@ -750,16 +694,16 @@
      ========================================================================== */
 
   var EMB_GROUPS = {
-    animals: { color: '#38bdf8', words: [
+    animals: { color: '#1d4e79', words: [
       ['cat', 0.16, 0.30], ['dog', 0.24, 0.34], ['kitten', 0.12, 0.40],
       ['tiger', 0.24, 0.20], ['wolf', 0.31, 0.27]] },
-    food: { color: '#fbbf24', words: [
+    food: { color: '#854709', words: [
       ['pizza', 0.70, 0.72], ['pasta', 0.78, 0.65], ['bread', 0.66, 0.62],
       ['cheese', 0.75, 0.79], ['sushi', 0.85, 0.71]] },
-    vehicles: { color: '#a78bfa', words: [
+    vehicles: { color: '#1d4e79', words: [
       ['car', 0.20, 0.72], ['truck', 0.27, 0.79], ['train', 0.14, 0.81],
       ['bicycle', 0.30, 0.66]] },
-    sunset: { color: '#fb7185', words: [
+    sunset: { color: '#9e2642', words: [
       ['sunset', 0.66, 0.22], ['sky', 0.60, 0.15], ['red', 0.76, 0.17],
       ['orange', 0.74, 0.28], ['glow', 0.63, 0.29], ['horizon', 0.57, 0.24]] }
   };
@@ -804,7 +748,7 @@
       ctx.clearRect(0, 0, w, h);
 
       /* faint axes hint */
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
+      ctx.strokeStyle = 'rgba(19, 41, 75, 0.5)';
       ctx.setLineDash([3, 5]);
       ctx.beginPath();
       ctx.moveTo(20, h - 20); ctx.lineTo(w - 20, h - 20);
@@ -812,7 +756,7 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = C.faint;
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.fillText('a 2-D shadow of ~thousands of dimensions', 26, h - 26);
 
       if (hover) {
@@ -838,7 +782,7 @@
         ctx.fill();
         ctx.globalAlpha = 1;
         ctx.fillStyle = isH ? C.strong : C.text;
-        ctx.font = (isH ? '700 ' : '600 ') + '12px Inter, sans-serif';
+        ctx.font = (isH ? '700 ' : '600 ') + '12px "IBM Plex Sans", sans-serif';
         ctx.fillText(p.w, pos.x + 9, pos.y + 4);
       });
     }
@@ -1569,14 +1513,14 @@
 
       /* the data center */
       var dcx = w * 0.78, dcy = h * 0.5;
-      ctx.fillStyle = '#16213a';
+      ctx.fillStyle = '#d9eaf5';
       ctx.strokeStyle = 'rgba(45, 212, 191, 0.4)';
       ctx.beginPath();
       ctx.rect(dcx - 60, dcy - 70, 120, 140);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = C.muted;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('GPU fleet', dcx, dcy - 78);
       ctx.textAlign = 'start';
@@ -1595,7 +1539,7 @@
         ctx.fill();
       });
       ctx.fillStyle = C.faint;
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.fillText('millions of concurrent requests (illustrative)', 12, h - 12);
     }
 

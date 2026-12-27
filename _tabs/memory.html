@@ -45,7 +45,12 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="mx-hero" id="top">
-    <canvas id="mx-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <path d="M16 25h288v70h-10v12H170V96h-8v11H26V95H16z" fill="white"/>
+      <g id="bank"><path class="signal" d="M32 41h36v42H32z"/><path d="M39 50h22M39 56h13M38 34v7m8-7v7m8-7v7m8-7v7M38 83v7m8-7v7m8-7v7m8-7v7"/></g>
+      <use href="#bank" x="44"/><use href="#bank" x="88"/><use href="#bank" x="132"/><use href="#bank" x="176"/><use href="#bank" x="220"/>
+      <path d="M32 101h126m16 0h116" stroke-width="8" stroke-dasharray="2 4"/>
+    </svg>
     <div class="mx-hero-inner">
       <p class="mx-kicker">An interactive exhibit</p>
       <h1 class="mx-hero-title">Inside Computer Memory</h1>
@@ -60,7 +65,6 @@ extra_js:
         <span class="mx-hero-hint">12 chapters &middot; live simulations &middot; no installs</span>
       </div>
     </div>
-    <div class="mx-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <!-- ================================================================

@@ -1,0 +1,19 @@
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="wordmark" href="{{ '/' | relative_url }}">
+        <svg width="38" height="40" viewBox="0 0 38 40" aria-hidden="true">
+          <path fill="currentColor" d="m1 28 18-10 18 10-18 10z"/>
+          <path class="layer" d="m1 20 18-10 18 10-18 10z"/>
+          <path class="top" d="m1 12 18-10 18 10-18 10z"/>
+        </svg>
+        {{ site.title }}
+      </a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="{{ '/' | relative_url }}#projects">Projects</a>
+        <a href="{{ '/' | relative_url }}#writing">Writing</a>
+        <a href="{{ '/' | relative_url }}#explainers">Explainers</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a class="contact" href="mailto:{{ site.social.email }}">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>

@@ -911,13 +911,7 @@
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   function reduced() { return RM.matches; }
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d'
-  };
+  var C = window.exhibitColors;
   var SERIES = [C.cTeal, C.amber, C.sky, C.rose, C.violet, C.lime];
 
   function setupCanvas(canvas, onResize) {
@@ -999,8 +993,8 @@
     var m = maxAbs > 1e-9 ? maxAbs : 1;
     var a = clamp(Math.abs(v) / m, 0, 1);
     return v >= 0
-      ? 'rgba(45, 212, 191, ' + (0.08 + 0.8 * a).toFixed(3) + ')'
-      : 'rgba(225, 29, 72, ' + (0.08 + 0.8 * a).toFixed(3) + ')';
+      ? 'rgba(45, 212, 191, ' + (0.04 + 0.38 * a).toFixed(3) + ')'
+      : 'rgba(225, 29, 72, ' + (0.04 + 0.38 * a).toFixed(3) + ')';
   }
 
   /* probability bar list. entries: [{id, p}] (or {label, p}). opts:
@@ -1078,7 +1072,7 @@
     for (var i = 0; i < rows; i++) {
       for (var j = 0; j < cols; j++) {
         var v = data[i][j];
-        ctx.fillStyle = isFinite(v) ? heatColor(v, maxAbs) : 'rgba(15, 23, 42, 0.9)';
+        ctx.fillStyle = isFinite(v) ? heatColor(v, maxAbs) : 'rgba(217, 234, 245, 0.9)';
         ctx.fillRect(x + j * cw + 0.5, y + i * ch + 0.5, Math.max(cw - 1, 1), Math.max(ch - 1, 1));
       }
     }
@@ -1147,57 +1141,6 @@
       var sec = document.getElementById(id);
       if (sec) { io.observe(sec); }
     });
-  }
-
-  /* ==========================================================================
-     Hero — ambient stream of tokens condensing into a prediction
-     ========================================================================== */
-
-  function initHero() {
-    var canvas = $('#llm-hero-canvas');
-    if (!canvas) { return; }
-    var cv = setupCanvas(canvas, function () { if (reduced() || !loop) { draw(0); } });
-    var ctx = cv.ctx;
-    var rng = LLM.makeRng(2024);
-    var words = [];
-    TOK.vocab.slice(30).forEach(function (t) {
-      if (t.charAt(0) === LLM.WORD_MARK && t.length > 3) { words.push(t.slice(1)); }
-    });
-    if (!words.length) { words = ['token', 'model', 'text']; }
-    var parts = [];
-    for (var i = 0; i < 46; i++) {
-      parts.push({
-        word: words[Math.floor(rng() * words.length)],
-        x: rng(), y: rng(),
-        v: 0.006 + rng() * 0.02,
-        size: 10 + rng() * 8,
-        a: 0.08 + rng() * 0.3,
-        hot: rng() < 0.12
-      });
-    }
-    function draw(t) {
-      var w = cv.state.w;
-      var h = cv.state.h;
-      if (w < 60 || h < 60) { return; }
-      ctx.clearRect(0, 0, w, h);
-      parts.forEach(function (p) {
-        var x = ((p.x + (reduced() ? 0 : t * 0.00001 * p.v * 60)) % 1.1) * w;
-        var y = p.y * h;
-        ctx.font = '600 ' + p.size + 'px Inter, sans-serif';
-        ctx.fillStyle = p.hot
-          ? 'rgba(45, 212, 191, ' + (p.a + 0.15) + ')'
-          : 'rgba(148, 163, 184, ' + p.a + ')';
-        ctx.fillText(p.word, x - 60, y);
-        if (p.hot) {
-          var tw = ctx.measureText(p.word).width;
-          ctx.strokeStyle = 'rgba(45, 212, 191, ' + (p.a * 0.7) + ')';
-          ctx.strokeRect(x - 66, y - p.size, tw + 12, p.size + 8);
-        }
-      });
-    }
-    if (reduced()) { draw(0); return; }
-    var loop = makeLoop(function (t) { draw(t); });
-    onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
   }
 
   /* ==========================================================================
@@ -1451,10 +1394,10 @@
         var r = 3 + Math.min(p.freq, 30) * 0.12 + (isSel ? 3 : 0);
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = isSel ? C.teal : (isNb ? 'rgba(45, 212, 191, 0.75)' : (isHover ? C.text : 'rgba(148, 163, 184, 0.55)'));
+        ctx.fillStyle = isSel ? C.teal : (isNb ? 'rgba(45, 212, 191, 0.75)' : (isHover ? C.text : 'rgba(19, 41, 75, 0.55)'));
         ctx.fill();
-        ctx.font = (isSel || isNb || isHover ? '700 12px' : '500 10px') + ' Inter, sans-serif';
-        ctx.fillStyle = isSel ? C.strong : (isNb ? C.teal : (isHover ? C.strong : 'rgba(148, 163, 184, 0.6)'));
+        ctx.font = (isSel || isNb || isHover ? '700 12px' : '500 10px') + ' "IBM Plex Sans", sans-serif';
+        ctx.fillStyle = isSel ? C.strong : (isNb ? C.teal : (isHover ? C.strong : C.muted));
         ctx.fillText(p.word, p.x + r + 3, p.y + 3);
       });
     }
@@ -1634,7 +1577,7 @@
         ctx.clearRect(0, 0, cv.state.w, cv.state.h);
         var labelW = 52;
         drawHeat(ctx, PE, labelW, 6, cv.state.w - labelW - 8, cv.state.h - 12, 1);
-        ctx.font = '600 10px Inter, sans-serif';
+        ctx.font = '600 10px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = C.faint;
         var rh = (cv.state.h - 12) / POSN;
         for (var i = 0; i < POSN; i++) {
@@ -1760,12 +1703,12 @@
         ctx.arc(xs[i], base - 6, isSel ? 7 : 5 + wt2 * 6, 0, Math.PI * 2);
         ctx.fillStyle = isSel ? C.teal : 'rgba(45, 212, 191, ' + (0.2 + wt2 * 0.8) + ')';
         ctx.fill();
-        ctx.font = (isSel ? '700 12px' : '600 11px') + ' Inter, sans-serif';
+        ctx.font = (isSel ? '700 12px' : '600 11px') + ' "IBM Plex Sans", sans-serif';
         ctx.fillStyle = isSel ? C.strong : C.muted;
         ctx.textAlign = 'center';
         ctx.fillText(state.labels[i], xs[i], base + 16);
         ctx.fillStyle = wt2 > 0.003 ? C.teal : C.faint;
-        ctx.font = '600 10px Inter, sans-serif';
+        ctx.font = '600 10px "IBM Plex Sans", sans-serif';
         ctx.fillText((wt2 * 100).toFixed(0) + '%', xs[i], base - 20 - (isSel ? 4 : 0));
         ctx.textAlign = 'left';
       }
@@ -1976,7 +1919,7 @@
       ctx.clearRect(0, 0, w, h);
       var labelW = 76;
       drawHeat(ctx, STAGES[cur].data, labelW, 8, w - labelW - 10, h - 16);
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       var rh = (h - 16) / labels.length;
       for (var i = 0; i < labels.length; i++) {
         ctx.fillStyle = C.muted;
@@ -2118,7 +2061,7 @@
         ctx.arc(x, y, active ? 8 : 5, 0, Math.PI * 2);
         ctx.fillStyle = active ? C.teal : C.lineStrong;
         ctx.fill();
-        ctx.font = (active ? '700 12px' : '600 11px') + ' Inter, sans-serif';
+        ctx.font = (active ? '700 12px' : '600 11px') + ' "IBM Plex Sans", sans-serif';
         ctx.fillStyle = active ? C.strong : C.muted;
         ctx.textAlign = 'center';
         ctx.fillText(names[k], x, y - 14);
@@ -2131,7 +2074,7 @@
       ctx.lineTo(cx + 5, y + 18);
       ctx.closePath();
       ctx.fill();
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = C.amber;
       ctx.fillText('this conversation', cx, y + 30);
       ctx.textAlign = 'left';
@@ -2176,7 +2119,7 @@
         ctx.clearRect(0, 0, w, h);
         ctx.strokeStyle = C.line;
         ctx.strokeRect(10, 8, w - 20, h - 26);
-        ctx.font = '600 10px Inter, sans-serif';
+        ctx.font = '600 10px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = C.faint;
         ctx.fillText('loss (illustrative)', 16, h - 6);
         ctx.strokeStyle = C.rose;
@@ -2500,7 +2443,7 @@
       ctx.moveTo(24, y);
       ctx.lineTo(w - 24, y);
       ctx.stroke();
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       MARKS.forEach(function (m) {
         var x = X(m.exp / 10);
         ctx.beginPath();
@@ -2526,10 +2469,10 @@
       ctx.fillStyle = C.teal;
       ctx.fill();
       ctx.fillStyle = C.strong;
-      ctx.font = '700 13px Inter, sans-serif';
+      ctx.font = '700 13px "IBM Plex Sans", sans-serif';
       ctx.fillText(human(N) + ' parameters', mx, y - r - 10);
       ctx.textAlign = 'left';
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = C.faint;
       ctx.fillText('log scale — every step is 10×', 30, h - 8);
     }
@@ -2778,7 +2721,7 @@
 
   function boot() {
     [
-      initReveal, initRail, initHero,
+      initReveal, initRail,
       initPredict, initTokenizer, initEmbeddings, initPositional,
       initAttention, initHeads, initBlock, initContext,
       initTrainVsInfer, initSampling, initHalluc, initScale,

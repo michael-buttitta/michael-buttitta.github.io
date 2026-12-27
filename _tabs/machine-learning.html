@@ -50,7 +50,12 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="ml-hero" id="top">
-    <canvas id="ml-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <path d="M31 12v104h258M42 102L278 21" stroke-dasharray="4 4"/>
+      <path d="M47 100V78m34 11v19m34-31V51m39 12v22m45-37V17m34 20v26m37-39V12" stroke-width="6"/>
+      <path d="M47 100V78m34 11v19m34-31V51m39 12v22m45-37V17m34 20v26m37-39V12" class="trace" stroke-width="3"/>
+      <g fill="white"><circle cx="47" cy="78" r="5"/><circle cx="81" cy="108" r="5"/><circle cx="115" cy="51" r="5"/><circle cx="154" cy="85" r="5"/><circle cx="199" cy="17" r="5"/><circle cx="233" cy="63" r="5"/><circle cx="270" cy="12" r="5"/></g>
+    </svg>
     <div class="ml-hero-inner">
       <p class="ml-kicker">An interactive exhibit</p>
       <h1 class="ml-hero-title">Understanding Machine Learning</h1>
@@ -64,7 +69,6 @@ extra_js:
         <span class="ml-hero-hint">14 chapters &middot; live models &middot; no equations required</span>
       </div>
     </div>
-    <div class="ml-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <!-- ================================================================

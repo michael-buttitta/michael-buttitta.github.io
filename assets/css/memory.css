@@ -1,65 +1,5 @@
-/* =============================================================================
-   Inside Computer Memory — page styles
-   Loaded only on /memory/ via `extra_css` front matter (see _includes/metadata-hook.html).
-
-   Scoping: every rule lives under #memory-experience (or targets .mx-* classes)
-   so nothing leaks into the Chirpy theme. Colors extend the site's "modern
-   fintech" skin: slate surfaces, teal accent (#2DD4BF / #14B8A6), Inter type.
-
-   Data-series palette (same validated set as /gpu/ and /cpu/): teal #0D9488,
-   amber #D97706, sky #0284C7, rose #E11D48, violet #8B5CF6, lime #65A30D.
-   Semantic assignments used consistently across all chapters:
-     cache/fast path = teal · RAM = violet · storage = amber ·
-     miss/fault/slow = rose · reads = sky · free/empty = slate
-   ========================================================================== */
-
-/* Smooth in-page scrolling, only on this page and only if motion is OK */
-@media (prefers-reduced-motion: no-preference) {
-  html:has(#memory-experience) {
-    scroll-behavior: smooth;
-  }
-}
-
-#memory-experience {
-  /* surfaces & lines */
-  --mx-bg: #0f172a;
-  --mx-deep: #0b1120;
-  --mx-panel: rgba(30, 41, 59, 0.45);
-  --mx-panel-solid: #151f36;
-  --mx-line: #1e293b;
-  --mx-line-strong: #334155;
-
-  /* text */
-  --mx-text: #cbd5e1;
-  --mx-text-strong: #f1f5f9;
-  --mx-muted: #94a3b8;
-  --mx-faint: #64748b;
-
-  /* brand accents (UI only) */
-  --mx-teal: #2dd4bf;
-  --mx-teal-deep: #14b8a6;
-
-  /* data series (validated) */
-  --mx-c-teal: #0d9488;
-  --mx-c-amber: #d97706;
-  --mx-c-sky: #0284c7;
-  --mx-c-rose: #e11d48;
-  --mx-c-violet: #8b5cf6;
-  --mx-c-lime: #65a30d;
-  --mx-c-free: #273449;
-
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: var(--mx-text);
-  overflow-wrap: break-word;
-}
-
-/* ---------- primitives ------------------------------------------------- */
-
-#memory-experience :is(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--mx-teal);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
+.illustration { --exhibit-memory: #c47838; }
+.illustration .signal { fill: var(--exhibit-memory); }
 
 #memory-experience canvas {
   display: block;
@@ -68,9 +8,9 @@
 
 #memory-experience .mx-canvas {
   height: 300px;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--mx-deep);
+  background: var(--white);
 }
 
 #memory-experience .mx-canvas-tall {
@@ -80,33 +20,11 @@
 #memory-experience .mx-noscript {
   margin: 1rem 0;
   padding: 0.9rem 1.1rem;
-  border: 1px solid var(--mx-line-strong);
-  border-left: 3px solid var(--mx-teal);
+  border: 1px solid var(--focus);
+  border-left: 3px solid var(--link);
   border-radius: 8px;
-  background: var(--mx-panel);
-  color: var(--mx-muted);
-}
-
-#memory-experience .mx-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--mx-teal);
-}
-
-#memory-experience .mx-kicker-num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 2rem;
-  padding: 0.2rem 0.35rem;
-  border: 1px solid rgba(45, 212, 191, 0.35);
-  border-radius: 6px;
-  font-variant-numeric: tabular-nums;
+  background: var(--white);
+  color: var(--link);
 }
 
 #memory-experience h2 {
@@ -115,27 +33,11 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.12;
-  color: var(--mx-text-strong);
-}
-
-#memory-experience .mx-lede {
-  max-width: 62ch;
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.7;
-  color: var(--mx-muted);
+  color: var(--ink);
 }
 
 #memory-experience .mx-lede :is(em, strong, code) {
-  color: var(--mx-text);
-}
-
-#memory-experience .mx-subhead {
-  margin: 2.5rem 0 1rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--mx-text-strong);
+  color: var(--ink);
 }
 
 #memory-experience .mx-prose {
@@ -143,11 +45,11 @@
   margin: 0 0 1rem;
   font-size: 0.98rem;
   line-height: 1.75;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-prose :is(em, strong) {
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 #memory-experience .mx-caption {
@@ -155,11 +57,11 @@
   margin: 1rem 0 0;
   font-size: 0.88rem;
   line-height: 1.65;
-  color: var(--mx-faint);
+  color: var(--muted);
 }
 
 #memory-experience .mx-caption :is(strong, em, code, a) {
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-caption a {
@@ -168,80 +70,25 @@
 }
 
 #memory-experience code {
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.92em;
-}
-
-#memory-experience .mx-section {
-  max-width: 1120px;
-  margin-inline: auto;
-  padding: clamp(4rem, 9vh, 6.5rem) 0;
-  border-top: 1px solid var(--mx-line);
-  scroll-margin-top: 4.5rem;
-}
-
-#memory-experience .mx-section-head {
-  margin-bottom: 2.25rem;
 }
 
 #memory-experience .mx-panel-head {
   margin: 0 0 0.9rem;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 /* buttons */
-#memory-experience .mx-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.62rem 1.4rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  text-decoration: none !important;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-#memory-experience .mx-btn-primary {
-  background-color: var(--mx-teal-deep);
-  color: #0f172a !important;
-}
-
-#memory-experience .mx-btn-primary:hover {
-  background-color: var(--mx-teal);
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
-}
-
-#memory-experience .mx-btn-ghost {
-  background-color: transparent;
-  border-color: var(--mx-line-strong);
-  color: var(--mx-text) !important;
-}
-
-#memory-experience .mx-btn-ghost:hover {
-  border-color: var(--mx-muted);
-  background-color: rgba(51, 65, 85, 0.35);
-}
 
 #memory-experience .mx-btn-ghost[aria-pressed='true'] {
-  border-color: var(--mx-teal-deep);
-  color: var(--mx-teal) !important;
-  background-color: rgba(20, 184, 166, 0.12);
-}
-
-#memory-experience .mx-btn:disabled {
-  opacity: 0.45;
-  cursor: default;
-  box-shadow: none;
+  border-color: var(--focus);
+  color: var(--link) !important;
+  background-color: var(--wash);
 }
 
 /* segmented mode tabs */
@@ -249,9 +96,9 @@
   display: inline-flex;
   flex-wrap: wrap;
   padding: 3px;
-  border: 1px solid var(--mx-line-strong);
+  border: 1px solid var(--focus);
   border-radius: 10px;
-  background: var(--mx-deep);
+  background: var(--white);
 }
 
 #memory-experience .mx-mode-tab {
@@ -259,20 +106,19 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: var(--mx-muted);
-  font-size: 0.85rem;
+  color: var(--link);
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 #memory-experience .mx-mode-tab:hover {
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 #memory-experience .mx-mode-tab[aria-pressed='true'] {
-  background: rgba(20, 184, 166, 0.16);
-  color: var(--mx-teal);
+  background: var(--wash);
+  color: var(--link);
 }
 
 /* slider rows */
@@ -285,58 +131,18 @@
 }
 
 #memory-experience .mx-slider-label {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 #memory-experience .mx-slider-out {
   min-width: 4.5rem;
   text-align: right;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  color: var(--mx-teal);
+  color: var(--link);
   font-weight: 600;
-}
-
-#memory-experience input[type='range'] {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  height: 22px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-#memory-experience input[type='range']::-webkit-slider-runnable-track {
-  height: 5px;
-  border-radius: 3px;
-  background: var(--mx-line-strong);
-}
-
-#memory-experience input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
-  margin-top: -5.5px;
-  border: 2px solid #0f172a;
-  border-radius: 50%;
-  background: var(--mx-teal);
-}
-
-#memory-experience input[type='range']::-moz-range-track {
-  height: 5px;
-  border-radius: 3px;
-  background: var(--mx-line-strong);
-}
-
-#memory-experience input[type='range']::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
-  border: 2px solid #0f172a;
-  border-radius: 50%;
-  background: var(--mx-teal);
 }
 
 /* stat rows */
@@ -350,26 +156,26 @@
 #memory-experience .mx-stat {
   flex: 1 1 140px;
   padding: 0.7rem 0.95rem;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--mx-panel);
+  background: var(--white);
 }
 
 #memory-experience .mx-stat-label {
   display: block;
   margin-bottom: 0.2rem;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mx-faint);
+  color: var(--muted);
 }
 
 #memory-experience .mx-stat-val {
   font-size: 1.15rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--mx-text-strong);
+  color: var(--ink);
 }
 
 /* comparison table */
@@ -381,43 +187,43 @@
 #memory-experience .mx-compare {
   width: 100%;
   min-width: 560px;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
-  background: var(--mx-panel);
+  background: var(--white);
   font-size: 0.92rem;
   line-height: 1.55;
 }
 
 #memory-experience .mx-compare :is(th, td) {
   padding: 0.8rem 1rem;
-  border-bottom: 1px solid var(--mx-line);
+  border-bottom: 1px solid var(--rule);
   text-align: left;
   vertical-align: top;
 }
 
 #memory-experience .mx-compare thead th {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mx-teal);
-  background: var(--mx-deep);
+  color: var(--link);
+  background: var(--white);
 }
 
 #memory-experience .mx-compare tbody th {
   width: 10.5rem;
   font-weight: 600;
-  color: var(--mx-text-strong);
+  color: var(--ink);
 }
 
 #memory-experience .mx-compare td {
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-compare td em {
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 #memory-experience .mx-compare tbody tr:last-child :is(th, td) {
@@ -425,210 +231,16 @@
 }
 
 #memory-experience .mx-compare tbody tr:nth-child(odd) :is(th, td) {
-  background: rgba(30, 41, 59, 0.3);
-}
-
-/* ---------- reveal-on-scroll (JS adds html.mx-js and .is-in) ----------- */
-
-html.mx-js #memory-experience [data-mx-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-}
-
-html.mx-js #memory-experience [data-mx-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------- chapter rail ------------------------------------------------ */
-
-#memory-experience .mx-rail {
-  display: none;
-}
-
-@media (min-width: 1200px) {
-  #memory-experience .mx-rail {
-    position: fixed;
-    top: 50%;
-    right: 14px;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    transform: translateY(-50%);
-  }
-
-  #memory-experience .mx-rail-dot {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 16px;
-    height: 16px;
-  }
-
-  #memory-experience .mx-rail-dot span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--mx-line-strong);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-  }
-
-  #memory-experience .mx-rail-dot:hover span,
-  #memory-experience .mx-rail-dot:focus-visible span {
-    background: var(--mx-muted);
-    transform: scale(1.3);
-  }
-
-  #memory-experience .mx-rail-dot.is-active span {
-    background: var(--mx-teal);
-    transform: scale(1.45);
-  }
-
-  #memory-experience .mx-rail-dot::after {
-    content: attr(data-label);
-    position: absolute;
-    right: 22px;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 0.25rem 0.6rem;
-    border: 1px solid var(--mx-line-strong);
-    border-radius: 6px;
-    background: var(--mx-deep);
-    color: var(--mx-text);
-    font-size: 0.72rem;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-  }
-
-  #memory-experience .mx-rail-dot:hover::after,
-  #memory-experience .mx-rail-dot:focus-visible::after {
-    opacity: 1;
-  }
-}
-
-/* ---------- hero -------------------------------------------------------- */
-
-#memory-experience .mx-hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: min(86vh, 780px);
-  margin-top: 0.75rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 20px;
-  overflow: hidden;
-  background:
-    radial-gradient(1100px 500px at 50% 115%, rgba(20, 184, 166, 0.16), transparent 60%),
-    radial-gradient(700px 380px at 15% -10%, rgba(139, 92, 246, 0.07), transparent 60%),
-    var(--mx-deep);
-}
-
-#memory-experience #mx-hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#memory-experience .mx-hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 760px;
-  padding: 4rem 1.5rem;
-  text-align: center;
-}
-
-#memory-experience .mx-hero-inner .mx-kicker {
-  justify-content: center;
-}
-
-#memory-experience .mx-hero-title {
-  margin: 0 0 1.1rem;
-  font-size: clamp(2.5rem, 7vw, 4.4rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  color: var(--mx-text-strong);
-  text-wrap: balance;
-}
-
-#memory-experience .mx-hero-sub {
-  max-width: 56ch;
-  margin: 0 auto;
-  font-size: clamp(1rem, 1.6vw, 1.18rem);
-  line-height: 1.7;
-  color: var(--mx-muted);
-  text-wrap: pretty;
-  padding: 0.9rem clamp(1.1rem, 3vw, 1.5rem);
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  border-radius: 14px;
-  background: rgba(11, 17, 32, 0.38);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-#memory-experience .mx-hero-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  margin-top: 2.25rem;
-}
-
-#memory-experience .mx-hero-cta .mx-btn {
-  padding: 0.8rem 2rem;
-  font-size: 1rem;
-}
-
-#memory-experience .mx-hero-hint {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mx-faint);
-}
-
-#memory-experience .mx-hero-scrollhint {
-  position: absolute;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 22px;
-  height: 34px;
-  border: 1.5px solid var(--mx-line-strong);
-  border-radius: 11px;
-}
-
-#memory-experience .mx-hero-scrollhint span {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 3px;
-  height: 7px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--mx-teal);
-  animation: mx-scrollhint 1.8s ease-in-out infinite;
-}
-
-@keyframes mx-scrollhint {
-  0%   { transform: translateY(0); opacity: 1; }
-  70%  { transform: translateY(12px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
+  background: var(--white);
 }
 
 /* ---------- 01 · the hierarchy flow ------------------------------------ */
 
 #memory-experience .mx-flow {
   padding: 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 16px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-flow-controls {
@@ -654,11 +266,10 @@ html.mx-js #memory-experience [data-mx-reveal].is-in {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.85rem 0.7rem;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--mx-deep);
+  background: var(--white);
   text-align: center;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 #memory-experience .mx-flow-node:not(:last-child)::after {
@@ -668,36 +279,35 @@ html.mx-js #memory-experience [data-mx-reveal].is-in {
   right: -0.55rem;
   width: 0.6rem;
   height: 2px;
-  background: var(--mx-line-strong);
+  background: var(--focus);
 }
 
 #memory-experience .mx-flow-node.is-live {
-  border-color: rgba(45, 212, 191, 0.6);
-  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.3), 0 0 22px rgba(20, 184, 166, 0.14);
+  border-color: var(--focus);
   transform: translateY(-2px);
 }
 
 #memory-experience .mx-flow-name {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--mx-text-strong);
+  color: var(--ink);
 }
 
 #memory-experience .mx-flow-node.is-live .mx-flow-name {
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-flow-desc {
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   line-height: 1.4;
-  color: var(--mx-faint);
+  color: var(--muted);
 }
 
 #memory-experience .mx-flow-status {
   min-height: 1.4em;
   margin: 1.1rem 0 0;
   font-size: 0.88rem;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 @media (max-width: 900px) {
@@ -736,16 +346,15 @@ html.mx-js #memory-experience [data-mx-reveal].is-in {
   background: transparent;
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 #memory-experience .mx-level:hover {
-  background: rgba(30, 41, 59, 0.5);
+  background: var(--white);
 }
 
 #memory-experience .mx-level[aria-pressed='true'] {
-  border-color: rgba(45, 212, 191, 0.45);
-  background: rgba(20, 184, 166, 0.08);
+  border-color: var(--focus);
+  background: var(--wash);
 }
 
 #memory-experience .mx-level-bar {
@@ -755,7 +364,7 @@ html.mx-js #memory-experience [data-mx-reveal].is-in {
   height: 14px;
   margin-inline: auto;
   border-radius: 4px;
-  background: var(--mx-c-free);
+  background: var(--wash);
   overflow: hidden;
 }
 
@@ -764,9 +373,8 @@ html.mx-js #memory-experience [data-mx-reveal].is-in {
   width: 100%;
   height: 100%;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--mx-teal-deep), var(--mx-c-violet));
+  background: var(--focus);
   transform-origin: left center;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* collapsed only when JS will animate the reveal */
@@ -783,34 +391,34 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(7) .mx-l
 html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-level-bar i { transition-delay: 0.56s; }
 
 #memory-experience .mx-level[aria-pressed='true'] .mx-level-bar i {
-  background: linear-gradient(90deg, var(--mx-teal), var(--mx-teal-deep));
+  background: var(--focus);
 }
 
 #memory-experience .mx-level-name {
   grid-area: name;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--mx-text-strong);
+  color: var(--ink);
 }
 
 #memory-experience .mx-level[aria-pressed='true'] .mx-level-name {
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-level-cap {
   grid-area: cap;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  color: var(--mx-faint);
+  color: var(--link);
 }
 
 #memory-experience .mx-hier-detail {
   position: sticky;
   top: 5rem;
   padding: 1.25rem 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-hier-detail-name {
@@ -818,7 +426,7 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-hier-dl {
@@ -835,11 +443,11 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 }
 
 #memory-experience .mx-hier-dl dt {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mx-faint);
+  color: var(--muted);
   padding-top: 0.15rem;
 }
 
@@ -847,7 +455,7 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.55;
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 @media (max-width: 900px) {
@@ -871,9 +479,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   gap: 0.5rem;
   margin-top: 1rem;
   padding: 1.2rem 1.3rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-lat-row {
@@ -884,16 +492,16 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 }
 
 #memory-experience .mx-lat-name {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--mx-text);
+  color: var(--ink);
   text-align: right;
 }
 
 #memory-experience .mx-lat-bar {
   height: 12px;
   border-radius: 4px;
-  background: var(--mx-c-free);
+  background: var(--wash);
   overflow: hidden;
 }
 
@@ -902,15 +510,14 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   width: calc(var(--w, 0) * 1%);
   height: 100%;
   border-radius: 4px;
-  background: var(--c, var(--mx-teal-deep));
-  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--c, var(--focus));
 }
 
 #memory-experience .mx-lat-val {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  color: var(--mx-muted);
+  color: var(--link);
   white-space: nowrap;
 }
 
@@ -922,7 +529,7 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 
   #memory-experience .mx-lat-name,
   #memory-experience .mx-lat-val {
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -938,9 +545,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-reg-file,
 #memory-experience .mx-reg-prog {
   padding: 1.25rem 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-reg-grid {
@@ -956,45 +563,42 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   gap: 0.1rem 0.7rem;
   align-items: center;
   padding: 0.55rem 0.8rem;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--mx-deep);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  background: var(--white);
 }
 
 #memory-experience .mx-reg-name {
   grid-area: name;
-  font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
-  font-size: 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-reg-val {
   grid-area: val;
   justify-self: end;
-  font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.95rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--mx-text-strong);
+  color: var(--ink);
 }
 
 #memory-experience .mx-reg-role {
   grid-area: role;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   line-height: 1.4;
-  color: var(--mx-faint);
+  color: var(--muted);
 }
 
 #memory-experience .mx-reg.is-read {
-  border-color: rgba(2, 132, 199, 0.7);
-  box-shadow: 0 0 14px rgba(2, 132, 199, 0.25);
+  border-color: var(--focus);
 }
 
 #memory-experience .mx-reg.is-write {
-  border-color: rgba(45, 212, 191, 0.75);
-  box-shadow: 0 0 14px rgba(20, 184, 166, 0.3);
+  border-color: var(--focus);
 }
 
 #memory-experience .mx-reg-code {
@@ -1005,9 +609,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   padding: 0.6rem 0;
   list-style: none;
   counter-reset: line -1;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--mx-deep);
+  background: var(--white);
 }
 
 #memory-experience .mx-reg-code li {
@@ -1022,26 +626,31 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 
 #memory-experience .mx-reg-code li::before {
   content: counter(line);
-  font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
-  font-size: 0.75rem;
-  color: var(--mx-faint);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
   text-align: right;
 }
 
 #memory-experience .mx-reg-code li.is-current {
-  border-left-color: var(--mx-teal);
-  background: rgba(20, 184, 166, 0.08);
+  border-left-color: var(--link);
+  background: var(--wash);
+}
+
+#memory-experience .mx-reg-code li.is-current::before,
+#memory-experience .mx-reg-code li.is-current span {
+  color: var(--link);
 }
 
 #memory-experience .mx-reg-code code {
-  font-size: 0.85rem;
-  color: var(--mx-text-strong);
+  font-size: 0.875rem;
+  color: var(--ink);
   white-space: pre;
 }
 
 #memory-experience .mx-reg-code li span {
-  font-size: 0.74rem;
-  color: var(--mx-faint);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 #memory-experience .mx-reg-controls {
@@ -1053,8 +662,8 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-reg-status {
   min-height: 1.4em;
   margin: 0.9rem 0 0;
-  font-size: 0.86rem;
-  color: var(--mx-muted);
+  font-size: 0.875rem;
+  color: var(--link);
 }
 
 @media (max-width: 860px) {
@@ -1071,9 +680,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 
 #memory-experience .mx-cache-sim {
   padding: 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 16px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-cache-controls {
@@ -1092,7 +701,7 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   margin: 1rem 0 0;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 #memory-experience .mx-duo {
@@ -1104,27 +713,27 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 
 #memory-experience .mx-duo-card {
   padding: 1.2rem 1.35rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-duo-card h3 {
   margin: 0 0 0.6rem;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-duo-card p {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.65;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-duo-card em {
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 @media (max-width: 720px) {
@@ -1145,9 +754,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-ram-side,
 #memory-experience .mx-ram-module {
   padding: 1.25rem 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-ram-apps {
@@ -1162,24 +771,23 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   align-items: center;
   gap: 0.6rem;
   padding: 0.6rem 0.85rem;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--mx-deep);
-  color: var(--mx-text);
+  background: var(--white);
+  color: var(--ink);
   font-size: 0.88rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 #memory-experience .mx-app:hover:not(:disabled) {
-  border-color: var(--mx-muted);
+  border-color: var(--link);
 }
 
 #memory-experience .mx-app[aria-pressed='true'] {
-  border-color: rgba(45, 212, 191, 0.55);
-  background: rgba(20, 184, 166, 0.08);
+  border-color: var(--focus);
+  background: var(--wash);
 }
 
 #memory-experience .mx-app:disabled {
@@ -1189,9 +797,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 
 #memory-experience .mx-app em {
   margin-left: auto;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-style: normal;
-  color: var(--mx-faint);
+  color: var(--link);
   text-align: right;
 }
 
@@ -1202,16 +810,16 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   border-radius: 3px;
 }
 
-#memory-experience [data-c='slate'] { background: #475569; }
-#memory-experience [data-c='teal'] { background: var(--mx-c-teal); }
-#memory-experience [data-c='violet'] { background: var(--mx-c-violet); }
-#memory-experience [data-c='amber'] { background: var(--mx-c-amber); }
-#memory-experience [data-c='sky'] { background: var(--mx-c-sky); }
+#memory-experience [data-c='slate'] { background: var(--link); }
+#memory-experience [data-c='teal'] { background: var(--series-teal); }
+#memory-experience [data-c='violet'] { background: var(--series-violet); }
+#memory-experience [data-c='amber'] { background: var(--series-amber); }
+#memory-experience [data-c='sky'] { background: var(--link); }
 
 #memory-experience .mx-ram-meter {
   height: 10px;
   border-radius: 5px;
-  background: var(--mx-c-free);
+  background: var(--wash);
   overflow: hidden;
 }
 
@@ -1220,19 +828,18 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   width: 0%;
   height: 100%;
   border-radius: 5px;
-  background: linear-gradient(90deg, var(--mx-teal-deep), var(--mx-c-violet));
-  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  background: var(--focus);
 }
 
 #memory-experience .mx-ram-meter i.is-full {
-  background: linear-gradient(90deg, var(--mx-c-amber), var(--mx-c-rose));
+  background: var(--focus);
 }
 
 #memory-experience .mx-ram-usage {
   margin: 0.6rem 0 1rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-ram-grid {
@@ -1244,8 +851,7 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-ram-cell {
   aspect-ratio: 1;
   border-radius: 5px;
-  background: var(--mx-c-free);
-  transition: background-color 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+  background: var(--wash);
 }
 
 #memory-experience .mx-ram-cell.is-dying {
@@ -1256,14 +862,14 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   0%   { opacity: 1; }
   30%  { opacity: 0.4; }
   45%  { opacity: 0.9; }
-  100% { opacity: 1; background-color: var(--mx-c-free); }
+  100% { opacity: 1; background-color: var(--wash); }
 }
 
 #memory-experience .mx-ram-note {
   min-height: 1.4em;
   margin: 0.9rem 0 0;
-  font-size: 0.85rem;
-  color: var(--mx-muted);
+  font-size: 0.875rem;
+  color: var(--link);
 }
 
 @media (max-width: 860px) {
@@ -1284,9 +890,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-vm-stage,
 #memory-experience .mx-vm-side {
   padding: 1.25rem 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-vm-ram,
@@ -1303,13 +909,12 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-vm-cell {
   aspect-ratio: 1.6;
   border-radius: 5px;
-  background: var(--mx-c-free);
-  transition: background-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+  background: var(--wash);
 }
 
 #memory-experience .mx-vm-swap .mx-vm-cell {
   background: transparent;
-  border: 1px dashed var(--mx-line-strong);
+  border: 1px dashed var(--focus);
 }
 
 #memory-experience .mx-vm-swap .mx-vm-cell.is-used {
@@ -1317,16 +922,12 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   border-color: transparent;
 }
 
-#memory-experience .mx-vm-cell.is-fault {
-  box-shadow: 0 0 0 2px var(--mx-c-rose);
-}
-
 #memory-experience .mx-vm-steps {
   margin: 0 0 1.1rem;
   padding-left: 1.2rem;
   font-size: 0.88rem;
   line-height: 1.55;
-  color: var(--mx-faint);
+  color: var(--muted);
 }
 
 #memory-experience .mx-vm-steps li {
@@ -1335,16 +936,16 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 }
 
 #memory-experience .mx-vm-steps li.is-done {
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-vm-steps li.is-current {
-  color: var(--mx-text-strong);
-  background: rgba(20, 184, 166, 0.08);
+  color: var(--ink);
+  background: var(--wash);
 }
 
 #memory-experience .mx-vm-steps em {
-  color: var(--mx-c-rose);
+  color: var(--link);
   font-style: normal;
   font-weight: 600;
 }
@@ -1357,14 +958,14 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-vm-status {
   min-height: 2.8em;
   margin: 0.9rem 0 1.1rem;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-vm-costs {
   padding-top: 1rem;
-  border-top: 1px solid var(--mx-line);
+  border-top: 1px solid var(--rule);
 }
 
 #memory-experience .mx-cost {
@@ -1372,14 +973,14 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   grid-template-columns: 1fr;
   gap: 0.25rem;
   margin-bottom: 0.8rem;
-  font-size: 0.8rem;
-  color: var(--mx-muted);
+  font-size: 0.875rem;
+  color: var(--link);
 }
 
 #memory-experience .mx-cost-bar {
   height: 8px;
   border-radius: 4px;
-  background: var(--mx-c-free);
+  background: var(--wash);
   overflow: hidden;
 }
 
@@ -1389,16 +990,16 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   min-width: 3px;
   height: 100%;
   border-radius: 4px;
-  background: var(--mx-c-rose);
+  background: var(--series-rose);
 }
 
 #memory-experience .mx-cost:first-of-type .mx-cost-bar i {
-  background: var(--mx-c-teal);
+  background: var(--series-teal);
 }
 
 #memory-experience .mx-cost-val {
   font-variant-numeric: tabular-nums;
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 @media (max-width: 860px) {
@@ -1411,9 +1012,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 
 #memory-experience .mx-drive-race {
   padding: 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 16px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-drive-controls {
@@ -1437,59 +1038,57 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-flash-cell,
 #memory-experience .mx-flash-wear {
   padding: 1.25rem 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience #mx-nand-svg {
   width: 100%;
   height: auto;
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--mx-deep);
+  background: var(--white);
 }
 
 #memory-experience .mx-nand-sub {
-  fill: #1c2a44;
-  stroke: var(--mx-line-strong);
+  fill: var(--white);
+  stroke: var(--focus);
 }
 
 #memory-experience .mx-nand-oxide {
-  fill: #0f1b33;
-  stroke: var(--mx-line);
+  fill: var(--white);
+  stroke: var(--rule);
 }
 
 #memory-experience .mx-nand-trap {
-  fill: rgba(139, 92, 246, 0.16);
-  stroke: var(--mx-c-violet);
+  fill: var(--wash);
+  stroke: var(--series-violet);
   stroke-dasharray: 4 3;
-  transition: fill 0.4s ease;
 }
 
 #memory-experience .mx-nand-trap.is-charged {
-  fill: rgba(139, 92, 246, 0.38);
+  fill: var(--wash);
 }
 
 #memory-experience .mx-nand-gate {
-  fill: #1d3050;
-  stroke: var(--mx-c-sky);
+  fill: var(--white);
+  stroke: var(--link);
 }
 
 #memory-experience .mx-nand-label {
-  fill: var(--mx-muted);
+  fill: var(--link);
   font-size: 13px;
   font-weight: 600;
   text-anchor: middle;
 }
 
 #memory-experience .mx-nand-label-gate {
-  fill: var(--mx-text);
+  fill: var(--ink);
 }
 
 #memory-experience .mx-nand-electron {
-  fill: var(--mx-teal);
-  transition: cy 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  fill: var(--link);
 }
 
 #memory-experience .mx-flash-controls,
@@ -1504,13 +1103,13 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-wear-status {
   min-height: 2.6em;
   margin: 0.9rem 0 0;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-flash-status strong {
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-wear-grid {
@@ -1522,12 +1121,11 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 #memory-experience .mx-wear-block {
   aspect-ratio: 1;
   border-radius: 4px;
-  background: var(--mx-c-free);
-  transition: background-color 0.3s ease;
+  background: var(--wash);
 }
 
 #memory-experience .mx-wear-block.is-dead {
-  background: var(--mx-c-rose) !important;
+  background: var(--series-rose) !important;
   opacity: 0.8;
 }
 
@@ -1541,9 +1139,9 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 
 #memory-experience .mx-launch {
   padding: 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 16px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience #mx-launch-svg {
@@ -1552,37 +1150,33 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 }
 
 #memory-experience .mx-ln-icon {
-  fill: var(--mx-deep);
-  stroke: var(--mx-line-strong);
+  fill: var(--white);
+  stroke: var(--focus);
   stroke-width: 1.5;
-  transition: stroke 0.3s ease;
 }
 
 #memory-experience .mx-ln-box {
-  fill: var(--mx-deep);
-  stroke: var(--mx-line-strong);
+  fill: var(--white);
+  stroke: var(--focus);
   stroke-width: 1.5;
-  transition: stroke 0.3s ease, filter 0.3s ease;
 }
 
 #memory-experience .mx-ln-inner {
-  fill: rgba(30, 41, 59, 0.8);
-  stroke: var(--mx-line);
+  fill: var(--white);
+  stroke: var(--rule);
 }
 
 #memory-experience .mx-ln-screen {
-  fill: #12233f;
-  transition: fill 0.4s ease;
+  fill: var(--white);
 }
 
 #memory-experience .mx-ln-part.is-live .mx-ln-box,
 #memory-experience .mx-ln-part.is-live .mx-ln-icon {
-  stroke: var(--mx-teal);
-  filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.35));
+  stroke: var(--link);
 }
 
 #memory-experience .mx-ln-part.is-live .mx-ln-screen {
-  fill: rgba(20, 184, 166, 0.35);
+  fill: var(--wash);
 }
 
 #memory-experience .mx-ln-glyph {
@@ -1591,48 +1185,48 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 }
 
 #memory-experience .mx-ln-label {
-  fill: var(--mx-text-strong);
+  fill: var(--ink);
   font-size: 17px;
   font-weight: 700;
   text-anchor: middle;
 }
 
 #memory-experience .mx-ln-sub {
-  fill: var(--mx-faint);
+  fill: var(--muted);
   font-size: 12px;
   text-anchor: middle;
 }
 
 #memory-experience .mx-ln-name {
-  fill: var(--mx-muted);
+  fill: var(--link);
   font-size: 13px;
   font-weight: 600;
   text-anchor: middle;
 }
 
 #memory-experience .mx-ln-wires line {
-  stroke: var(--mx-line-strong);
+  stroke: var(--focus);
   stroke-width: 2;
 }
 
 #memory-experience .mx-ln-pulse {
-  fill: var(--mx-teal);
+  fill: var(--link);
   opacity: 0;
 }
 
 #memory-experience .mx-launch-panel {
   margin-top: 1.2rem;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--mx-line);
+  border-top: 1px solid var(--rule);
 }
 
 #memory-experience .mx-launch-step {
   margin: 0 0 0.4rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-launch-text {
@@ -1641,7 +1235,7 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   margin: 0 0 1rem;
   font-size: 0.95rem;
   line-height: 1.65;
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 #memory-experience .mx-launch-controls {
@@ -1660,21 +1254,20 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   width: 22px;
   height: 4px;
   border-radius: 2px;
-  background: var(--mx-line-strong);
-  transition: background-color 0.25s ease;
+  background: var(--focus);
 }
 
 #memory-experience .mx-launch-dots i.is-on {
-  background: var(--mx-teal);
+  background: var(--link);
 }
 
 /* ---------- 10 · bandwidth --------------------------------------------- */
 
 #memory-experience .mx-bw-demo {
   padding: 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 16px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-bw-controls {
@@ -1694,14 +1287,13 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
 }
 
 #memory-experience .mx-faq {
-  border: 1px solid var(--mx-line);
+  border: 1px solid var(--rule);
   border-radius: 12px;
-  background: var(--mx-panel);
-  transition: border-color 0.2s ease;
+  background: var(--white);
 }
 
 #memory-experience .mx-faq[open] {
-  border-color: rgba(45, 212, 191, 0.4);
+  border-color: var(--focus);
 }
 
 #memory-experience .mx-faq summary {
@@ -1711,7 +1303,7 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   padding: 0.95rem 1.2rem;
   font-size: 0.98rem;
   font-weight: 600;
-  color: var(--mx-text-strong);
+  color: var(--ink);
   cursor: pointer;
   list-style: none;
 }
@@ -1727,12 +1319,11 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px solid var(--mx-line-strong);
+  border: 1px solid var(--focus);
   border-radius: 6px;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--mx-teal);
-  transition: transform 0.2s ease;
+  color: var(--link);
 }
 
 #memory-experience .mx-faq[open] summary::before {
@@ -1744,11 +1335,11 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   padding: 0 1.2rem 1.1rem 3.5rem;
   font-size: 0.92rem;
   line-height: 1.7;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-faq em {
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 /* ---------- 12 · timeline ---------------------------------------------- */
@@ -1772,16 +1363,15 @@ html.mx-js #memory-experience .mx-hier-layout.is-in .mx-level:nth-child(8) .mx-l
   position: relative;
   flex: 0 0 min(290px, 78vw);
   padding: 1.2rem 1.3rem 1.1rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
   scroll-snap-align: start;
 }
 
 html.mx-js #memory-experience .mx-era {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 html.mx-js #memory-experience .mx-era.is-in {
@@ -1793,13 +1383,13 @@ html.mx-js #memory-experience .mx-era.is-in {
   display: inline-block;
   margin-bottom: 0.6rem;
   padding: 0.15rem 0.6rem;
-  border: 1px solid rgba(45, 212, 191, 0.4);
-  border-radius: 999px;
-  font-size: 0.72rem;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-era h3 {
@@ -1807,26 +1397,26 @@ html.mx-js #memory-experience .mx-era.is-in {
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--mx-text-strong);
+  color: var(--ink);
 }
 
 #memory-experience .mx-era p {
   margin: 0 0 0.8rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-era p em {
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 #memory-experience .mx-era-stat {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--mx-faint);
+  color: var(--muted);
 }
 
 /* ---------- playground -------------------------------------------------- */
@@ -1834,7 +1424,7 @@ html.mx-js #memory-experience .mx-era.is-in {
 #memory-experience .mx-playground {
   margin-top: clamp(4rem, 9vh, 6.5rem);
   padding-top: clamp(4rem, 9vh, 6.5rem);
-  border-top: 1px solid var(--mx-line);
+  border-top: 1px solid var(--rule);
   scroll-margin-top: 4.5rem;
 }
 
@@ -1850,9 +1440,9 @@ html.mx-js #memory-experience .mx-era.is-in {
   flex-direction: column;
   gap: 1rem;
   padding: 1.25rem 1.4rem;
-  border: 1px solid var(--mx-line);
-  border-radius: 14px;
-  background: var(--mx-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 #memory-experience .mx-pg-runbtn {
@@ -1877,9 +1467,9 @@ html.mx-js #memory-experience .mx-era.is-in {
 
 #memory-experience .mx-close {
   padding: clamp(1.5rem, 4vw, 2.6rem);
-  border: 1px solid rgba(45, 212, 191, 0.3);
-  border-radius: 20px;
-  background: linear-gradient(165deg, rgba(45, 212, 191, 0.06), rgba(30, 41, 59, 0.45));
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  background: var(--wash);
 }
 
 #memory-experience .mx-close h2 {
@@ -1891,7 +1481,7 @@ html.mx-js #memory-experience .mx-era.is-in {
   margin: 0 0 1rem;
   font-size: 1rem;
   line-height: 1.75;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 #memory-experience .mx-prose-wide:last-child {
@@ -1899,7 +1489,7 @@ html.mx-js #memory-experience .mx-era.is-in {
 }
 
 #memory-experience .mx-prose-wide :is(em, strong) {
-  color: var(--mx-text);
+  color: var(--ink);
 }
 
 /* ---------- next stops --------------------------------------------------- */
@@ -1914,16 +1504,15 @@ html.mx-js #memory-experience .mx-era.is-in {
 #memory-experience .mx-next {
   display: block;
   padding: 1.1rem;
-  border: 1px solid var(--mx-line-strong);
+  border: 1px solid var(--focus);
   border-radius: 12px;
-  background: var(--mx-panel);
+  background: var(--white);
   text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 #memory-experience .mx-next:hover,
 #memory-experience .mx-next:focus-visible {
-  border-color: var(--mx-teal);
+  border-color: var(--link);
   transform: translateY(-2px);
 }
 
@@ -1932,14 +1521,14 @@ html.mx-js #memory-experience .mx-era.is-in {
   margin-bottom: 0.45rem;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--mx-teal);
+  color: var(--link);
 }
 
 #memory-experience .mx-next p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--mx-muted);
+  color: var(--link);
 }
 
 /* ---------- reduced motion --------------------------------------------- */
@@ -1949,22 +1538,16 @@ html.mx-js #memory-experience .mx-era.is-in {
   html.mx-js #memory-experience .mx-era {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 
   html.mx-js #memory-experience .mx-hier-layout:not(.is-in) .mx-level-bar i,
   #memory-experience .mx-level-bar i {
     transform: scaleX(1);
-    transition: none;
   }
 
-  #memory-experience .mx-hero-scrollhint span,
   #memory-experience .mx-ram-cell.is-dying {
     animation: none;
   }
 
   #memory-experience .mx-lat-bar i,
-  #memory-experience .mx-ram-meter i {
-    transition: none;
-  }
 }

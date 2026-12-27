@@ -84,7 +84,7 @@ cdn:
 # the avatar on sidebar, support local or CORS resources
 # TODO: When you have a real headshot, drop it at assets/img/headshot.jpg and change this to:
 # avatar: /assets/img/headshot.jpg
-avatar: /assets/img/avatar.svg
+avatar: /assets/img/headshot.jpg
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # NOTE: The SVG at this path works as a local asset, but social scrapers (Twitter/X, LinkedIn,
@@ -200,6 +200,9 @@ exclude:
   - CLAUDE.md
   - BUILD-NOTES.md
   - CONTENT-PLAYBOOK.md
+  - DESIGN.md
+  - KNOWLEDGE-GRAPH.md
+  - PERFORMANCE.md
 
 jekyll-archives:
   enabled: [categories, tags]

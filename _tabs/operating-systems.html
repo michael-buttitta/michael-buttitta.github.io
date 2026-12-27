@@ -49,7 +49,12 @@ extra_js:
        HERO
   ================================================================ -->
   <header class="os-hero" id="top">
-    <canvas id="os-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="illustration" viewBox="0 0 320 136" aria-hidden="true">
+      <rect x="88" y="11" width="184" height="94" rx="5" class="signal"/>
+      <rect x="48" y="30" width="184" height="94" rx="5" fill="white"/>
+      <path d="M48 48h184M57 39h4m5 0h4m5 0h4M68 65l11 9-11 9M88 83h19" stroke-width="3"/>
+      <path class="signal" d="M113 68h9v16h-9z"/>
+    </svg>
     <div class="os-hero-inner">
       <p class="os-kicker">An interactive exhibit</p>
       <h1 class="os-hero-title">Understanding Operating Systems</h1>
@@ -65,7 +70,6 @@ extra_js:
         <span class="os-hero-boot-ok">[ OK ]</span>&nbsp;<span id="os-hero-bootline">Reached target: Graphical Interface</span><span class="os-hero-caret"></span>
       </div>
     </div>
-    <div class="os-hero-scrollhint" aria-hidden="true"><span></span></div>
   </header>
 
   <p class="os-prose os-framing">

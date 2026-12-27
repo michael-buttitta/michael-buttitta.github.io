@@ -16,7 +16,7 @@
    a node dies, and genuinely leaves pods Pending when the cluster is full.
    The architecture builder's scoring model is likewise real: latency, cost,
    the HA verdict, and the grade are computed from the components you pick,
-   and every deduction is logged. The hero globe, the request path, the
+   and every deduction is logged. The the request path, the
    demand curve, the region map, the auto-scaler and serverless animations,
    and all latency and dollar figures are illustrative models with honest
    ratios, built to teach the concepts and not emulations of any provider.
@@ -57,13 +57,7 @@
      Shared canvas / animation utilities
      ========================================================================== */
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d', free: '#273449'
-  };
+  var C = window.exhibitColors;
 
   /* Fit a canvas's backing store to its CSS box (devicePixelRatio-aware).
      Guards against zero-size layout while the page is hidden/prerendered. */
@@ -158,7 +152,7 @@
     if (opts.dashed) { ctx.setLineDash([5, 4]); }
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.font = '600 11px Inter, sans-serif';
+    ctx.font = '600 11px "IBM Plex Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = opts.hot ? C.teal : C.text;
@@ -221,137 +215,6 @@
       var el = document.getElementById(id);
       if (el) { io.observe(el); }
     });
-  }
-
-  /* ==========================================================================
-     HERO — ambient scene: a stylized globe ringed by cloud regions; user
-     requests stream in from the edges while each region's server stack
-     gently scales up and down.
-     ========================================================================== */
-
-  function initHero() {
-    var canvas = $('#cl-hero-canvas');
-    if (!canvas) { return; }
-    var cv = setupCanvas(canvas, function () { draw(lastT); });
-    var ctx = cv.ctx, st = cv.state;
-    var rng = makeRng(20260729);
-    var lastT = 0;
-
-    var regions = [];
-    var users = [];
-    var packets = [];
-    var i;
-    for (i = 0; i < 6; i++) {
-      regions.push({ ang: (i / 6) * Math.PI * 2 - Math.PI / 2, phase: rng() * Math.PI * 2 });
-    }
-    for (i = 0; i < 14; i++) {
-      users.push({ ang: rng() * Math.PI * 2, rr: 0.82 + rng() * 0.14, tw: rng() * Math.PI * 2 });
-    }
-
-    function geom() {
-      var cx = st.w / 2, cy = st.h / 2;
-      var R = Math.min(st.w, st.h) * 0.21;
-      var orbit = Math.min(st.w, st.h) * 0.36;
-      return { cx: cx, cy: cy, R: R, orbit: orbit };
-    }
-
-    function regionPos(g, r) {
-      return { x: g.cx + Math.cos(r.ang) * g.orbit, y: g.cy + Math.sin(r.ang) * g.orbit * 0.82 };
-    }
-
-    function userPos(g, u) {
-      var rx = st.w * 0.5 * u.rr, ry = st.h * 0.5 * u.rr;
-      return { x: g.cx + Math.cos(u.ang) * rx, y: g.cy + Math.sin(u.ang) * ry };
-    }
-
-    function draw(t) {
-      if (st.w < 60 || st.h < 60) { return; }
-      lastT = t;
-      ctx.clearRect(0, 0, st.w, st.h);
-      var g = geom();
-
-      /* globe */
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.9)';
-      ctx.beginPath();
-      ctx.arc(g.cx, g.cy, g.R, 0, Math.PI * 2);
-      ctx.stroke();
-      var k;
-      for (k = 1; k <= 2; k++) {
-        ctx.beginPath();
-        ctx.ellipse(g.cx, g.cy, g.R, g.R * (k / 3), 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(g.cx, g.cy, g.R * (k / 3), g.R, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      /* regions + their scaling server stacks */
-      regions.forEach(function (r) {
-        var p = regionPos(g, r);
-        ctx.strokeStyle = 'rgba(45, 212, 191, 0.16)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(g.cx + Math.cos(r.ang) * g.R, g.cy + Math.sin(r.ang) * g.R * 0.92);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-
-        ctx.fillStyle = C.teal;
-        drawGlowDot(ctx, p.x, p.y, 3.2, C.teal);
-
-        var n = 2 + Math.round(1.5 + 1.5 * Math.sin(t / 2600 + r.phase));
-        var b;
-        for (b = 0; b < n; b++) {
-          ctx.fillStyle = 'rgba(45, 212, 191, ' + (0.55 - b * 0.09) + ')';
-          ctx.fillRect(p.x - 8, p.y - 10 - b * 5, 16, 3);
-        }
-      });
-
-      /* users */
-      users.forEach(function (u) {
-        var p = userPos(g, u);
-        ctx.fillStyle = 'rgba(148, 163, 184, ' + (0.35 + 0.25 * Math.sin(t / 900 + u.tw)) + ')';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      /* packets */
-      packets.forEach(function (p) {
-        var a = userPos(g, p.u), b = regionPos(g, p.r);
-        var mx = (a.x + b.x) / 2 + p.bend, my = (a.y + b.y) / 2 - Math.abs(p.bend) * 0.4;
-        var q = easeInOut(p.t);
-        var x = (1 - q) * (1 - q) * a.x + 2 * (1 - q) * q * mx + q * q * b.x;
-        var y = (1 - q) * (1 - q) * a.y + 2 * (1 - q) * q * my + q * q * b.y;
-        ctx.fillStyle = p.back ? 'rgba(101, 163, 13, 0.9)' : 'rgba(45, 212, 191, 0.9)';
-        drawGlowDot(ctx, x, y, 2, p.back ? C.lime : C.teal);
-      });
-    }
-
-    if (reduced()) {
-      draw(0);
-      onScreen(canvas, function () { draw(0); });
-      return;
-    }
-
-    var spawn = 0;
-    var loop = makeLoop(function (t, dt) {
-      spawn -= dt;
-      if (spawn <= 0 && packets.length < 26) {
-        spawn = 120 + rng() * 260;
-        var back = rng() < 0.35;
-        packets.push({
-          u: users[Math.floor(rng() * users.length)],
-          r: regions[Math.floor(rng() * regions.length)],
-          bend: (rng() - 0.5) * 90,
-          t: back ? 1 : 0, back: back, speed: 0.00035 + rng() * 0.00025
-        });
-      }
-      packets.forEach(function (p) { p.t += p.speed * dt * (p.back ? -1 : 1); });
-      packets = packets.filter(function (p) { return p.back ? p.t > 0.001 : p.t < 1; });
-      draw(t);
-    });
-    onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
   }
 
   /* ==========================================================================
@@ -419,7 +282,7 @@
       ctx.globalAlpha = alpha;
       var w = 74, h = 54;
       roundRect(ctx, x - w / 2, y - h / 2, w, h, 5);
-      ctx.fillStyle = '#101a30';
+      ctx.fillStyle = '#d9eaf5';
       ctx.fill();
       ctx.strokeStyle = C.amber;
       ctx.lineWidth = 2;
@@ -487,7 +350,7 @@
         else if (idx === 3) { drawBackbone(x, y); }
         else if (idx === 4) { drawDataCenter(x, y, 1 - anim.cloudAlpha); drawCloud(x, y - 2, anim.cloudAlpha); }
         else { drawServer(x, y); }
-        ctx.font = '600 11px Inter, sans-serif';
+        ctx.font = '600 11px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillStyle = (anim.seg >= idx || anim.done) ? C.strong : C.faint;
@@ -605,7 +468,7 @@
       /* axes + gridlines */
       ctx.strokeStyle = C.line;
       ctx.lineWidth = 1;
-      ctx.font = '500 10px Inter, sans-serif';
+      ctx.font = '500 10px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = C.faint;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
@@ -675,19 +538,19 @@
         var yc = Y(capacityAt(hr3, spikeX, provX));
         if (iSteps === 0) { ctx.moveTo(X(hr3), yc); } else { ctx.lineTo(X(hr3), yc); }
       }
-      ctx.strokeStyle = '#38bdf8';
+      ctx.strokeStyle = '#1d4e79';
       ctx.lineWidth = 2.2;
       ctx.stroke();
 
       /* legend */
-      ctx.font = '600 10.5px Inter, sans-serif';
+      ctx.font = '600 10.5px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = C.lime;
       ctx.fillRect(padL + 6, padT + 2, 14, 3);
       ctx.fillStyle = C.text;
       ctx.fillText('demand', padL + 25, padT + 4);
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#1d4e79';
       ctx.fillRect(padL + 88, padT + 2, 14, 3);
       ctx.fillStyle = C.text;
       ctx.fillText('capacity', padL + 107, padT + 4);
@@ -820,7 +683,7 @@
       ctx.clearRect(0, 0, st.w, st.h);
 
       /* graticule */
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.7)';
+      ctx.strokeStyle = 'rgba(217, 234, 245, 0.7)';
       ctx.lineWidth = 1;
       var lon, lat;
       for (lon = -150; lon <= 150; lon += 30) {
@@ -844,9 +707,9 @@
           if (idx === 0) { ctx.moveTo(p.x, p.y); } else { ctx.lineTo(p.x, p.y); }
         });
         ctx.closePath();
-        ctx.fillStyle = 'rgba(30, 41, 59, 0.75)';
+        ctx.fillStyle = 'rgba(217, 234, 245, 0.75)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(51, 65, 85, 0.9)';
+        ctx.strokeStyle = 'rgba(19, 41, 75, 0.9)';
         ctx.stroke();
       });
 
@@ -876,9 +739,9 @@
         ctx.fillStyle = C.lime;
         drawGlowDot(ctx, xx, yy, 3, C.lime);
 
-        ctx.fillStyle = '#a3e635';
+        ctx.fillStyle = '#406018';
         drawGlowDot(ctx, a.x, a.y, 3.5, C.lime);
-        ctx.font = '600 11px Inter, sans-serif';
+        ctx.font = '600 11px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
         ctx.fillStyle = C.strong;
@@ -950,7 +813,7 @@
       medium: { label: 'Medium', cpu: 4, ram: 16 },
       large: { label: 'Large', cpu: 8, ram: 32 }
     };
-    var PALETTE = [C.teal, '#38bdf8', '#fbbf24', '#c4b5fd', '#a3e635', '#f472b6', '#5eead4', '#fb923c'];
+    var PALETTE = [C.teal, '#1d4e79', '#854709', '#63418f', '#406018', '#1d4e79', '#1d4e79', '#1d4e79'];
     var vms = [];
     var nextId = 1;
 
@@ -1196,7 +1059,7 @@
 
     function bands() {
       return [
-        { x0: 0, x1: st.w * 0.21, label: 'Internet', color: 'rgba(100, 116, 139, 0.09)' },
+        { x0: 0, x1: st.w * 0.21, label: 'Internet', color: 'rgba(19, 41, 75, 0.09)' },
         { x0: st.w * 0.21, x1: st.w * 0.42, label: 'Public subnet', color: 'rgba(2, 132, 199, 0.08)' },
         { x0: st.w * 0.42, x1: st.w * 0.79, label: 'Private subnet · app tier', color: 'rgba(13, 148, 136, 0.07)' },
         { x0: st.w * 0.79, x1: st.w, label: 'Private subnet · data tier', color: 'rgba(217, 119, 6, 0.07)' }
@@ -1247,12 +1110,12 @@
       bands().forEach(function (b) {
         ctx.fillStyle = b.color;
         ctx.fillRect(b.x0, 0, b.x1 - b.x0, st.h);
-        ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.font = '700 9.5px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillStyle = C.faint;
         ctx.fillText(b.label.toUpperCase(), (b.x0 + b.x1) / 2, 8);
-        ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
+        ctx.strokeStyle = 'rgba(19, 41, 75, 0.5)';
         ctx.setLineDash([3, 5]);
         ctx.beginPath();
         ctx.moveTo(b.x1, 0);
@@ -1262,7 +1125,7 @@
       });
 
       /* dns dashed link */
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+      ctx.strokeStyle = 'rgba(19, 41, 75, 0.4)';
       ctx.setLineDash([3, 4]);
       ctx.beginPath();
       ctx.moveTo(N.user.x, N.user.y - 14);
@@ -1273,7 +1136,7 @@
       /* chain links */
       var chain = [N.user, N.lb, N.web, N.app, N.db];
       var i;
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.9)';
+      ctx.strokeStyle = 'rgba(19, 41, 75, 0.9)';
       ctx.lineWidth = 1.5;
       for (i = 0; i < chain.length - 1; i++) {
         ctx.beginPath();
@@ -1357,9 +1220,9 @@
       var N = nodes();
       var up = { color: C.teal };
       playSteps([
-        { from: N.user, to: N.dns, arc: true, dur: 600, color: '#38bdf8', hotEnd: 'dns',
+        { from: N.user, to: N.dns, arc: true, dur: 600, color: '#1d4e79', hotEnd: 'dns',
           note: '1. DNS: “where is app.example.com?” → an IP address for the load balancer.' },
-        { from: N.dns, to: N.user, arc: true, dur: 500, color: '#38bdf8', hotEnd: 'user' },
+        { from: N.dns, to: N.user, arc: true, dur: 500, color: '#1d4e79', hotEnd: 'user' },
         { from: N.user, to: N.lb, gate: 'g-lb', color: up.color, hotEnd: 'lb',
           note: '2. The request crosses the internet to the load balancer — the only thing with a public address. Its security group allows port 443 from anywhere.' },
         { from: N.lb, to: N.web, gate: 'g-web', color: up.color, hotEnd: 'web',
@@ -1524,7 +1387,7 @@
 
       /* users cloud + lb */
       var lbX = st.w * 0.17, lbY = st.h * 0.5;
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = C.muted;
@@ -1547,14 +1410,14 @@
         var p = boxPos(L, idx);
         var w = L.bw, h = L.bh;
         roundRect(ctx, p.x - w / 2, p.y - h / 2, w, h, 6);
-        ctx.fillStyle = '#101a30';
+        ctx.fillStyle = '#d9eaf5';
         ctx.fill();
         ctx.lineWidth = 1.4;
         if (f.state === 'boot') {
           ctx.setLineDash([4, 3]);
           ctx.strokeStyle = C.amber;
         } else if (f.state === 'drain') {
-          ctx.strokeStyle = 'rgba(100, 116, 139, ' + f.p + ')';
+          ctx.strokeStyle = 'rgba(19, 41, 75, ' + f.p + ')';
         } else {
           ctx.strokeStyle = util > 0.95 ? C.rose : C.cTeal;
         }
@@ -1566,7 +1429,7 @@
           ctx.fillStyle = uu > 0.95 ? 'rgba(225, 29, 72, 0.4)' : 'rgba(13, 148, 136, 0.35)';
           ctx.fillRect(p.x - w / 2 + 2, p.y + h / 2 - 2 - (h - 4) * uu, w - 4, (h - 4) * uu);
         }
-        ctx.font = '600 9px Inter, sans-serif';
+        ctx.font = '600 9px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = f.state === 'boot' ? C.amber : C.muted;
         ctx.textAlign = 'center';
         ctx.fillText(f.state === 'boot' ? 'booting' : (f.state === 'drain' ? 'draining' : 'server'), p.x, p.y - 2);
@@ -1589,7 +1452,7 @@
       });
 
       /* left link users->lb */
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.9)';
+      ctx.strokeStyle = 'rgba(19, 41, 75, 0.9)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(st.w * 0.08, st.h * 0.36);
@@ -1735,7 +1598,7 @@
       if (st.w < 60 || st.h < 60) { return; }
       ctx.clearRect(0, 0, st.w, st.h);
 
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = C.muted;
@@ -1752,7 +1615,7 @@
       }
       if (!queue.length) {
         ctx.fillStyle = C.faint;
-        ctx.font = '500 10px Inter, sans-serif';
+        ctx.font = '500 10px "IBM Plex Sans", sans-serif';
         ctx.fillText('(none waiting)', 16, 52);
       }
 
@@ -1766,38 +1629,38 @@
         ctx.save();
         ctx.globalAlpha = alpha;
         roundRect(ctx, x, y, bw, bh, 7);
-        ctx.fillStyle = '#101a30';
+        ctx.fillStyle = '#d9eaf5';
         ctx.fill();
         ctx.lineWidth = 1.5;
         if (e.state === 'cold') {
           ctx.setLineDash([4, 3]);
           ctx.strokeStyle = C.amber;
         } else if (e.state === 'busy') {
-          ctx.strokeStyle = '#38bdf8';
+          ctx.strokeStyle = '#1d4e79';
         } else {
           ctx.strokeStyle = 'rgba(45, 212, 191, 0.7)';
         }
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.font = '700 9.5px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillStyle = e.state === 'cold' ? C.amber : (e.state === 'busy' ? '#38bdf8' : C.teal);
+        ctx.fillStyle = e.state === 'cold' ? C.amber : (e.state === 'busy' ? '#1d4e79' : C.teal);
         ctx.fillText(e.state === 'cold' ? 'cold start…' : (e.state === 'busy' ? 'running' : 'warm'), x + bw / 2, y + 16);
         ctx.fillStyle = C.faint;
-        ctx.font = '500 9px Inter, sans-serif';
+        ctx.font = '500 9px "IBM Plex Sans", sans-serif';
         ctx.fillText('env ' + e.id, x + bw / 2, y + 30);
         /* progress bar */
         if (e.state !== 'warm') {
-          ctx.fillStyle = 'rgba(51, 65, 85, 0.8)';
+          ctx.fillStyle = 'rgba(19, 41, 75, 0.8)';
           ctx.fillRect(x + 10, y + bh - 12, bw - 20, 4);
-          ctx.fillStyle = e.state === 'cold' ? C.amber : '#38bdf8';
+          ctx.fillStyle = e.state === 'cold' ? C.amber : '#1d4e79';
           ctx.fillRect(x + 10, y + bh - 12, (bw - 20) * clamp(e.p, 0, 1), 4);
         }
         ctx.restore();
       });
 
       if (!envs.length) {
-        ctx.font = '500 11px Inter, sans-serif';
+        ctx.font = '500 11px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = C.faint;
         ctx.fillText('No environments running. No cost accruing. Send a request →', st.w * 0.62, st.h * 0.5);
@@ -2325,7 +2188,7 @@
      ========================================================================== */
 
   function boot() {
-    [initReveal, initRail, initHero, initPath, initDemand, initProviders,
+    [initReveal, initRail, initPath, initDemand, initProviders,
      initMap, initVms, initK8s, initNet, initStore, initScale, initFn,
      initSec, initArch, initMyths, initBuilder].forEach(function (fn) {
       try { fn(); } catch (e) {

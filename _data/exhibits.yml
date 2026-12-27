@@ -1,0 +1,108 @@
+# Homepage labels in tab order. IDs match TECH_GRAPH's progress keys.
+- id: cpu
+  section: cycle
+  layer: Silicon
+  title: Inside a CPU
+  promise: Follow three bytes through a processor.
+  action: Run an instruction
+  artifact: "48 01 D8 → add rax, rbx"
+  illustration: cpu
+
+- id: memory
+  section: cache
+  layer: Silicon
+  title: Inside memory
+  promise: See why some data takes longer to reach.
+  action: Run a cache simulation
+  artifact: "L1 ≈ 1 ns · RAM ≈ 80 ns"
+
+- id: gpu
+  section: inside
+  layer: Silicon
+  title: Inside a GPU
+  promise: See how a chip divides up parallel work.
+  action: Inspect a streaming multiprocessor
+  artifact: "NVIDIA · 32 threads/warp"
+
+- id: os
+  section: scheduling
+  slug: operating-systems
+  layer: Systems
+  title: Operating systems
+  promise: Find out which program runs next.
+  action: Switch schedulers
+  artifact: "Round robin · 30 ms slices"
+
+- id: internet
+  section: tcpudp
+  layer: Systems
+  title: The internet
+  promise: Trace a message across the network.
+  action: Drop packets in transit
+  artifact: "TCP · SYN → SYN-ACK → ACK"
+
+- id: cloud
+  section: scaling
+  layer: Systems
+  title: Cloud computing
+  promise: See what a spike in traffic costs.
+  action: Scale a server fleet
+  artifact: "4 × $0.10/hr = $0.40/hr"
+
+- id: cryptography
+  section: hashing
+  layer: Trust
+  title: Cryptography
+  promise: See how a message gets a fingerprint.
+  action: Change one character
+  artifact: "SHA-256(abc) → ba7816bf…15ad"
+
+- id: blockchain
+  section: tamper
+  layer: Trust
+  title: Blockchain
+  promise: Find out how blocks depend on each other.
+  action: Edit a block in the chain
+  artifact: "block[n].prev = hash(block[n−1])"
+
+- id: bitcoin
+  section: keys
+  layer: Trust
+  title: Bitcoin signatures
+  promise: See how a wallet proves it can spend.
+  action: Sign a message
+  artifact: "P2PKH · 1BgGZ9tc…26SAMH"
+  illustration: bitcoin
+
+- id: ai
+  section: ai-search
+  layer: Intelligence
+  title: Artificial intelligence
+  promise: See how a computer finds a path.
+  action: Build a maze
+  artifact: "A* · f(n) = g(n) + h(n)"
+
+- id: machine-learning
+  section: gradient
+  layer: Intelligence
+  title: Machine learning
+  promise: Watch a model learn from its errors.
+  action: Adjust the learning rate
+  artifact: "w ← w − η ∇L(w)"
+
+- id: llm
+  section: tokens
+  layer: Intelligence
+  title: Language models
+  promise: See how a model reads your text.
+  action: Tokenize a sentence
+  artifact: "softmax(QKᵀ/√dₖ)V"
+  illustration: llm
+
+- id: chatgpt
+  section: computer
+  layer: Intelligence
+  title: How ChatGPT works
+  promise: Follow a prompt from keystroke to reply.
+  action: Press the first key
+  artifact: "UTF-8 · E → 0x45 → 01000101"

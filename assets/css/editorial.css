@@ -1,4 +1,4 @@
-/* Home and About only. System serif: no new font download or dependency. */
+/* Home and About only. Use the heading face from the theme. */
 .editorial-page {
   --main-bg: #141b22;
   --main-border-color: #364047;
@@ -7,7 +7,7 @@
   --heading-color: #f1ece1;
   --link-color: #a9d9ce;
   --link-underline-color: #668f87;
-  --editorial-serif: Georgia, 'Times New Roman', serif;
+  --editorial-serif: var(--font-family-heading);
   background: var(--main-bg);
 }
 

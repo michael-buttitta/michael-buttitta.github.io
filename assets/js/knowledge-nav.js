@@ -40,6 +40,7 @@
         if (max <= 0) return;
         if ((window.scrollY || doc.scrollTop) / max > 0.6) {
           G.progress.markExplored(topic.id);
+          refreshProgress();
           window.removeEventListener('scroll', onScroll);
         }
       };
@@ -135,7 +136,7 @@
       inPaths.forEach(function (p) {
         var prog = G.progress.pathProgress(p.id);
         html += '<div class="kn-path"><span class="kn-path-name">' + p.name +
-          '<span class="kn-path-count">' + prog.done + ' / ' + prog.total +
+          '<span class="kn-path-count" aria-live="polite">' + prog.done + ' / ' + prog.total +
           ' explored</span></span>';
         html += '<ol class="kn-path-steps">';
         p.steps.forEach(function (id) {
@@ -164,6 +165,18 @@
     drawConnectors(sec);
     var redraw = debounce(function () { drawConnectors(sec); }, 150);
     window.addEventListener('resize', redraw);
+  }
+
+  function refreshProgress() {
+    var paths = G.paths.filter(function (p) { return p.steps.indexOf(topic.id) !== -1; });
+    document.querySelectorAll('.kn-path').forEach(function (row, index) {
+      var path = paths[index];
+      var count = G.progress.pathProgress(path.id);
+      row.querySelector('.kn-path-count').textContent = count.done + ' / ' + count.total + ' explored';
+      row.querySelectorAll('li').forEach(function (step, i) {
+        step.classList.toggle('is-explored', G.progress.stateOf(path.steps[i]) === 2);
+      });
+    });
   }
 
   /* curved connector lines behind the dependency columns */
@@ -210,5 +223,7 @@
     };
   }
 
+  window.addEventListener('pageshow', refreshProgress);
+  window.addEventListener('storage', refreshProgress);
   try { build(); } catch (e) { /* leave the page untouched */ }
 })();

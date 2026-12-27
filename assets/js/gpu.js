@@ -14,7 +14,7 @@
    dot products with a live multiply-accumulate count — both are genuinely
    computing, not replaying. The roofline playground is an analytic
    first-order model (time = the slower of compute and memory, plus PCIe
-   spill), and the hero scene, CPU-vs-GPU race, die shot, pipeline stepper,
+   spill), and the CPU-vs-GPU race, die shot, pipeline stepper,
    and bandwidth stream are honest cartoons built to teach shape and ratio,
    not cycle-accurate hardware emulation — the captions in the HTML say so
    where it matters.
@@ -47,13 +47,7 @@
     return (s / 60).toFixed(1) + ' min';
   }
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d'
-  };
+  var C = window.exhibitColors;
 
   /* Fit a canvas's backing store to its CSS box (devicePixelRatio-aware).
      The onResize callback is NOT invoked during this initial synchronous fit —
@@ -176,187 +170,6 @@
   }
 
   /* ==========================================================================
-     Hero — stylized die with data flowing along circuit traces
-     ========================================================================== */
-
-  function initHero() {
-    var canvas = $('#gx-hero-canvas');
-    if (!canvas) { return; }
-
-    var traces = [];
-    var particles = [];
-    var sprite = null;
-
-    function makeSprite() {
-      var s = document.createElement('canvas');
-      s.width = 32; s.height = 32;
-      var g = s.getContext('2d');
-      var grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, 'rgba(45,212,191,0.9)');
-      grad.addColorStop(0.35, 'rgba(45,212,191,0.28)');
-      grad.addColorStop(1, 'rgba(45,212,191,0)');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 32, 32);
-      return s;
-    }
-
-    function buildScene() {
-      var w = cv.state.w, h = cv.state.h;
-      if (w < 60 || h < 60) { return; }
-      var dw = Math.min(w * 0.34, 360);
-      var dh = Math.min(h * 0.36, 230);
-      var die = { x: (w - dw) / 2, y: h * 0.62 - dh / 2, w: dw, h: dh };
-      traces = [];
-      particles = [];
-
-      function addTrace(pts) {
-        var len = 0;
-        for (var i = 1; i < pts.length; i++) {
-          len += Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
-        }
-        traces.push({ pts: pts, len: len });
-      }
-
-      var i, n, x0, y0, bend;
-      // top + bottom edges
-      n = 9;
-      for (i = 0; i < n; i++) {
-        x0 = die.x + die.w * (i + 0.5) / n;
-        bend = x0 + (Math.random() * 120 - 60);
-        addTrace([[x0, die.y], [x0, die.y - 24 - Math.random() * 30], [bend, die.y - 24 - Math.random() * 30 - 1], [bend, -20]]);
-        x0 = die.x + die.w * (i + 0.5) / n;
-        bend = x0 + (Math.random() * 140 - 70);
-        addTrace([[x0, die.y + die.h], [x0, die.y + die.h + 18 + Math.random() * 24], [bend, die.y + die.h + 19 + Math.random() * 24], [bend, h + 20]]);
-      }
-      // left + right edges
-      n = 5;
-      for (i = 0; i < n; i++) {
-        y0 = die.y + die.h * (i + 0.5) / n;
-        bend = y0 + (Math.random() * 90 - 45);
-        addTrace([[die.x, y0], [die.x - 30 - Math.random() * 40, y0], [die.x - 31 - Math.random() * 40, bend], [-20, bend]]);
-        y0 = die.y + die.h * (i + 0.5) / n;
-        bend = y0 + (Math.random() * 90 - 45);
-        addTrace([[die.x + die.w, y0], [die.x + die.w + 30 + Math.random() * 40, y0], [die.x + die.w + 31 + Math.random() * 40, bend], [w + 20, bend]]);
-      }
-
-      var count = Math.min(64, Math.max(24, Math.floor(w / 22)));
-      for (i = 0; i < count; i++) {
-        var tr = traces[Math.floor(Math.random() * traces.length)];
-        particles.push({
-          trace: tr,
-          t: Math.random(),
-          speed: 0.06 + Math.random() * 0.12,
-          dir: Math.random() > 0.45 ? 1 : -1,
-          size: 4 + Math.random() * 7
-        });
-      }
-      scene.die = die;
-    }
-
-    function pointAt(trace, t) {
-      var target = t * trace.len;
-      var acc = 0;
-      for (var i = 1; i < trace.pts.length; i++) {
-        var a = trace.pts[i - 1], b = trace.pts[i];
-        var seg = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]);
-        if (acc + seg >= target && seg > 0) {
-          var f = (target - acc) / seg;
-          return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-        }
-        acc += seg;
-      }
-      return trace.pts[trace.pts.length - 1];
-    }
-
-    function drawStatic() {
-      var ctx = cv.ctx, w = cv.state.w, h = cv.state.h;
-      if (w < 60 || h < 60 || !scene.die) { return; }
-      ctx.clearRect(0, 0, w, h);
-      // traces
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(45, 212, 191, 0.10)';
-      traces.forEach(function (tr) {
-        ctx.beginPath();
-        ctx.moveTo(tr.pts[0][0], tr.pts[0][1]);
-        for (var i = 1; i < tr.pts.length; i++) { ctx.lineTo(tr.pts[i][0], tr.pts[i][1]); }
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(45, 212, 191, 0.22)';
-        ctx.fillRect(tr.pts[0][0] - 2, tr.pts[0][1] - 2, 4, 4);
-      });
-      // die
-      var d = scene.die;
-      ctx.fillStyle = 'rgba(17, 28, 51, 0.9)';
-      ctx.strokeStyle = 'rgba(45, 212, 191, 0.35)';
-      ctx.lineWidth = 1.5;
-      roundRect(ctx, d.x, d.y, d.w, d.h, 10);
-      ctx.fill();
-      ctx.stroke();
-      // inner grid of SM-ish blocks
-      var cols = 6, rows = 3, pad = 10;
-      var cw = (d.w - pad * 2) / cols, ch = (d.h - pad * 2 - 16) / rows;
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-      ctx.lineWidth = 1;
-      for (var r = 0; r < rows; r++) {
-        for (var c = 0; c < cols; c++) {
-          roundRect(ctx, d.x + pad + c * cw + 2, d.y + pad + r * ch + 2, cw - 4, ch - 4, 3);
-          ctx.stroke();
-        }
-      }
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
-      ctx.fillRect(d.x + pad, d.y + d.h - pad - 8, d.w - pad * 2, 4);
-      ctx.font = '600 10px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
-      ctx.textAlign = 'left';
-      ctx.fillText('GPU', d.x + pad, d.y + d.h - pad - 14);
-    }
-
-    var scene = { die: null };
-    var cv;
-    cv = setupCanvas(canvas, function () { buildScene(); drawStatic(); if (reduced()) { drawReducedGlow(); } });
-
-    function drawReducedGlow() {
-      var ctx = cv.ctx;
-      traces.forEach(function (tr, i) {
-        if (i % 3) { return; }
-        var p = pointAt(tr, 0.4);
-        ctx.drawImage(sprite, p[0] - 8, p[1] - 8, 16, 16);
-      });
-    }
-
-    sprite = makeSprite();
-    buildScene();
-    drawStatic();
-
-    var loop = makeLoop(function (t, dt) {
-      if (!scene.die) { return; }
-      drawStatic();
-      var ctx = cv.ctx;
-      particles.forEach(function (p) {
-        p.t += (dt / 1000) * p.speed * p.dir * (220 / Math.max(220, p.trace.len));
-        if (p.t > 1) { p.t = 0; }
-        if (p.t < 0) { p.t = 1; }
-        var pos = pointAt(p.trace, p.t);
-        ctx.drawImage(sprite, pos[0] - p.size / 2, pos[1] - p.size / 2, p.size, p.size);
-      });
-      // soft breathing glow on the die
-      var d = scene.die;
-      var pulse = 0.5 + 0.5 * Math.sin(t / 1400);
-      ctx.strokeStyle = 'rgba(45, 212, 191, ' + (0.25 + 0.25 * pulse) + ')';
-      ctx.lineWidth = 1.5;
-      roundRect(ctx, d.x, d.y, d.w, d.h, 10);
-      ctx.stroke();
-    });
-
-    var visible = false;
-    function sync() {
-      if (visible && !reduced()) { loop.start(); }
-      else { loop.stop(); drawStatic(); if (reduced()) { drawReducedGlow(); } }
-    }
-    onScreen(canvas, function () { visible = true; sync(); }, function () { visible = false; sync(); });
-    RM.addEventListener ? RM.addEventListener('change', sync) : RM.addListener(sync);
-  }
-
-  /* ==========================================================================
      01 — CPU vs GPU race
      ========================================================================== */
 
@@ -425,7 +238,7 @@
         var cx = ox + (i % COLS) * cell, cy = oy + Math.floor(i / COLS) * cell;
         var v = p.prog[i];
         if (v <= 0) {
-          ctx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+          ctx.fillStyle = 'rgba(217, 234, 245, 0.55)';
         } else if (v < 1) {
           ctx.fillStyle = kind === 'cpu' ? 'rgba(217, 119, 6, 0.45)' : 'rgba(13, 148, 136, 0.45)';
         } else {
@@ -576,7 +389,7 @@
         var v = prog[i];
         var cx = ox + (i % COLS) * cell, cy = oy + Math.floor(i / COLS) * cell;
         if (v <= 0) {
-          ctx.fillStyle = 'rgba(30, 41, 59, 0.5)';
+          ctx.fillStyle = 'rgba(217, 234, 245, 0.5)';
         } else if (v < 1) {
           ctx.fillStyle = mode === 'cpu'
             ? 'rgba(217, 119, 6, ' + (0.25 + v * 0.5) + ')'
@@ -584,7 +397,7 @@
         } else {
           // finished — alternate warp tint (groups of 32) so waves stay visible
           if (mode === 'gpu') {
-            ctx.fillStyle = (Math.floor(i / 32) % 2) ? C.cTeal : '#0fa396';
+            ctx.fillStyle = (Math.floor(i / 32) % 2) ? C.cTeal : '#1d4e79';
           } else {
             ctx.fillStyle = C.amber;
           }
@@ -699,15 +512,15 @@
     function clearBg(ctx, w, h) {
       ctx.clearRect(0, 0, w, h);
       var g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#0d1730');
-      g.addColorStop(1, '#0b1120');
+      g.addColorStop(0, '#d9eaf5');
+      g.addColorStop(1, '#d9eaf5');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
     }
 
     function drawFloor(ctx, w, h, lit) {
       var y = h * 0.83;
-      ctx.fillStyle = lit ? '#141f38' : '#101a30';
+      ctx.fillStyle = lit ? '#d9eaf5' : '#d9eaf5';
       ctx.beginPath();
       ctx.moveTo(w * 0.06, y);
       ctx.lineTo(w * 0.94, y);
@@ -787,15 +600,15 @@
 
     function drawGrid(ctx, w, h) {
       var cell = Math.max(8, Math.round(h / 26));
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+      ctx.strokeStyle = 'rgba(19, 41, 75, 0.09)';
       ctx.lineWidth = 1;
       for (var x = 0; x <= w; x += cell) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       for (var y = 0; y <= h; y += cell) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
     }
 
     function label(ctx, w, h, s) {
-      ctx.font = '600 11px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = 'rgba(19, 41, 75, 0.8)';
       ctx.textAlign = 'left';
       ctx.fillText(s, 14, h - 14);
     }
@@ -808,12 +621,12 @@
         vertices().forEach(function (v) {
           var g = px(v, w, h, 1.28, -0.14, -0.03);
           var p = px(v, w, h, 1, wob, 0);
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+          ctx.strokeStyle = 'rgba(19, 41, 75, 0.3)';
           ctx.lineWidth = 1;
           ctx.setLineDash([3, 4]);
           ctx.beginPath(); ctx.moveTo(g[0], g[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.fillStyle = 'rgba(148, 163, 184, 0.4)';
+          ctx.fillStyle = 'rgba(19, 41, 75, 0.4)';
           ctx.beginPath(); ctx.arc(g[0], g[1], 3, 0, 7); ctx.fill();
           ctx.fillStyle = C.teal;
           ctx.beginPath(); ctx.arc(p[0], p[1], 4.5, 0, 7); ctx.fill();
@@ -838,7 +651,7 @@
         ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.font = '600 10px Inter, sans-serif';
+        ctx.font = '600 10px "IBM Plex Sans", sans-serif';
         ctx.fillStyle = 'rgba(225, 29, 72, 0.7)';
         ctx.textAlign = 'center';
         ctx.fillText('BACKFACE - CULLED', (a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3 + 30);
@@ -900,7 +713,7 @@
         ctx.strokeStyle = 'rgba(139, 92, 246, 0.65)';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(w * 0.1, h * 0.1, w * 0.8, h * 0.8);
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         ctx.fillStyle = 'rgba(139, 92, 246, 0.8)';
         ctx.textAlign = 'left';
         ctx.fillText('VRAM 0x2F000000', w * 0.1, h * 0.08);
@@ -918,8 +731,8 @@
         ctx.fillRect(0, 0, w, y);
         ctx.fillStyle = 'rgba(45, 212, 191, 0.8)';
         ctx.fillRect(0, y, w, 2);
-        ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = 'rgba(19, 41, 75, 0.85)';
         ctx.textAlign = 'right';
         ctx.fillText('scanout 120 Hz', w - 14, 20);
         label(ctx, w, h, 'the frame reaches the glass');
@@ -1072,17 +885,17 @@
     }
 
     function node(ctx, x, y, w, h, name, sub, color) {
-      ctx.fillStyle = '#111c33';
+      ctx.fillStyle = '#d9eaf5';
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.5;
       roundRect(ctx, x, y, w, h, 10);
       ctx.fill(); ctx.stroke();
       ctx.fillStyle = C.strong;
-      ctx.font = '700 12px Inter, sans-serif';
+      ctx.font = '700 12px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(name, x + w / 2, y + h / 2 - 4);
       ctx.fillStyle = C.faint;
-      ctx.font = '500 10px Inter, sans-serif';
+      ctx.font = '500 10px "IBM Plex Sans", sans-serif';
       ctx.fillText(sub, x + w / 2, y + h / 2 + 12);
     }
 
@@ -1122,7 +935,7 @@
       node(ctx, rightX, chTop - 8, nodeW, nodeH, 'VRAM', 'GDDR7', 'rgba(139, 92, 246, 0.55)');
 
       ctx.fillStyle = C.muted;
-      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       var midX = (leftX + nodeW + rightX) / 2;
       ctx.fillText('~1,800 GB/s', midX, chTop - 6);
@@ -1445,13 +1258,13 @@
       ctx.fillRect(lx - 1, 0, 2, h);
       ctx.beginPath();
       ctx.arc(lx, h / 2, 11, 0, 7);
-      ctx.fillStyle = '#0b1120';
+      ctx.fillStyle = '#d9eaf5';
       ctx.fill();
       ctx.strokeStyle = C.teal;
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.fillStyle = C.teal;
-      ctx.font = '700 10px Inter, sans-serif';
+      ctx.font = '700 10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('↔', lx, h / 2 + 0.5);
@@ -1710,7 +1523,7 @@
       ctx.clearRect(0, 0, w, h);
       if (!m) {
         ctx.fillStyle = C.faint;
-        ctx.font = '600 13px Inter, sans-serif';
+        ctx.font = '600 13px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('Press "Run simulation"', w / 2, h / 2);
         return;
@@ -1725,7 +1538,7 @@
       var cols = 16, rows = Math.ceil(m.sms / cols);
       var cell = Math.min((w - pad * 2) / cols, (gridH - pad) / rows);
       var ox = (w - cell * cols) / 2, oy = pad + 12;
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = C.faint;
       ctx.textAlign = 'left';
       ctx.fillText('SMs × ' + m.sms + ' — ' + Math.round(cUtil * 100) + '% busy (' + (cUtil < 1 ? 'waiting on memory' : 'fully fed') + ')', ox, oy - 5);
@@ -1736,7 +1549,7 @@
         if (progress >= 1) { busy = false; }
         ctx.fillStyle = busy || (progress >= 1 && phase < cUtil)
           ? 'rgba(13, 148, 136, ' + (0.45 + 0.5 * cUtil) + ')'
-          : 'rgba(30, 41, 59, 0.65)';
+          : 'rgba(217, 234, 245, 0.65)';
         ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
       }
 
@@ -1758,7 +1571,7 @@
       // spill warning lane
       if (m.over > 0) {
         ctx.fillStyle = 'rgba(217, 119, 6, 0.85)';
-        ctx.font = '700 11px Inter, sans-serif';
+        ctx.font = '700 11px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText('! ' + m.over + ' GB spilling over PCIe', w - pad, 20);
       }
@@ -1797,9 +1610,9 @@
       function Y(logP) { return T + (yMax - logP) / (yMax - yMin) * ph; }
 
       // grid + labels
-      rc.strokeStyle = 'rgba(30, 41, 59, 0.9)';
+      rc.strokeStyle = 'rgba(217, 234, 245, 0.9)';
       rc.fillStyle = C.faint;
-      rc.font = '500 10px "JetBrains Mono", monospace';
+      rc.font = '500 10px "IBM Plex Mono", monospace';
       rc.textAlign = 'center';
       rc.lineWidth = 1;
       for (var e = xMin; e <= xMax; e++) {
@@ -1834,7 +1647,7 @@
       rc.stroke();
 
       rc.fillStyle = C.muted;
-      rc.font = '600 10px Inter, sans-serif';
+      rc.font = '600 10px "IBM Plex Sans", sans-serif';
       rc.textAlign = 'left';
       rc.fillText('memory-bound', L + 8, T + 14);
       rc.textAlign = 'right';
@@ -1853,7 +1666,7 @@
         rc.lineWidth = 2;
         rc.stroke();
         rc.fillStyle = C.text;
-        rc.font = '600 10px Inter, sans-serif';
+        rc.font = '600 10px "IBM Plex Sans", sans-serif';
         rc.textAlign = dx > w / 2 ? 'right' : 'left';
         rc.fillText('your run', dx + (dx > w / 2 ? -10 : 10), dy - 8);
       }
@@ -1915,7 +1728,7 @@
      page becomes visible or the user first interacts. */
   function boot() {
     var inits = [
-      initReveal, initRail, initHero, initRace, initDie, initParallel,
+      initReveal, initRail, initRace, initDie, initParallel,
       initPipeline, initMemory, initMatmul, initRT, initDivergence,
       initOccupancy, initCoalescing, initTimeline, initPlayground
     ];

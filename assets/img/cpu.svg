@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" fill="none" stroke="#13294b" stroke-width="1.6" stroke-linejoin="round">
+  <style>:root { --exhibit-cpu: #259463; }</style>
+  <defs>
+    <path id="pin" d="m0 0-8 4.5v4l-6 3v3l9-4.5V6l5-2.5Z" fill="#d9eaf5"/>
+    <g id="pins" stroke-width="1.2">
+      <use href="#pin"/><use href="#pin" x="9" y="5"/><use href="#pin" x="18" y="10"/>
+      <use href="#pin" x="27" y="15"/><use href="#pin" x="36" y="20"/><use href="#pin" x="45" y="25"/><use href="#pin" x="54" y="30"/>
+    </g>
+    <g id="traces" stroke="var(--exhibit-cpu)" stroke-width="1.2">
+      <path d="M122 46 89 28H63M104 54 79 40H27M112 68H55L31 81M120 86H78l-38 21M130 96l-42 23H67"/>
+      <g fill="#d9eaf5"><circle cx="60" cy="28" r="3"/><circle cx="24" cy="40" r="3"/><circle cx="28" cy="83" r="3"/><circle cx="37" cy="109" r="3"/><circle cx="64" cy="119" r="3"/></g>
+    </g>
+  </defs>
+  <use href="#traces"/><use href="#traces" transform="translate(320) scale(-1 1)"/>
+  <use href="#pins" transform="translate(89 55) scale(1 -1)"/>
+  <use href="#pins" transform="translate(231 55) scale(-1 -1)"/>
+  <path d="M80 58 160 14 240 58v15l-80 44-80-44Z" fill="var(--exhibit-cpu)"/>
+  <path d="m160 102 80-44v15l-80 44Z" fill="#1d4e79"/>
+  <path d="M80 58 160 14 240 58 160 102Z" fill="#d9eaf5"/>
+  <use href="#pins" transform="translate(93 72)"/><use href="#pins" transform="translate(227 72) scale(-1 1)"/>
+  <path d="M105 51 160 21 215 51v8l-55 30-55-30Z" fill="var(--exhibit-cpu)"/>
+  <path d="m160 81 55-30v8l-55 30Z" fill="#1d4e79"/>
+  <path d="M105 51 160 21 215 51 160 81Z" fill="white"/>
+  <path d="m129 51 31-17 31 17-31 17Z" fill="var(--exhibit-cpu)"/>
+  <path d="m137 55 31-17m-23 21 31-17m-23 22 31-17m-47 0 31 17m-23-22 31 17m-23-21 31 17" stroke-width="1"/>
+  <ellipse cx="100" cy="58" rx="3" ry="1.8" fill="#13294b"/>
+</svg>

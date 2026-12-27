@@ -195,13 +195,7 @@
      Shared canvas / animation utilities
      ========================================================================== */
 
-  var C = {
-    deep: '#0b1120', line: '#1e293b', lineStrong: '#334155',
-    text: '#cbd5e1', strong: '#f1f5f9', muted: '#94a3b8', faint: '#64748b',
-    teal: '#2dd4bf', tealDeep: '#14b8a6',
-    cTeal: '#0d9488', amber: '#d97706', sky: '#0284c7',
-    rose: '#e11d48', violet: '#8b5cf6', lime: '#65a30d', free: '#273449'
-  };
+  var C = window.exhibitColors;
 
   /* Fit a canvas's backing store to its CSS box (devicePixelRatio-aware).
      Guards against zero-size layout while the page is hidden/prerendered. */
@@ -295,7 +289,7 @@
     ctx.beginPath();
     ctx.arc(x, y + r * 0.62, r * 0.5, Math.PI, 0);
     ctx.fill();
-    ctx.font = '600 12px Inter, sans-serif';
+    ctx.font = '600 12px "IBM Plex Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillStyle = C.text;
@@ -424,131 +418,6 @@
   }
 
   /* ==========================================================================
-     HERO — ambient scene: packets of ciphertext streaming between devices,
-     locks pulsing where streams terminate.
-     ========================================================================== */
-
-  function initHero() {
-    var canvas = $('#cy-hero-canvas');
-    if (!canvas) { return; }
-    var cv = setupCanvas(canvas, function () { refit(); });
-    var ctx = cv.ctx, st = cv.state;
-    var rng = makeRng(0xC0FFEE);
-
-    var NODES = [];
-    var EDGES = [];
-    var PACKETS = [];
-
-    function layout() {
-      NODES = [];
-      EDGES = [];
-      PACKETS = [];
-      var i, j, n = 14;
-      for (i = 0; i < n; i++) {
-        NODES.push({
-          x: (0.06 + 0.88 * rng()) * st.w,
-          y: (0.08 + 0.84 * rng()) * st.h,
-          r: 2.5 + rng() * 2.5,
-          pulse: rng() * Math.PI * 2,
-          lock: rng() < 0.35
-        });
-      }
-      for (i = 0; i < n; i++) {
-        for (j = i + 1; j < n; j++) {
-          var dx = NODES[i].x - NODES[j].x, dy = NODES[i].y - NODES[j].y;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d < st.w * 0.24 && EDGES.length < 26) { EDGES.push([i, j, d]); }
-        }
-      }
-      for (i = 0; i < 12; i++) { spawnPacket(); }
-    }
-
-    /* Node positions are absolute pixels, so a resize invalidates the scene.
-       This is also the refit path for a canvas that booted below the guard. */
-    function refit() {
-      NODES = [];
-      if (loop.running()) { return; } /* the loop re-lays out on its next frame */
-      if (st.w < 60 || st.h < 60) { return; }
-      layout();
-      draw(0);
-    }
-
-    function spawnPacket() {
-      if (!EDGES.length) { return; }
-      var e = EDGES[Math.floor(rng() * EDGES.length)];
-      PACKETS.push({
-        e: e, p: rng(), speed: 0.00006 + rng() * 0.00012,
-        dir: rng() < 0.5 ? 1 : -1, text: randHexString(6, rng)
-      });
-    }
-
-    function draw(t) {
-      if (st.w < 60 || st.h < 60) { return; }
-      ctx.clearRect(0, 0, st.w, st.h);
-      var i;
-      ctx.lineWidth = 1;
-      for (i = 0; i < EDGES.length; i++) {
-        var a = NODES[EDGES[i][0]], b = NODES[EDGES[i][1]];
-        ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }
-      for (i = 0; i < PACKETS.length; i++) {
-        var pk = PACKETS[i];
-        var na = NODES[pk.e[0]], nb = NODES[pk.e[1]];
-        pk.p += pk.speed * pk.dir * 16.7 * 60;
-        if (pk.p > 1 || pk.p < 0) {
-          PACKETS.splice(i, 1); i--;
-          spawnPacket();
-          continue;
-        }
-        var x = na.x + (nb.x - na.x) * pk.p;
-        var y = na.y + (nb.y - na.y) * pk.p;
-        ctx.fillStyle = 'rgba(45, 212, 191, 0.85)';
-        ctx.beginPath();
-        ctx.arc(x, y, 2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.font = '10px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.4)';
-        ctx.fillText(pk.text, x, y - 5);
-      }
-      for (i = 0; i < NODES.length; i++) {
-        var nd = NODES[i];
-        var pulse = 0.6 + 0.4 * Math.sin(t * 0.0012 + nd.pulse);
-        ctx.beginPath();
-        ctx.arc(nd.x, nd.y, nd.r + pulse, 0, Math.PI * 2);
-        ctx.fillStyle = nd.lock ? 'rgba(139, 92, 246, 0.7)' : 'rgba(45, 212, 191, 0.55)';
-        ctx.fill();
-        if (nd.lock) {
-          drawLockGlyph(ctx, nd.x, nd.y - 16, 'rgba(139, 92, 246, ' + (0.25 + 0.3 * pulse) + ')', false, 0.7);
-        }
-      }
-    }
-
-    var loop = makeLoop(function (t) {
-      if (st.w < 60 || st.h < 60) { return; }
-      if (!NODES.length) { layout(); }
-      draw(t);
-    });
-
-    if (reduced()) {
-      /* One static frame, no motion. */
-      var tryStatic = function () {
-        if (st.w < 60 || st.h < 60) { requestAnimationFrame(tryStatic); return; }
-        layout();
-        draw(0);
-      };
-      tryStatic();
-      return;
-    }
-    onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
-  }
-
-  /* ==========================================================================
      01 — EAVESDROPPER DEMO
      A message travels Alice → relays → Bob; Eve taps the middle relay.
      ========================================================================== */
@@ -612,7 +481,7 @@
         ctx.lineWidth = 2;
         ctx.strokeStyle = i === 1 ? 'rgba(225, 29, 72, 0.8)' : C.lineStrong;
         ctx.stroke();
-        ctx.font = '600 10px Inter, sans-serif';
+        ctx.font = '600 10px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillStyle = C.faint;
@@ -627,13 +496,13 @@
         var x = P.alice.x + (P.bob.x - P.alice.x) * prog;
         var y = P.alice.y - 22;
         var label = enc ? CT.slice(0, 10) + '…' : '“' + MSG + '”';
-        ctx.font = '11px ui-monospace, monospace';
+        ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
-        ctx.fillStyle = enc ? '#c4b5fd' : C.strong;
+        ctx.fillStyle = enc ? '#63418f' : C.strong;
         ctx.fillText(label, clamp(x, 60, st.w - 60), y - 10);
         if (enc) {
-          drawLockGlyph(ctx, x, y, '#c4b5fd', false, 0.85);
+          drawLockGlyph(ctx, x, y, '#63418f', false, 0.85);
         } else {
           drawEnvelope(ctx, x, y, 22, 15, C.strong);
         }
@@ -872,31 +741,31 @@
       drawActor(ctx, P.alice.x, P.alice.y, 'Alice', C.teal);
       drawActor(ctx, P.bob.x, P.bob.y, 'Bob', C.teal);
       drawActor(ctx, P.eve.x, P.eve.y, 'Eve (watching)', C.rose, 18);
-      ctx.font = '600 11px Inter, sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = C.faint;
       ctx.fillText('the open internet', P.mid.x, P.mid.y - 46);
     }
 
     function keyPair(P, showPub) {
-      drawKeyGlyph(ctx, P.bob.x + 4, P.bob.y - 44, '#fbbf24', 1);
-      ctx.font = '10px Inter, sans-serif';
+      drawKeyGlyph(ctx, P.bob.x + 4, P.bob.y - 44, '#854709', 1);
+      ctx.font = '10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#fbbf24';
+      ctx.fillStyle = '#854709';
       ctx.fillText('private', P.bob.x + 2, P.bob.y - 58);
       if (showPub) {
-        drawKeyGlyph(ctx, P.bob.x - 40, P.bob.y - 44, '#38bdf8', 1);
-        ctx.fillStyle = '#38bdf8';
+        drawKeyGlyph(ctx, P.bob.x - 40, P.bob.y - 44, '#1d4e79', 1);
+        ctx.fillStyle = '#1d4e79';
         ctx.fillText('public', P.bob.x - 42, P.bob.y - 58);
       }
     }
 
     function lockedBox(x, y, locked) {
       ctx.lineWidth = 2;
-      ctx.strokeStyle = locked ? '#c4b5fd' : C.strong;
+      ctx.strokeStyle = locked ? '#63418f' : C.strong;
       roundRect(ctx, x - 15, y - 11, 30, 22, 4);
       ctx.stroke();
-      if (locked) { drawLockGlyph(ctx, x, y - 18, '#c4b5fd', false, 0.7); }
+      if (locked) { drawLockGlyph(ctx, x, y - 18, '#63418f', false, 0.7); }
       else { drawEnvelope(ctx, x, y, 20, 13, C.strong); }
     }
 
@@ -910,12 +779,12 @@
           draw: function (p, P) {
             base(P); keyPair(P, true);
             var x = P.bob.x - 40 + (P.alice.x + 20 - (P.bob.x - 40)) * p;
-            drawKeyGlyph(ctx, x, P.bob.y - 44, '#38bdf8', 1);
+            drawKeyGlyph(ctx, x, P.bob.y - 44, '#1d4e79', 1);
           } },
         { dur: 1400, caption: 'Alice seals her message inside a box locked with Bob’s public key.',
           draw: function (p, P) {
             base(P); keyPair(P, false);
-            drawKeyGlyph(ctx, P.alice.x + 20, P.alice.y - 44, '#38bdf8', 1);
+            drawKeyGlyph(ctx, P.alice.x + 20, P.alice.y - 44, '#1d4e79', 1);
             lockedBox(P.alice.x + 46, P.alice.y - 8, p > 0.5);
           } },
         evil
@@ -939,7 +808,7 @@
               draw: function (p, P) {
                 base(P); keyPair(P, false);
                 lockedBox(P.mid.x, P.eve.y - 40, true);
-                drawKeyGlyph(ctx, P.mid.x - 34, P.eve.y - 40, '#38bdf8', 1);
+                drawKeyGlyph(ctx, P.mid.x - 34, P.eve.y - 40, '#1d4e79', 1);
                 if (p > 0.4) {
                   ctx.lineWidth = 3;
                   ctx.strokeStyle = C.rose;
@@ -954,7 +823,7 @@
           : { dur: 2000, caption: 'Only Bob’s private key opens the box. The message was never readable in transit — and the keys never traveled together.',
               draw: function (p, P) {
                 base(P); keyPair(P, false);
-                drawKeyGlyph(ctx, P.bob.x - 46, P.bob.y - 30, '#fbbf24', 1);
+                drawKeyGlyph(ctx, P.bob.x - 46, P.bob.y - 30, '#854709', 1);
                 lockedBox(P.bob.x - 46, P.bob.y - 2, p < 0.5);
                 if (p >= 0.5) {
                   ctx.lineWidth = 2.5;
@@ -1122,7 +991,7 @@
       for (i = 0; i < 256; i++) {
         x = (i % 16) * cell;
         y = Math.floor(i / 16) * cell;
-        gctx.fillStyle = bits[i] ? 'rgba(45, 212, 191, 0.75)' : 'rgba(39, 52, 73, 0.9)';
+        gctx.fillStyle = bits[i] ? 'rgba(45, 212, 191, 0.75)' : 'rgba(217, 234, 245, 0.9)';
         gctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
         if (flashing && changedBits[i]) {
           var alpha = clamp((flashUntil - now) / 700, 0, 1) * 0.9;
@@ -1274,7 +1143,7 @@
       ctx.moveTo(P.browser.x - 34, P.browser.y - 14);
       ctx.lineTo(P.browser.x + 34, P.browser.y - 14);
       ctx.stroke();
-      ctx.font = '600 12px Inter, sans-serif';
+      ctx.font = '600 12px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = C.text;
@@ -1298,7 +1167,7 @@
         ctx.arc(P.server.x + 17, P.server.y - 23 + i * 14, 2, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.font = '600 12px Inter, sans-serif';
+      ctx.font = '600 12px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = C.text;
@@ -1307,7 +1176,7 @@
 
     function drawCa(P, active) {
       ctx.lineWidth = 2;
-      ctx.strokeStyle = active ? '#c4b5fd' : C.lineStrong;
+      ctx.strokeStyle = active ? '#63418f' : C.lineStrong;
       ctx.beginPath();
       ctx.arc(P.ca.x, P.ca.y, 20, 0, Math.PI * 2);
       ctx.stroke();
@@ -1318,9 +1187,9 @@
       ctx.moveTo(P.ca.x + 7, P.ca.y + 17);
       ctx.lineTo(P.ca.x + 10, P.ca.y + 30);
       ctx.stroke();
-      ctx.font = '600 10px Inter, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = active ? '#c4b5fd' : C.faint;
+      ctx.fillStyle = active ? '#63418f' : C.faint;
       ctx.fillText('CA', P.ca.x, P.ca.y - 4);
       ctx.fillText('root of trust', P.ca.x, P.ca.y + 40);
     }
@@ -1344,7 +1213,7 @@
         ctx.stroke();
       }
       if (label) {
-        ctx.font = '11px ui-monospace, monospace';
+        ctx.font = '11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
         ctx.fillStyle = color;
@@ -1356,7 +1225,7 @@
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#c4b5fd';
+      ctx.strokeStyle = '#63418f';
       roundRect(ctx, x - 16, y - 11, 32, 22, 3);
       ctx.stroke();
       ctx.beginPath();
@@ -1378,7 +1247,7 @@
       drawCa(P, step === 2);
       var midY = { x: (P.browser.x + P.server.x) / 2, y: P.browser.y };
       if (step < 0) {
-        ctx.font = '12px Inter, sans-serif';
+        ctx.font = '12px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = C.faint;
         ctx.fillText('Press play — five steps from stranger to sealed channel.', midY.x, P.browser.y - 60);
@@ -1388,12 +1257,12 @@
       var sEdge = { x: P.server.x - 34, y: P.server.y };
       if (step >= 0) { arrow(bEdge, sEdge, step === 0 ? p : 1, C.sky, step === 0 ? 'ClientHello · random · ciphers' : null, -14); }
       if (step >= 1) {
-        arrow(sEdge, bEdge, step === 1 ? p : 1, '#c4b5fd', step === 1 ? 'Certificate + ServerHello' : null, 2);
+        arrow(sEdge, bEdge, step === 1 ? p : 1, '#63418f', step === 1 ? 'Certificate + ServerHello' : null, 2);
         certCard(bEdge.x + (sEdge.x - bEdge.x) * 0.5, P.browser.y + 2 - 16, step === 1 ? p : 1);
       }
       if (step >= 2) {
         ctx.setLineDash([4, 4]);
-        arrow({ x: P.browser.x + 10, y: P.browser.y - 28 }, { x: P.ca.x - 8, y: P.ca.y + 24 }, step === 2 ? p : 1, '#c4b5fd', null, 0);
+        arrow({ x: P.browser.x + 10, y: P.browser.y - 28 }, { x: P.ca.x - 8, y: P.ca.y + 24 }, step === 2 ? p : 1, '#63418f', null, 0);
         ctx.setLineDash([]);
         if (step > 2 || p > 0.8) {
           ctx.lineWidth = 2.5;
@@ -1407,14 +1276,14 @@
       }
       if (step >= 3) {
         var kp = step === 3 ? p : 1;
-        arrow(bEdge, sEdge, kp, '#fbbf24', step === 3 ? 'key exchange' : null, 16);
-        arrow(sEdge, bEdge, kp, '#fbbf24', null, 24);
+        arrow(bEdge, sEdge, kp, '#854709', step === 3 ? 'key exchange' : null, 16);
+        arrow(sEdge, bEdge, kp, '#854709', null, 24);
         if (step > 3 || p > 0.7) {
-          drawKeyGlyph(ctx, P.browser.x, P.browser.y - 44, '#a3e635', 1);
-          drawKeyGlyph(ctx, P.server.x, P.server.y - 48, '#a3e635', 1);
-          ctx.font = '10px Inter, sans-serif';
+          drawKeyGlyph(ctx, P.browser.x, P.browser.y - 44, '#406018', 1);
+          drawKeyGlyph(ctx, P.server.x, P.server.y - 48, '#406018', 1);
+          ctx.font = '10px "IBM Plex Sans", sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#a3e635';
+          ctx.fillStyle = '#406018';
           ctx.fillText('session key', P.browser.x, P.browser.y - 58);
           ctx.fillText('session key', P.server.x, P.server.y - 62);
         }
@@ -1432,7 +1301,7 @@
         ctx.stroke();
         ctx.restore();
         drawLockGlyph(ctx, midY.x, P.browser.y + 24, C.teal, false, 1.2);
-        ctx.font = '600 11px Inter, sans-serif';
+        ctx.font = '600 11px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = C.teal;
         ctx.fillText('AES-encrypted application data', midY.x, P.browser.y + 56);
@@ -1660,7 +1529,7 @@
         ctx.stroke();
       }
       if (label) {
-        ctx.font = '10px Inter, sans-serif';
+        ctx.font = '10px "IBM Plex Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillStyle = C.muted;
@@ -1748,11 +1617,11 @@
           swatch(P.eve.x + 52, P.eve.y, A_MIX, null, 8);
           swatch(P.eve.x + 70, P.eve.y, B_MIX, null, 8);
           if (p >= 0.5) {
-            ctx.font = '700 14px Inter, sans-serif';
+            ctx.font = '700 14px "IBM Plex Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillStyle = C.teal;
             ctx.fillText('=', st.w * 0.5, P.alice.y + 48);
-            ctx.font = '12px Inter, sans-serif';
+            ctx.font = '12px "IBM Plex Sans", sans-serif';
             ctx.fillStyle = C.rose;
             ctx.fillText('?', P.eve.x + 90, P.eve.y + 4);
           }
@@ -2035,7 +1904,7 @@
      ========================================================================== */
 
   function boot() {
-    [initReveal, initRail, initHero, initIntercept, initCaesar, initSymmetric,
+    [initReveal, initRail, initIntercept, initCaesar, initSymmetric,
      initAsymAnim, initAsymRSA, initHash, initSignatures, initTls,
      initPasswords, initDh, initApps, initLab].forEach(function (fn) {
       try { fn(); } catch (e) {
