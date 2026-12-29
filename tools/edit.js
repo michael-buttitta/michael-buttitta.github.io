@@ -4,10 +4,8 @@
    There is no local Jekyll render on this machine (no Ruby), but the exhibit
    pages contain zero Liquid below their front matter, so the HTML on disk is
    byte-for-byte the HTML that ships. That lets us build a faithful local page
-   out of two halves: the deployed shell (head, sidebar, topbar, compiled theme
-   CSS) fetched once from the live site, and the LOCAL file's body spliced into
-   it between <main> and </main>. Assets are served off disk when they exist
-   locally and proxied to the live site when they come from the theme gem.
+   from the deployed head, masthead and footer with the local body spliced
+   between <main> and </main>. Assets are served from disk when available.
 
    Usage:  node tools/edit.js                 http://localhost:8790/
            node tools/edit.js --refresh-shell  re-fetch every cached shell
@@ -20,9 +18,7 @@
    save splices back only the elements you actually typed into. Everything you
    did not touch stays byte-identical.
 
-   Markdown pages and _layouts/home.html (which has Liquid mid-sentence) can't
-   be safely written back from rendered HTML, so they open a raw source panel
-   instead. */
+   Posts and generated indexes open in the raw source panel. */
 'use strict';
 
 const http = require('http');
@@ -53,15 +49,13 @@ function routes() {
   for (const name of fs.readdirSync(path.join(ROOT, '_tabs'))) {
     const ext = path.extname(name);
     if (ext !== '.html' && ext !== '.md') { continue; }
-    /* published: false tabs (consulting, and categories/tags/archives until
-       there are posts) do not exist on the live site, so there is no shell to
-       fetch — routing them would just cache a 404 page. */
+    /* Unpublished tabs have no deployed shell. */
     const head = fs.readFileSync(path.join(ROOT, '_tabs', name), 'utf8').slice(0, 1200);
     if (/^published:\s*false/m.test(head)) { continue; }
     const slug = path.basename(name, ext);
     map.set('/' + slug + '/', {
       file: '_tabs/' + name,
-      mode: ext === '.md' ? 'md' : 'rich'
+      mode: ext === '.html' ? 'rich' : slug === 'about' ? 'md' : 'raw'
     });
   }
   for (const name of fs.existsSync(path.join(ROOT, '_posts')) ? fs.readdirSync(path.join(ROOT, '_posts')) : []) {
@@ -188,11 +182,7 @@ function scanProse(src, bodyStart, bodyEnd) {
           if (!CANDIDATE.has(t.name)) { break; }
           const inner = src.slice(open.innerStart, t.start);
           if (DISQUALIFY.test(inner)) { break; }
-          /* Liquid in the source means what you see is computed, not written:
-             _layouts/home.html derives its exhibit count from site.tabs and
-             builds hrefs through relative_url. Saving the browser's rendered
-             view would replace `{{ exhibit_tabs.size }}` with a frozen number
-             and strip the filters. Those blocks stay read-only. */
+          /* Leave rendered Liquid read-only so saves preserve the template. */
           if (inner.includes('{{') || inner.includes('{%')) { break; }
           /* aria-live and aria-hidden elements are runtime surfaces, not copy. */
           if (/\baria-(live|hidden)\s*=/i.test(open.attrs)) { break; }
@@ -233,30 +223,6 @@ function markProse(src, bodyStart, bodyEnd) {
     body = body.slice(0, at) + ' data-edit="' + s.start + ':' + s.end + '"' + body.slice(at);
   }
   return { body, count: spots.length };
-}
-
-/* ------------------------------------------------------------------ *
- * Home page
- *
- * _layouts/home.html is two different things in one file: a hand-written
- * hero and Technology Map teaser at the top, then the theme's post-list
- * machinery — 140 lines of Liquid nobody edits as prose. So only the
- * authored region is served from disk and made editable; everything below
- * it keeps coming from the deployed page, already rendered.
- *
- * The Liquid resolved below is for DISPLAY ONLY. Blocks whose source
- * contains Liquid are never editable (see scanProse), so a resolved value
- * can never be written back to the file.
- * ------------------------------------------------------------------ */
-const AUTHORED_END = '{% assign all_pinned';
-
-function resolveLiquidForDisplay(html, exhibitCount) {
-  return html
-    /* Tags ({% assign %}, {% include %}) render nothing — drop them so they
-       are not visible as literal text between the sections. */
-    .replace(/\{%[\s\S]*?%\}/g, '')
-    .replace(/\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}/g, '$1')
-    .replace(/\{\{\s*exhibit_tabs\.size\s*\}\}/g, String(exhibitCount));
 }
 
 /* ------------------------------------------------------------------ *
@@ -414,21 +380,6 @@ function assertWritable(file) {
  * Page assembly
  * ------------------------------------------------------------------ */
 
-/* Chirpy registers a service worker that will happily serve a stale cached
-   page from this origin and survive restarts. Kill it before its script runs.
-   (Same reason and same approach as _audit/proxy.js.) */
-const SW_KILL = `<script>
-(function(){
-  if (navigator.serviceWorker) {
-    try {
-      navigator.serviceWorker.register = function(){ return Promise.resolve({ unregister: function(){ return Promise.resolve(true); } }); };
-      navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }).catch(function(){});
-    } catch (e) {}
-  }
-  if (window.caches && caches.keys) { caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }).catch(function(){}); }
-})();
-</script>`;
-
 function buildPage(urlPath, route) {
   const abs = path.join(ROOT, route.file);
   const src = fs.readFileSync(abs, 'utf8');
@@ -449,34 +400,29 @@ function buildPage(urlPath, route) {
     inner = marked.body;
     count = marked.count;
   } else if (route.mode === 'home') {
-    const { bodyStart } = splitFrontMatter(src);
-    const stop = src.indexOf(AUTHORED_END);
-    const marked = markProse(src, bodyStart, stop === -1 ? src.length : stop);
-    /* Derived exactly the way the Liquid derives it: every exhibit uses
-       layout: gpu, and /map/ is the only non-exhibit that does. */
-    const exhibits = [...ROUTES.values()].filter(r => r.mode === 'rich').length - 1;
-    const authored = resolveLiquidForDisplay(marked.body, exhibits);
-
-    /* Keep actual deployed writing, independent of the home feature markup.
-       Older cached shells include an empty-state message; never bring it back. */
-    const deployedMain = shell.slice(mainGt + 1, mainClose);
-    const postList = deployedMain.indexOf('id="post-list"');
-    const writingHeading = postList === -1 ? -1 : deployedMain.lastIndexOf('<h2', postList);
-    const writingStart = writingHeading === -1 && postList !== -1
-      ? deployedMain.lastIndexOf('<div', postList) : writingHeading;
-    inner = authored + (writingStart === -1 ? '' : deployedMain.slice(writingStart));
+    /* Only the introduction is static. Keep the rendered lists from the shell. */
+    const start = src.indexOf('<section class="intro"');
+    const end = src.indexOf('<section id="writing"');
+    const writing = shell.indexOf('<section id="writing"', mainGt);
+    if (start < 0 || end <= start || writing < 0 || writing >= mainClose) {
+      throw new Error('Missing home sections — try --refresh-shell');
+    }
+    const marked = markProse(src, start, end);
+    inner = marked.body.replace(/\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}/g, '$1')
+      + shell.slice(writing, mainClose);
     count = marked.count;
   } else if (route.mode === 'md') {
     const { bodyStart } = splitFrontMatter(src);
     const rendered = renderMarkdown(src, bodyStart);
-    /* Keep the deployed page's own wrappers (title header, post content class)
-       so the theme's typography still applies; swap only the article body. */
+    /* Preserve the page heading and portrait. */
     const deployed = shell.slice(mainGt + 1, mainClose);
-    const cStart = deployed.indexOf('<div class="content">');
-    const cEnd = cStart === -1 ? -1 : deployed.lastIndexOf('</div>');
-    inner = cStart === -1
-      ? rendered.html
-      : deployed.slice(0, cStart) + rendered.html + deployed.slice(cEnd + 6);
+    const wrapper = '<div class="post-body">';
+    const cStart = deployed.indexOf(wrapper);
+    const cEnd = deployed.lastIndexOf('</div>');
+    if (cStart < 0 || cEnd <= cStart) {
+      throw new Error('Missing Markdown wrapper — try --refresh-shell');
+    }
+    inner = deployed.slice(0, cStart + wrapper.length) + rendered.html + deployed.slice(cEnd);
     count = rendered.count;
   } else {
     /* Raw mode keeps the deployed body on screen for context; the local file
@@ -500,8 +446,7 @@ function buildPage(urlPath, route) {
 
   const head = shell.slice(0, mainGt + 1);
   const tail = shell.slice(mainClose);
-  const boot = SW_KILL
-    + '<script>window.__EDIT__=' + JSON.stringify(config).replace(/</g, '\\u003c') + ';</script>'
+  const boot = '<script>window.__EDIT__=' + JSON.stringify(config).replace(/</g, '\\u003c') + ';</script>'
     + '<script src="/__editor.js"></script>';
   const page = head + inner + tail;
   return page.includes('</body>')
@@ -511,7 +456,6 @@ function buildPage(urlPath, route) {
 
 /* ------------------------------------------------------------------ *
  * Static assets: local file when we have one, live site otherwise
- * (theme CSS/JS is compiled inside the gem and only exists deployed).
  * ------------------------------------------------------------------ */
 const MIME = {
   '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',

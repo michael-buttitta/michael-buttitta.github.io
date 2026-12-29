@@ -1,0 +1,10 @@
+<ul class="archive-list">
+  {% for post in include.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+  {% else %}
+    <li>No posts yet.</li>
+  {% endfor %}
+</ul>

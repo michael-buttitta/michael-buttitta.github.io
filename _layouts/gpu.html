@@ -1,19 +1,13 @@
 ---
-layout: compress
 ---
 <!doctype html>
 <html lang="{{ site.lang }}">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faf7f2">
-    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
-    {% seo title=false %}
-    {% include_cached favicons.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-    {% include metadata-hook.html %}
+    {% include head.html %}
+    {% for css in page.extra_css %}
+      <link rel="stylesheet" href="{{ css | relative_url }}">
+    {% endfor %}
     <link rel="stylesheet" href="{{ '/assets/css/exhibit.css' | relative_url }}">
-    <script defer src="{{ '/assets/js/menu.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/js/exhibit.js' | relative_url }}"></script>
     {% for js in page.extra_js %}
       <script defer src="{{ js | relative_url }}"></script>

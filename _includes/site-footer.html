@@ -1,8 +1,12 @@
     <footer class="site-footer">
+      {% if page.url == '/about/' %}
+      <a href="#main">Back to top ↑</a>
+      {% else %}
       <div>
         <h2>Get in touch</h2>
         <p>Working on a pricing, reporting, or automation problem? Curious about an explainer?</p>
         <a class="email" href="mailto:{{ site.social.email }}">Email me <span aria-hidden="true">↗</span></a>
       </div>
+      {% endif %}
       <small>© {{ 'now' | date: '%Y' }} {{ site.title }}</small>
     </footer>

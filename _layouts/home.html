@@ -3,14 +3,7 @@
 <!doctype html>
 <html lang="{{ site.lang }}">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faf7f2">
-    <title>{{ site.title | escape }}</title>
-    {% seo title=false %}
-    {% include_cached favicons.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-    <script defer src="{{ '/assets/js/menu.js' | relative_url }}"></script>
+    {% include head.html %}
     <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
     <script defer src="{{ '/assets/js/knowledge-graph.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
@@ -67,6 +60,7 @@
                 </li>
               {% endfor %}
             </ul>
+            <a class="map-link" href="{{ '/archives/' | relative_url }}">All writing <span aria-hidden="true">↗</span></a>
           </div>
         {% else %}
           <p>My first weekly build log is coming soon.</p>

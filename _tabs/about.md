@@ -1,6 +1,7 @@
 ---
 layout: page
-icon: fas fa-user
+title: About
+portrait: /assets/img/headshot.jpg
 order: 1
 ---
 

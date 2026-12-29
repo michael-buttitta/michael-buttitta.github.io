@@ -2,8 +2,11 @@
 
 source "https://rubygems.org"
 
-# Match the deployed theme and local overrides; review upgrades explicitly.
-gem "jekyll-theme-chirpy", "7.6.0"
+# Keep the versions used by the last site build.
+gem "jekyll", "4.4.1"
+gem "jekyll-archives", "2.3.0"
+gem "jekyll-seo-tag", "2.9.1"
+gem "jekyll-sitemap", "1.4.0"
 
 gem "html-proofer", "~> 5.0", group: :test
 

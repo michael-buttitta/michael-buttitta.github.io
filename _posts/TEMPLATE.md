@@ -7,8 +7,6 @@ title: "[TOPIC]: [SPECIFIC ANGLE OR INSIGHT]"
 date: 2026-01-01 10:00:00 -0500
 categories: [Category]
 tags: [tag-one, tag-two]         # lowercase
-math: false                      # set true to enable LaTeX (use $$ ... $$)
-# mermaid: true                  # uncomment for diagrams
 # image: /assets/img/og-images/your-slug.png   # social/share preview
 published: false
 ---
@@ -66,7 +64,3 @@ result = some_function(inputs)
 
 - [Related piece you wrote]
 - [Useful external resource]
-
-{% include post-footer-cta.html %}
-
-{% include consulting-sidebar.html %}

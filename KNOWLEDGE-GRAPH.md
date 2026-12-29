@@ -20,8 +20,8 @@ isolated pages. This document describes the mechanism and the roadmap.
 The file is Node-requirable (exports the graph, no DOM), so data integrity is
 testable: `node -e "const G=require('./assets/js/knowledge-graph.js'); ..."`.
 
-**Adding a topic** = one entry in TOPICS (+ edges/path steps), a locale key in
-`_data/locales/en.yml`, and the page itself. The map, the per-page navigation,
+**Adding a topic** = one entry in TOPICS (+ edges/path steps), a homepage entry in
+`_data/exhibits.yml`, and the page itself. The map, the per-page navigation,
 and the progress system pick it up automatically. Planned topics with
 `url: null` appear as dashed "coming soon" ghost nodes — the map is designed
 to absorb 30–50 topics by adding categories and coordinates, not new code.
@@ -46,21 +46,14 @@ to absorb 30–50 topics by adding categories and coordinates, not new code.
    connector curves), connection cards with the relationship sentences,
    learning-path steppers, and a CTA to /map/.
 
-3. **Home page** (`_layouts/home.html`) — the hero leads with the map; a
-   static cross-section shows four selected relationships (CPU–GPU, OS–Cloud,
-   Internet–Cryptography, ML–LLM), followed by three featured exhibits.
-   The cross-section is not a prerequisite chain or a complete topic registry.
-   Styles live in the Home/About-only `assets/css/editorial.css`; the full
-   collection and learning paths remain on `/map/`. Keep these selected pairs
-   consistent with `EDGES` when changing the graph.
+3. **Home page** (`_layouts/home.html`) groups the interactive explainers
+   by layer using `_data/exhibits.yml`. The graph supplies progress data.
+   Keep each topic ID, tab slug and section anchor in sync.
 
 ## Design language
 
-Category colors (defined once in knowledge-graph.js, mirrored in the static
-HTML): Hardware `#2DD4BF` teal · Systems `#A78BFA` violet · Networks
-`#38BDF8` sky · Security & Trust `#FBBF24` amber · Intelligence `#FB7185`
-rose · Roadmap `#64748B` slate. Base palette matches the site skin
-(slate `#0F172A`, teal accent, Inter).
+Shared colors and typography live in `assets/css/site.css`. See `DESIGN.md`
+for the exhibit colors and `assets/css/exhibit.css` for data series.
 
 ## Capstone experiences
 

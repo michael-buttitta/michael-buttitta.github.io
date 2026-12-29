@@ -1,21 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="MB favicon">
-  <defs>
-    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#2DD4BF;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#14B8A6;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <!-- Background -->
-  <rect width="32" height="32" rx="6" fill="#0F172A" />
-  <!-- Monogram -->
-  <text
-    x="16"
-    y="22"
-    font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    font-size="14"
-    font-weight="700"
-    letter-spacing="-0.5"
-    text-anchor="middle"
-    fill="url(#fg)"
-  >MB</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 44 44" width="32" height="32" role="img" aria-label="Michael Buttitta">
+  <rect x="-3" y="-2" width="44" height="44" rx="8" fill="#faf7f2"/>
+  <g stroke="#13294b" stroke-width="2" stroke-linejoin="round">
+    <path fill="#13294b" d="m1 28 18-10 18 10-18 10z"/>
+    <path fill="#4b9cd3" d="m1 20 18-10 18 10-18 10z"/>
+    <path fill="#d9eaf5" d="m1 12 18-10 18 10-18 10z"/>
+  </g>
 </svg>

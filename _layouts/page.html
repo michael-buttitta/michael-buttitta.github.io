@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="post-shell page">
+  <header class="page-heading">
+    <div>
+      <p class="post-kicker">{{ site.title | escape }}</p>
+      <h1>{{ page.title | escape }}</h1>
+    </div>
+    {% if page.portrait %}
+      <img src="{{ page.portrait | relative_url }}" width="112" height="112" alt="{{ site.title | escape }}">
+    {% endif %}
+  </header>
+  <div class="post-body">
+    {{ content }}
+  </div>
+</article>
