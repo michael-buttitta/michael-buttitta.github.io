@@ -1,0 +1,65 @@
+---
+---
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf7f2">
+    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+    {% seo title=false %}
+    {% include_cached favicons.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/menu.js' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/post.css' | relative_url }}">
+  </head>
+  <body>
+    {% include masthead.html %}
+
+    <main id="main" tabindex="-1">
+      <article class="post-shell">
+        {% if page.categories.size > 0 %}
+          <p class="post-kicker">{{ page.categories | first | escape }}</p>
+        {% endif %}
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.subtitle %}
+          <p class="post-subtitle">{{ page.subtitle | escape }}</p>
+        {% endif %}
+        <div class="post-meta">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+          <span>By {{ site.title | escape }}</span>
+          {% assign words = content | number_of_words %}
+          <span>{{ words | divided_by: 200 | plus: 1 }} min read</span>
+        </div>
+
+        <div class="post-body">
+          {{ content }}
+        </div>
+
+        {% if page.tags.size > 0 %}
+          <div class="post-tags" aria-label="Tags">
+            {% for tag in page.tags %}
+              <a href="{{ '/tags/' | append: tag | append: '/' | relative_url }}">{{ tag | escape }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if page.previous or page.next %}
+          <nav class="post-nav" aria-label="More writing">
+            <div>
+              {% if page.previous %}
+                <a href="{{ page.previous.url | relative_url }}"><span class="label">Previous</span>{{ page.previous.title | escape }}</a>
+              {% endif %}
+            </div>
+            <div class="next">
+              {% if page.next %}
+                <a href="{{ page.next.url | relative_url }}"><span class="label">Next</span>{{ page.next.title | escape }}</a>
+              {% endif %}
+            </div>
+          </nav>
+        {% endif %}
+      </article>
+    </main>
+    {% include site-footer.html %}
+  </body>
+</html>
