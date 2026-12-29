@@ -23,10 +23,10 @@
         <div class="bio">
           <p class="label kicker">Strategic finance &amp; technology</p>
           <h1 id="hello">Hi, I’m Michael<span>.</span></h1>
-          <p class="lead">I build tools to track cash, price AI products, and automate board reporting.</p>
+          <p class="lead">I am a builder in strategic finance. Intellectually curious, attempting to learn in public.</p>
           <p>I work in strategic finance at a crypto startup. I spent a year at GitHub on Copilot pricing and AI capacity planning with OpenAI and Anthropic. I studied business and computer science at UNC.</p>
           <div class="actions">
-            <a class="primary" href="#projects">See projects <span aria-hidden="true">↓</span></a>
+            <a class="primary" href="#writing">Read the build log <span aria-hidden="true">↓</span></a>
             <a href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -54,6 +54,25 @@
         </figure>
       </section>
 
+      <section id="writing" class="section" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing</h2>
+        {% if site.posts.size > 0 %}
+          <div>
+            <p>Weekly build logs about what I built, what broke, and what I learned.</p>
+            <ul class="posts">
+              {% for post in site.posts limit: 5 %}
+                <li>
+                  <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% else %}
+          <p>My first weekly build log is coming soon.</p>
+        {% endif %}
+      </section>
+
       <section id="projects" class="section" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         <ol class="projects">
@@ -74,25 +93,6 @@
             </li>
           {% endfor %}
         </ol>
-      </section>
-
-      <section id="writing" class="section" aria-labelledby="writing-title">
-        <h2 id="writing-title">Writing</h2>
-        {% if site.posts.size > 0 %}
-          <div>
-            <p>Weekly build logs about what I built, what broke, and what I learned.</p>
-            <ul class="posts">
-              {% for post in site.posts limit: 5 %}
-                <li>
-                  <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
-                </li>
-              {% endfor %}
-            </ul>
-          </div>
-        {% else %}
-          <p>My first weekly build log is coming soon.</p>
-        {% endif %}
       </section>
 
       <section id="explainers" class="section" aria-labelledby="exhibits">
