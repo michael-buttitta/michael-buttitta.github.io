@@ -748,6 +748,7 @@
     }
 
     var loop = makeLoop(function (t, dt) {
+      if (reduced()) { pulse.active = false; loop.stop(); draw(1); return; }
       pulse.t += dt / 1100;
       if (pulse.t >= 1) { pulse.t = 0; }
       draw(pulse.t);
@@ -782,6 +783,19 @@
       var rect = canvas.getBoundingClientRect();
       var pos = invPx(ev.clientX - rect.left, ev.clientY - rect.top);
       select(pos.lat, pos.lon, 'Your pick');
+    });
+
+    var longitude = 0, latitude = 0;
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows move one degree. Hold Shift for ten. Enter or Space routes from here. Escape returns to zero degrees.',
+      move: function (dx, dy, fast) {
+        longitude = clamp(longitude + dx * (fast ? 10 : 1), -180, 180);
+        latitude = clamp(latitude - dy * (fast ? 10 : 1), BOT_LAT, TOP_LAT);
+      },
+      activate: function () { select(latitude, longitude, 'Your pick'); },
+      escape: function () { latitude = longitude = 0; },
+      point: function () { return px(longitude, latitude); },
+      describe: function () { return 'Latitude ' + latitude + '°, longitude ' + longitude + '°.'; }
     });
 
     $$('.cl-map-city').forEach(function (btn) {

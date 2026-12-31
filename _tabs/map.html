@@ -60,7 +60,8 @@ extra_js:
       </div>
     </div>
 
-    <div class="tm-stage" id="tm-stage">
+    <div class="tm-stage" id="tm-stage" tabindex="0" role="group"
+         aria-label="Technology map" aria-describedby="tm-hint">
       <!-- SVG graph built by map.js -->
       <div class="tm-tooltip" id="tm-tooltip" role="tooltip" hidden></div>
 
@@ -70,11 +71,11 @@ extra_js:
       </aside>
     </div>
 
-    <p class="tm-hint">
-      Drag to pan &middot; scroll or pinch to zoom &middot; hover a
-      connection to see how two ideas relate &middot; click a topic for the
-      full story
+    <p class="tm-hint" id="tm-hint">
+      Drag or use arrows to pan. Scroll, pinch or use the zoom buttons.
+      Hover a connection or press Tab and Enter on a topic to read how it connects.
     </p>
+    <span class="exhibit-sr" id="tm-view-status" role="status"></span>
   </section>
 
   <!-- JS fills this with a "continue where you left off" card -->

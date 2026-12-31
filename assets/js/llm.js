@@ -1272,7 +1272,7 @@
         var chip = el('span', 'llm-tok-chip' + (t.token === LLM.UNK ? ' is-unk' : ''), t.token === LLM.UNK ? LLM.UNK : t.token);
         chip.style.borderColor = color;
         if (t.token === LLM.UNK && t.raw) { chip.title = 'no token for "' + t.raw + '" — mapped to <unk>'; }
-        chips.appendChild(chip);
+        window.exhibitAppendToken(chips, chip);
         var idc = el('span', 'llm-tok-id', String(t.id));
         idc.style.borderColor = color;
         idsRow.appendChild(idc);
@@ -1305,7 +1305,7 @@
             cell.title = 'merge #' + (id - (TOK.vocab.length - TOK.merges.length) + 1) + ': "' + m.a + '" + "' + m.b + '" (seen ' + m.count + '×)';
             cell.classList.add('is-merge');
           }
-          vocabList.appendChild(cell);
+          window.exhibitAppendToken(vocabList, cell);
         });
       });
     }
@@ -1330,6 +1330,7 @@
     var hover = null;
     var dragging = null;
     var moved = false;
+    var word = 0;
 
     function layout() {
       if (cv.state.w < 60 || cv.state.h < 60) { return; }
@@ -1351,6 +1352,8 @@
           y: pad + ((c.y - minY) / (maxY - minY || 1)) * h
         };
       });
+      if (selA) { selA = pts.find(function (p) { return p.word === selA.word; }); }
+      if (selB) { selB = pts.find(function (p) { return p.word === selB.word; }); }
       draw();
     }
 
@@ -1405,7 +1408,7 @@
     function renderPanel() {
       panel.textContent = '';
       if (!selA) {
-        panel.appendChild(el('p', 'llm-why-hint', 'Click any word on the map.'));
+        panel.appendChild(el('p', 'llm-why-hint', 'Select any word on the map.'));
         return;
       }
       if (selA && selB) {
@@ -1414,7 +1417,7 @@
         panel.appendChild(el('p', 'llm-why-line', 'Cosine similarity in the full space: ' + sim.toFixed(3) +
           (sim > 0.5 ? ' — the corpus uses these words very similarly.' :
             sim > 0.15 ? ' — some shared contexts.' : ' — barely related in this corpus.')));
-        panel.appendChild(el('p', 'llm-why-line llm-why-note', 'Click a third word to restart the comparison.'));
+        panel.appendChild(el('p', 'llm-why-line llm-why-note', 'Select a third word to restart the comparison.'));
         return;
       }
       panel.appendChild(el('p', 'llm-why-tok', selA.word + '  ·  appears ' + selA.freq + '×'));
@@ -1427,7 +1430,7 @@
       } else {
         panel.appendChild(el('p', 'llm-why-line', 'This word is too rare in the corpus to have meaningful neighbors — exactly what happens to rare tokens in real models.'));
       }
-      panel.appendChild(el('p', 'llm-why-line llm-why-note', 'Now click a second word to compare the pair.'));
+      panel.appendChild(el('p', 'llm-why-line llm-why-note', 'Select a second word to compare the pair.'));
     }
 
     function hit(mx, my) {
@@ -1448,10 +1451,28 @@
       return { x: c.clientX - r.left, y: c.clientY - r.top };
     }
 
+    function selectWord(t) {
+      if (!selA || selB) { selA = t; selB = null; }
+      else if (t.word !== selA.word) { selB = t; }
+      renderPanel();
+      draw();
+    }
+    function moveWord(t, x, y) {
+      t.x = clamp(x, 8, cv.state.w - 8);
+      t.y = clamp(y, 8, cv.state.h - 8);
+      draw();
+    }
+    function clearSelection() {
+      selA = selB = hover = null;
+      layout();
+      renderPanel();
+    }
+
     canvas.addEventListener('pointerdown', function (ev) {
       var p = pos(ev);
       var t = hit(p.x, p.y);
       if (t) {
+        word = pts.indexOf(t);
         dragging = t;
         moved = false;
         canvas.setPointerCapture(ev.pointerId);
@@ -1460,10 +1481,8 @@
     canvas.addEventListener('pointermove', function (ev) {
       var p = pos(ev);
       if (dragging) {
-        dragging.x = clamp(p.x, 8, cv.state.w - 8);
-        dragging.y = clamp(p.y, 8, cv.state.h - 8);
         moved = true;
-        draw();
+        moveWord(dragging, p.x, p.y);
         return;
       }
       var h = hit(p.x, p.y);
@@ -1474,28 +1493,38 @@
       }
     });
     canvas.addEventListener('pointerup', function () {
-      if (dragging && !moved) {
-        var t = dragging;
-        if (!selA || (selA && selB)) { selA = t; selB = null; }
-        else if (selA && t.word !== selA.word) { selB = t; }
-        renderPanel();
-      }
+      if (dragging && !moved) { selectWord(dragging); }
       dragging = null;
-      draw();
     });
+    canvas.addEventListener('pointercancel', function () { dragging = null; });
 
     var clear = $('#llm-emb-clear');
-    if (clear) {
-      clear.addEventListener('click', function () {
-        selA = null;
-        selB = null;
-        layout();
-        renderPanel();
-      });
-    }
+    if (clear) { clear.addEventListener('click', clearSelection); }
 
     layout();
     renderPanel();
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows browse words. Enter or Space selects up to two. Shift plus arrows moves a word. Escape resets the map.',
+      move: function (dx, dy, shift) {
+        var p = pts[word];
+        if (!p) { return; }
+        if (shift) {
+          moveWord(p, p.x + dx * 8, p.y + dy * 8);
+        } else {
+          word = (word + dx + dy + pts.length) % pts.length;
+          hover = pts[word];
+          draw();
+        }
+      },
+      activate: function () { if (pts[word]) { selectWord(pts[word]); } },
+      escape: clearSelection,
+      point: function () { return pts[word]; },
+      describe: function () {
+        var p = pts[word];
+        return p.word + ', ' + (word + 1) + ' of ' + pts.length + '. Position ' +
+          Math.round(p.x) + ' across, ' + Math.round(p.y) + ' down.';
+      }
+    });
   }
 
   /* ==========================================================================
@@ -1589,14 +1618,32 @@
         var r = canvas.getBoundingClientRect();
         var y = ev.clientY - r.top;
         var row = Math.floor((y - 6) / ((cv.state.h - 12) / POSN));
+        inspectRow(row);
+      });
+      var cursorRow = 0;
+      function inspectRow(row) {
         if (row < 0 || row >= POSN) { return; }
+        cursorRow = row;
         selRow = row;
         drawPE();
         if (table) {
+          table.parentElement.tabIndex = 0;
           var cols = [];
           for (var d = 0; d < DIMS; d++) { cols.push('d' + d); }
           renderMatrix(table, [PE[row]], ['PE(pos ' + row + ')'], cols, 3);
         }
+      }
+      window.exhibitCanvasKeys(canvas, {
+        hint: 'Arrows browse rows. Enter or Space shows all 32 values below. Escape clears the table.',
+        move: function (dx, dy) { cursorRow = clamp(cursorRow + dx + dy, 0, POSN - 1); },
+        activate: function () { inspectRow(cursorRow); },
+        escape: function () {
+          selRow = -1;
+          if (table) { table.textContent = ''; table.parentElement.tabIndex = -1; }
+          drawPE();
+        },
+        point: function () { return { x: 44, y: 6 + (cursorRow + 0.5) * (cv.state.h - 12) / POSN }; },
+        describe: function () { return 'Position ' + cursorRow + (selRow === cursorRow ? ', table shown.' : '.'); }
       });
       drawPE();
     }
@@ -1656,9 +1703,14 @@
       state.labels.forEach(function (lab, i) {
         var b = el('button', 'llm-att-tok' + (i === state.sel ? ' is-active' : ''), lab);
         b.type = 'button';
+        b.setAttribute('aria-pressed', i === state.sel);
         b.addEventListener('click', function () {
           state.sel = i;
-          renderTokens();
+          // Keep the focused button in place while the arcs change.
+          $$('button', tokensRow).forEach(function (token, k) {
+            token.classList.toggle('is-active', k === i);
+            token.setAttribute('aria-pressed', k === i);
+          });
           drawArcs();
           renderReadout();
         });
@@ -1909,7 +1961,7 @@
 
     var cur = 0;
     var cv = setupCanvas(canvas, draw);
-    var lis = $$('li', stagesList);
+    var stages = $$('button', stagesList);
 
     function draw() {
       var ctx = cv.ctx;
@@ -1929,7 +1981,10 @@
 
     function setStage(i, announce) {
       cur = clamp(i, 0, STAGES.length - 1);
-      lis.forEach(function (li, k) { li.classList.toggle('is-active', k === cur); });
+      stages.forEach(function (button, k) {
+        button.classList.toggle('is-active', k === cur);
+        button.setAttribute('aria-current', k === cur ? 'step' : 'false');
+      });
       if (note) { note.textContent = STAGES[cur].name + ' — ' + STAGES[cur].note; }
       draw();
       if (table) {
@@ -1939,8 +1994,8 @@
       }
     }
 
-    lis.forEach(function (li, k) {
-      li.addEventListener('click', function () { setStage(k); stopPlay(); });
+    stages.forEach(function (button, k) {
+      button.addEventListener('click', function () { setStage(k); stopPlay(); });
     });
     var prev = $('#llm-block-prev');
     var next = $('#llm-block-next');
@@ -2187,7 +2242,7 @@
           inferChips.forEach(function (c, ci) { c.classList.toggle('is-lit', ci === (k % 4)); });
           var chip = el('span', 'llm-infer-tok', tokLabel(st.chosen.id));
           chip.title = 'p = ' + (100 * st.chosen.p).toFixed(1) + '% after filters';
-          inferOut.appendChild(chip);
+          window.exhibitAppendToken(inferOut, chip);
           if (inferStatus) { inferStatus.textContent = 'token ' + (k + 1) + ': forward → distribution → sample → append'; }
           k++;
           if (reduced()) { tick(); } else { setTimeout(tick, 240); }
@@ -2274,7 +2329,7 @@
         }
         var chip = el('span', 'llm-infer-tok', tokLabel(pipe.chosen.id));
         chip.title = 'p = ' + (100 * pipe.chosen.p).toFixed(1) + '% in the final distribution';
-        outEl.appendChild(chip);
+        window.exhibitAppendToken(outEl, chip);
       }
       if (logEl) {
         var rank = 0;
@@ -2355,7 +2410,7 @@
       g.steps.forEach(function (st) {
         var chip = el('span', 'llm-infer-tok', tokLabel(st.chosen.id));
         chip.title = 'p = ' + (100 * st.chosen.p).toFixed(1) + '%';
-        outEl.appendChild(chip);
+        window.exhibitAppendToken(outEl, chip);
       });
       if (confEl) {
         confEl.textContent = '';
@@ -2565,7 +2620,7 @@
       state.ids.forEach(function (id, i) {
         var chip = el('span', 'llm-lab-tok' + (i >= promptLen ? ' is-gen' : ''), tokLabel(id));
         chip.title = 'id ' + id + (i >= promptLen ? ' — generated' : '');
-        tokensEl.appendChild(chip);
+        window.exhibitAppendToken(tokensEl, chip);
       });
     }
 

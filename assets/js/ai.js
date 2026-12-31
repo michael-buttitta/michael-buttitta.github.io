@@ -976,6 +976,15 @@
       });
     }
 
+    var raceTimer;
+    function stopSearch() {
+      cancelAnim();
+      clearTimeout(raceTimer);
+      runBtn.disabled = raceBtn.disabled = false;
+      overlay.visCount = overlay.pathCount = 0;
+      exploredEl.textContent = plenEl.textContent = optEl.textContent = '–';
+    }
+
     function race() {
       var algos = ['bfs', 'dfs', 'greedy', 'astar'];
       var results = [];
@@ -998,7 +1007,7 @@
         setStatus(statusEl, 'Racing… ' + ALGO_NAMES[algos[i]]);
         runOne(algos[i], 22, function (res) {
           results.push(res);
-          setTimeout(function () { next(i + 1); }, reduced() ? 0 : 450);
+          raceTimer = setTimeout(function () { next(i + 1); }, reduced() ? 0 : 450);
         });
       }
       next(0);
@@ -1009,26 +1018,45 @@
       var g = cellGeom();
       var x = Math.floor((ev.clientX - rect.left - g.ox) / g.s);
       var y = Math.floor((ev.clientY - rect.top - g.oy) / g.s);
+      toggleWall(x, y);
+    });
+
+    function cellName(x, y) {
+      if (x === START.x && y === START.y) { return 'start'; }
+      if (x === GOAL.x && y === GOAL.y) { return 'goal'; }
+      return grid[y][x] ? 'wall' : 'open';
+    }
+    function toggleWall(x, y) {
       if (x < 1 || x >= COLS - 1 || y < 1 || y >= ROWS - 1) { return; }
       if ((x === START.x && y === START.y) || (x === GOAL.x && y === GOAL.y)) { return; }
+      stopSearch();
       grid[y][x] = grid[y][x] === 1 ? 0 : 1;
-      cancelAnim();
-      overlay.visCount = 0;
-      overlay.pathCount = 0;
       drawBase();
+      setStatus(statusEl, 'Row ' + y + ', column ' + x + ' is now ' + (grid[y][x] ? 'a wall.' : 'open.'));
+    }
+
+    var col = 2, row = START.y;
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows move. Enter or Space toggles a wall. Escape returns to the start.',
+      move: function (dx, dy) {
+        col = clamp(col + dx, 1, COLS - 2);
+        row = clamp(row + dy, 1, ROWS - 2);
+      },
+      activate: function () { toggleWall(col, row); },
+      escape: function () { col = START.x; row = START.y; },
+      point: function () {
+        var g = cellGeom();
+        return { x: g.ox + (col + 0.5) * g.s, y: g.oy + (row + 0.5) * g.s };
+      },
+      describe: function () { return 'Row ' + row + ', column ' + col + ', ' + cellName(col, row) + '.'; }
     });
 
     runBtn.addEventListener('click', run);
     raceBtn.addEventListener('click', race);
     mazeBtn.addEventListener('click', function () {
-      cancelAnim();
+      stopSearch();
       genMaze();
-      overlay.visCount = 0;
-      overlay.pathCount = 0;
       drawBase();
-      exploredEl.textContent = '–';
-      plenEl.textContent = '–';
-      optEl.textContent = '–';
       setStatus(statusEl, 'Fresh maze. Pick a strategy and run it — or click cells to sculpt the walls first.');
     });
 
@@ -1283,7 +1311,9 @@
 
     canvas.addEventListener('click', function (ev) {
       var rect = canvas.getBoundingClientRect();
-      var p = fromPx(ev.clientX - rect.left, ev.clientY - rect.top);
+      addPoint(fromPx(ev.clientX - rect.left, ev.clientY - rect.top));
+    });
+    function addPoint(p) {
       if (p.x < 0 || p.x > 10 || p.y < 0 || p.y > 10) { return; }
       stopTraining();
       pts.push({ x: p.x, y: p.y, c: addClass });
@@ -1291,6 +1321,22 @@
       model.trained = false;
       draw();
       setStatus(statusEl, 'Added a ' + (addClass === 0 ? 'cat' : 'dog') + ' at weight ' + p.x.toFixed(1) + ' kg, ears ' + p.y.toFixed(1) + ' cm. Retrain to fold it into the model.');
+    }
+
+    var weight = 50, ears = 50;
+    function animal() { return { x: weight / 10, y: ears / 10 }; }
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows change weight and ear length by 0.1. Shift takes larger steps. Enter or Space adds a point. Escape centers the cursor.',
+      move: function (dx, dy, fast) {
+        weight = clamp(weight + dx * (fast ? 10 : 1), 0, 100);
+        ears = clamp(ears - dy * (fast ? 10 : 1), 0, 100);
+      },
+      activate: function () { addPoint(animal()); },
+      escape: function () { weight = ears = 50; },
+      point: function () { return toPx(animal()); },
+      describe: function () {
+        return (addClass ? 'Dog' : 'Cat') + ', ' + weight / 10 + ' kg, ears ' + ears / 10 + ' cm.';
+      }
     });
 
     function setAdd(cls) {

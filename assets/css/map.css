@@ -156,6 +156,8 @@
 
 /* ----- nodes ----- */
 #map-experience .tm-node { cursor: pointer; }
+#map-experience .tm-node-hit { display: none; }
+#map-experience .is-compact .tm-node-hit { display: inline; fill: transparent; }
 #map-experience .tm-node:focus { outline: none; }
 #map-experience .tm-node .tm-node-bg {
   fill: var(--white);
@@ -228,6 +230,24 @@
   fill: var(--link);
   text-anchor: middle;
   pointer-events: none;
+  text-transform: uppercase;
+}
+/* At the compact starting scale, 20 SVG units render as 14 CSS pixels.
+   Leave space for progress rings and mask any edges behind the text. */
+#map-experience .is-compact .tm-node-label,
+#map-experience .is-compact .tm-node-soon {
+  font-size: 20px;
+  stroke: var(--white);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: visiblePainted;
+  transform: translateY(6px);
+}
+#map-experience .is-compact .tm-node-soon {
+  transform: translateY(14px);
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 /* focus / search / filter dimming */
@@ -318,7 +338,7 @@
   border-radius: 50%;
   background: var(--link);
 }
-#map-experience .tm-panel h3 {
+#map-experience #tm-panel-title {
   margin: 0 0 0.45rem;
   font-size: 1.15rem;
   font-weight: 800;
@@ -330,7 +350,9 @@
   line-height: 1.6;
   color: var(--link);
 }
-#map-experience .tm-panel-h4 {
+#map-experience .tm-panel-heading {
+  font-family: inherit;
+  line-height: inherit;
   margin: 0.9rem 0 0.4rem;
   font-size: 0.875rem;
   font-weight: 700;

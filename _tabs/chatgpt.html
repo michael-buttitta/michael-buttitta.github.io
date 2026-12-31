@@ -32,22 +32,22 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="cg-rail" aria-label="Chapters">
-    <a class="cg-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="cg-rail-dot" href="#computer" data-label="Your computer"><span></span></a>
-    <a class="cg-rail-dot" href="#network" data-label="The internet"><span></span></a>
-    <a class="cg-rail-dot" href="#tls" data-label="Encryption"><span></span></a>
-    <a class="cg-rail-dot" href="#cloud" data-label="The cloud"><span></span></a>
-    <a class="cg-rail-dot" href="#tokens" data-label="Tokenization"><span></span></a>
-    <a class="cg-rail-dot" href="#embeddings" data-label="Embeddings"><span></span></a>
-    <a class="cg-rail-dot" href="#transformer" data-label="Transformer"><span></span></a>
-    <a class="cg-rail-dot" href="#attention" data-label="Attention"><span></span></a>
-    <a class="cg-rail-dot" href="#gpu" data-label="GPU inference"><span></span></a>
-    <a class="cg-rail-dot" href="#sampling" data-label="Choosing tokens"><span></span></a>
-    <a class="cg-rail-dot" href="#streaming" data-label="Streaming"><span></span></a>
-    <a class="cg-rail-dot" href="#safety" data-label="Safety layers"><span></span></a>
-    <a class="cg-rail-dot" href="#scale" data-label="Costs &amp; scale"><span></span></a>
-    <a class="cg-rail-dot" href="#trace" data-label="Trace my prompt"><span></span></a>
-    <a class="cg-rail-dot" href="#constellation" data-label="The whole map"><span></span></a>
+    <a class="cg-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="cg-rail-dot" href="#computer" aria-label="Your computer"><span></span></a>
+    <a class="cg-rail-dot" href="#network" aria-label="The internet"><span></span></a>
+    <a class="cg-rail-dot" href="#tls" aria-label="Encryption"><span></span></a>
+    <a class="cg-rail-dot" href="#cloud" aria-label="The cloud"><span></span></a>
+    <a class="cg-rail-dot" href="#tokens" aria-label="Tokenization"><span></span></a>
+    <a class="cg-rail-dot" href="#embeddings" aria-label="Embeddings"><span></span></a>
+    <a class="cg-rail-dot" href="#transformer" aria-label="Transformer"><span></span></a>
+    <a class="cg-rail-dot" href="#attention" aria-label="Attention"><span></span></a>
+    <a class="cg-rail-dot" href="#gpu" aria-label="GPU inference"><span></span></a>
+    <a class="cg-rail-dot" href="#sampling" aria-label="Choosing tokens"><span></span></a>
+    <a class="cg-rail-dot" href="#streaming" aria-label="Streaming"><span></span></a>
+    <a class="cg-rail-dot" href="#safety" aria-label="Safety layers"><span></span></a>
+    <a class="cg-rail-dot" href="#scale" aria-label="Costs &amp; scale"><span></span></a>
+    <a class="cg-rail-dot" href="#trace" aria-label="Trace my prompt"><span></span></a>
+    <a class="cg-rail-dot" href="#constellation" aria-label="The whole map"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -394,10 +394,10 @@ extra_js:
     </div>
 
     <div class="cg-panel" data-cg-reveal>
-      <canvas id="cg-emb-canvas" class="cg-canvas cg-canvas-tall" role="img"
-        aria-label="A two-dimensional projection of word embeddings. Animal words cluster together, food words cluster together, vehicle words cluster together, and sunset-related words form their own neighborhood."></canvas>
+      <canvas id="cg-emb-canvas" class="cg-canvas cg-canvas-tall"
+              aria-label="Word embeddings. Explore the three nearest neighbors of each word."></canvas>
       <p class="cg-panel-status" id="cg-emb-info" aria-live="polite">
-        Hover or tap a word to see its nearest neighbors.
+        Hover, tap or use the arrow keys to explore words.
       </p>
       <p class="cg-caption">
         Real embeddings have thousands of dimensions; this map is a

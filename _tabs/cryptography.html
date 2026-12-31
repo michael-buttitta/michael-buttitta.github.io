@@ -28,20 +28,20 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="cy-rail" aria-label="Chapters">
-    <a class="cy-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="cy-rail-dot" href="#why" data-label="Why cryptography exists"><span></span></a>
-    <a class="cy-rail-dot" href="#history" data-label="A brief history"><span></span></a>
-    <a class="cy-rail-dot" href="#symmetric" data-label="Symmetric encryption"><span></span></a>
-    <a class="cy-rail-dot" href="#asymmetric" data-label="Asymmetric encryption"><span></span></a>
-    <a class="cy-rail-dot" href="#hashing" data-label="Hash functions"><span></span></a>
-    <a class="cy-rail-dot" href="#signatures" data-label="Digital signatures"><span></span></a>
-    <a class="cy-rail-dot" href="#https" data-label="Certificates &amp; HTTPS"><span></span></a>
-    <a class="cy-rail-dot" href="#passwords" data-label="Password security"><span></span></a>
-    <a class="cy-rail-dot" href="#keyexchange" data-label="Key exchange"><span></span></a>
-    <a class="cy-rail-dot" href="#everyday" data-label="Everyday cryptography"><span></span></a>
-    <a class="cy-rail-dot" href="#myths" data-label="Misconceptions"><span></span></a>
-    <a class="cy-rail-dot" href="#future" data-label="The future"><span></span></a>
-    <a class="cy-rail-dot" href="#lab" data-label="Cryptography lab"><span></span></a>
+    <a class="cy-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="cy-rail-dot" href="#why" aria-label="Why cryptography exists"><span></span></a>
+    <a class="cy-rail-dot" href="#history" aria-label="A brief history"><span></span></a>
+    <a class="cy-rail-dot" href="#symmetric" aria-label="Symmetric encryption"><span></span></a>
+    <a class="cy-rail-dot" href="#asymmetric" aria-label="Asymmetric encryption"><span></span></a>
+    <a class="cy-rail-dot" href="#hashing" aria-label="Hash functions"><span></span></a>
+    <a class="cy-rail-dot" href="#signatures" aria-label="Digital signatures"><span></span></a>
+    <a class="cy-rail-dot" href="#https" aria-label="Certificates &amp; HTTPS"><span></span></a>
+    <a class="cy-rail-dot" href="#passwords" aria-label="Password security"><span></span></a>
+    <a class="cy-rail-dot" href="#keyexchange" aria-label="Key exchange"><span></span></a>
+    <a class="cy-rail-dot" href="#everyday" aria-label="Everyday cryptography"><span></span></a>
+    <a class="cy-rail-dot" href="#myths" aria-label="Misconceptions"><span></span></a>
+    <a class="cy-rail-dot" href="#future" aria-label="The future"><span></span></a>
+    <a class="cy-rail-dot" href="#lab" aria-label="Cryptography lab"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -889,31 +889,31 @@ extra_js:
       <ol class="cy-lab-stages" id="cy-lab-stages">
         <li class="cy-lab-stage" data-stage="keys">
           <span class="cy-lab-stage-icon" aria-hidden="true"></span>
-          <div><h4>Keys &amp; session setup</h4><p class="cy-lab-stage-detail">Alice and Bob derive a shared AES-256 session key (as if via Diffie&ndash;Hellman); Alice holds an ECDSA signing key pair.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
+          <div><h3>Keys &amp; session setup</h3><p class="cy-lab-stage-detail">Alice and Bob derive a shared AES-256 session key (as if via Diffie&ndash;Hellman); Alice holds an ECDSA signing key pair.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
         </li>
         <li class="cy-lab-stage" data-stage="hash">
           <span class="cy-lab-stage-icon" aria-hidden="true"></span>
-          <div><h4>Hash</h4><p class="cy-lab-stage-detail">The message is fingerprinted with SHA-256.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
+          <div><h3>Hash</h3><p class="cy-lab-stage-detail">The message is fingerprinted with SHA-256.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
         </li>
         <li class="cy-lab-stage" data-stage="sign">
           <span class="cy-lab-stage-icon" aria-hidden="true"></span>
-          <div><h4>Sign</h4><p class="cy-lab-stage-detail">Alice signs the hash with her private key &mdash; authenticity and non-repudiation.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
+          <div><h3>Sign</h3><p class="cy-lab-stage-detail">Alice signs the hash with her private key &mdash; authenticity and non-repudiation.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
         </li>
         <li class="cy-lab-stage" data-stage="encrypt">
           <span class="cy-lab-stage-icon" aria-hidden="true"></span>
-          <div><h4>Encrypt</h4><p class="cy-lab-stage-detail">Message + signature are sealed with AES-256-GCM under the session key &mdash; confidentiality.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
+          <div><h3>Encrypt</h3><p class="cy-lab-stage-detail">Message + signature are sealed with AES-256-GCM under the session key &mdash; confidentiality.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
         </li>
         <li class="cy-lab-stage" data-stage="transit">
           <span class="cy-lab-stage-icon" aria-hidden="true"></span>
-          <div><h4>Transit</h4><p class="cy-lab-stage-detail">The ciphertext crosses the open network, past Eve.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
+          <div><h3>Transit</h3><p class="cy-lab-stage-detail">The ciphertext crosses the open network, past Eve.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
         </li>
         <li class="cy-lab-stage" data-stage="decrypt">
           <span class="cy-lab-stage-icon" aria-hidden="true"></span>
-          <div><h4>Decrypt &amp; authenticate</h4><p class="cy-lab-stage-detail">Bob decrypts with the session key; AES-GCM&rsquo;s built-in authentication tag detects any modification of the ciphertext.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
+          <div><h3>Decrypt &amp; authenticate</h3><p class="cy-lab-stage-detail">Bob decrypts with the session key; AES-GCM&rsquo;s built-in authentication tag detects any modification of the ciphertext.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
         </li>
         <li class="cy-lab-stage" data-stage="verify">
           <span class="cy-lab-stage-icon" aria-hidden="true"></span>
-          <div><h4>Verify signature</h4><p class="cy-lab-stage-detail">Bob checks Alice&rsquo;s signature against her public key &mdash; proof the message is really hers and unmodified.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
+          <div><h3>Verify signature</h3><p class="cy-lab-stage-detail">Bob checks Alice&rsquo;s signature against her public key &mdash; proof the message is really hers and unmodified.</p><code class="cy-mono cy-wrap cy-lab-stage-out"></code></div>
         </li>
       </ol>
       <p class="cy-panel-status" id="cy-lab-status" aria-live="polite"></p>

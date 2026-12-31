@@ -1632,7 +1632,10 @@ html.cx-js #cpu-experience .cx-hier[data-cx-reveal].is-in .cx-level-bar i {
   background: var(--white);
 }
 
-#cpu-experience .cx-duel-card h4 {
+#cpu-experience .cx-duel-card h3 {
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   margin: 0 0 0.3rem;
   font-size: 0.95rem;
   font-weight: 700;

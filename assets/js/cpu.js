@@ -150,7 +150,6 @@
     if (!dots.length) { return; }
     var byId = {};
     dots.forEach(function (dot) {
-      dot.setAttribute('aria-label', dot.getAttribute('data-label') || 'Section');
       byId[dot.getAttribute('href').slice(1)] = dot;
     });
     var sections = Object.keys(byId)
@@ -493,22 +492,25 @@
     var btnPlay = $('#cx-fdx-play');
     var btnReset = $('#cx-fdx-reset');
 
+    // Each step places the marker on the top edge of its active box.
+    // Its 12-unit painted radius clears both text rows, even as the PC changes.
+    // RAM has space below the instruction for the initial marker.
     var STAGES = [
       { name: '1 · Asleep in RAM', box: ['ram'], x: 841, y: 230,
         text: 'A program is just bytes in memory. At address <code>0x4000</code> sit three of them — <code>48 01 D8</code> — which mean <code>add rax, rbx</code>. Nothing happens until the core asks for them.' },
-      { name: '2 · Copied into the caches', box: ['l2'], x: 576, y: 280,
+      { name: '2 · Copied into the caches', box: ['l2'], x: 576, y: 240,
         text: 'The request pulls a whole 64-byte line out of RAM, and copies land in the caches on the way in (L3 → L2). The next fetch of anything nearby will skip the 90 ns trip entirely.' },
-      { name: '3 · Fetched into the core', box: ['l1i', 'fetch'], x: 101, y: 130,
+      { name: '3 · Fetched into the core', box: ['l1i', 'fetch'], x: 101, y: 90,
         text: 'The fetch unit reads a block of bytes from the L1 instruction cache at the address the program counter holds — and the branch predictor has already told it what to fetch after that.' },
-      { name: '4 · Decoded into µops', box: ['decode'], x: 261, y: 130,
+      { name: '4 · Decoded into µops', box: ['decode'], x: 261, y: 90,
         text: 'The decoder cracks <code>48 01 D8</code> into micro-ops — here just one: <em>integer add, rax + rbx → rax</em>. Complex x86 instructions may become several µops.' },
-      { name: '5 · Waiting in the scheduler', box: ['sched'], x: 421, y: 130,
+      { name: '5 · Waiting in the scheduler', box: ['sched'], x: 421, y: 90,
         text: 'The µop sits with dozens of others until its inputs are ready and an ALU is free. If rbx is still being computed, it waits here — younger, independent work may overtake it.' },
-      { name: '6 · Executed', box: ['alu'], x: 421, y: 280,
+      { name: '6 · Executed', box: ['alu'], x: 421, y: 240,
         text: 'An ALU adds the two 64-bit values in a single cycle — under 250 picoseconds. This moment of actual arithmetic is a sliver of the journey; everything else was logistics.' },
-      { name: '7 · Written back & retired', box: ['regs'], x: 261, y: 280,
+      { name: '7 · Written back & retired', box: ['regs'], x: 261, y: 240,
         text: 'The sum lands in the physical register backing <code>rax</code>, and the reorder buffer retires the instruction in program order. The result is now architecturally real.' },
-      { name: '8 · On to the next', box: ['fetch'], x: 101, y: 130,
+      { name: '8 · On to the next', box: ['fetch'], x: 101, y: 90,
         text: 'The program counter moved on long ago — fetch runs far ahead of retire. And the next instruction is already sitting in L1i: a cache <em>hit</em>, no RAM trip. This cycle repeats billions of times per second.' }
     ];
 

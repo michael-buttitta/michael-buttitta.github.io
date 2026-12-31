@@ -594,7 +594,7 @@
   function initRoute() {
     var canvas = $('#net-route-canvas');
     if (!canvas) { return; }
-    var cv = setupCanvas(canvas);
+    var cv = setupCanvas(canvas, function () { draw(0, 0); });
     var ctx = cv.ctx, st = cv.state;
     var statusEl = $('#net-route-status');
     var sendBtn = $('#net-route-send');
@@ -760,6 +760,22 @@
       setStatus(statusEl, 'Current best path: Home → ' + hops.join(' → ') + ' (' + hops.length + ' hops).');
     }
 
+    function toggleRouter(i) {
+      down[i] = !down[i];
+      report();
+      if (reduced()) { draw(0, 0); }
+    }
+
+    var router = 1;
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows browse routers. Enter or Space disables or repairs one. Escape returns to ISP A.',
+      move: function (dx, dy) { router = clamp(router + dx + dy, 1, NODES.length - 2); },
+      activate: function () { toggleRouter(router); },
+      escape: function () { router = 1; },
+      point: function () { return px(router); },
+      describe: function () { return NODES[router].label + (down[router] ? ' disabled.' : ' online.'); }
+    });
+
     canvas.addEventListener('click', function (ev) {
       var rect = canvas.getBoundingClientRect();
       var mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
@@ -767,9 +783,7 @@
       for (i = 1; i < NODES.length - 1; i++) {
         var p = px(i);
         if ((mx - p.x) * (mx - p.x) + (my - p.y) * (my - p.y) < 18 * 18) {
-          down[i] = !down[i];
-          report();
-          if (reduced()) { draw(0, 0); }
+          toggleRouter(i);
           return;
         }
       }
@@ -812,7 +826,7 @@
   function initPackets() {
     var canvas = $('#net-packet-canvas');
     if (!canvas) { return; }
-    var cv = setupCanvas(canvas);
+    var cv = setupCanvas(canvas, function () { draw(performance.now()); });
     var ctx = cv.ctx, st = cv.state;
     var replayBtn = $('#net-packet-replay');
     var inspect = $('#net-packet-inspect');
@@ -953,7 +967,7 @@
       ctx.textAlign = 'center';
       ctx.fillText(doneCount + ' / ' + N + ' packets delivered — order restored by sequence number', w / 2, h - 10);
 
-      if (!reduced() && doneCount >= N && loop.running()) { loop.stop(); }
+      if (doneCount >= N && loop.running()) { loop.stop(); }
     }
 
     var loop = makeLoop(function (t) { draw(t); });
@@ -971,11 +985,21 @@
       var mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
       var best = -1, bd = 22 * 22;
       packets.forEach(function (pk, i) {
+        if (pk.arrived) {
+          var cell = cellRect(grid(1), i);
+          if (mx >= cell.x && mx <= cell.x + cell.w && my >= cell.y && my <= cell.y + cell.h) {
+            best = i;
+            bd = 0;
+          }
+        }
         if (pk.fx == null) { return; }
         var d = (mx - pk.fx) * (mx - pk.fx) + (my - pk.fy) * (my - pk.fy);
         if (d < bd) { bd = d; best = i; }
       });
-      if (best === -1) { return; }
+      if (best !== -1) { inspectPacket(best); }
+    });
+
+    function inspectPacket(best) {
       selected = best;
       var pk = packets[best];
       if (inspect) {
@@ -986,6 +1010,23 @@
           '<div><span class="net-pk-k">Sequence #:&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="net-pk-v">' + pk.seq + ' of ' + N + '</span></div>' +
           '<div><span class="net-pk-k">Path taken:&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="net-pk-v">route ' + (pk.path + 1) + ' of 3</span></div>' +
           '<div><span class="net-pk-k">Payload:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="net-pk-v">~1,460 bytes of the page (chunk ' + (pk.seq + 1) + ')</span></div>';
+      }
+    }
+
+    // Use the fixed reassembly slots even before takeoff and after delivery.
+    var packet = 0;
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows move through the delivery grid. Enter or Space inspects a packet. Escape closes the inspector.',
+      move: function (dx, dy) { packet = clamp(packet + dx + 3 * dy, 0, N - 1); },
+      activate: function () { inspectPacket(packet); },
+      escape: function () { selected = -1; if (inspect) { inspect.hidden = true; } },
+      point: function () {
+        var cell = cellRect(grid(1), packet);
+        return { x: cell.x + cell.w / 2, y: cell.y + cell.h / 2 };
+      },
+      describe: function () {
+        return 'Packet ' + packet + ', route ' + (packets[packet].path + 1) +
+          (selected === packet ? ', inspector open.' : '.');
       }
     });
 

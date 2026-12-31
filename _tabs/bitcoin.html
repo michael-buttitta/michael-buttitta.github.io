@@ -28,21 +28,21 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="bx-rail" aria-label="Chapters">
-    <a class="bx-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="bx-rail-dot" href="#money" data-label="The copy-paste problem"><span></span></a>
-    <a class="bx-rail-dot" href="#origins" data-label="The birth of Bitcoin"><span></span></a>
-    <a class="bx-rail-dot" href="#what" data-label="What Bitcoin is"><span></span></a>
-    <a class="bx-rail-dot" href="#blockchain" data-label="Blocks &amp; chains"><span></span></a>
-    <a class="bx-rail-dot" href="#transactions" data-label="A transaction's journey"><span></span></a>
-    <a class="bx-rail-dot" href="#keys" data-label="Keys &amp; signatures"><span></span></a>
-    <a class="bx-rail-dot" href="#wallets" data-label="Wallets"><span></span></a>
-    <a class="bx-rail-dot" href="#mining" data-label="Mining &amp; proof of work"><span></span></a>
-    <a class="bx-rail-dot" href="#consensus" data-label="Consensus"><span></span></a>
-    <a class="bx-rail-dot" href="#supply" data-label="The supply schedule"><span></span></a>
-    <a class="bx-rail-dot" href="#security" data-label="Why it holds"><span></span></a>
-    <a class="bx-rail-dot" href="#lightning" data-label="Lightning"><span></span></a>
-    <a class="bx-rail-dot" href="#myths" data-label="Misconceptions"><span></span></a>
-    <a class="bx-rail-dot" href="#playground" data-label="Network playground"><span></span></a>
+    <a class="bx-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="bx-rail-dot" href="#money" aria-label="The copy-paste problem"><span></span></a>
+    <a class="bx-rail-dot" href="#origins" aria-label="The birth of Bitcoin"><span></span></a>
+    <a class="bx-rail-dot" href="#what" aria-label="What Bitcoin is"><span></span></a>
+    <a class="bx-rail-dot" href="#blockchain" aria-label="Blocks &amp; chains"><span></span></a>
+    <a class="bx-rail-dot" href="#transactions" aria-label="A transaction's journey"><span></span></a>
+    <a class="bx-rail-dot" href="#keys" aria-label="Keys &amp; signatures"><span></span></a>
+    <a class="bx-rail-dot" href="#wallets" aria-label="Wallets"><span></span></a>
+    <a class="bx-rail-dot" href="#mining" aria-label="Mining &amp; proof of work"><span></span></a>
+    <a class="bx-rail-dot" href="#consensus" aria-label="Consensus"><span></span></a>
+    <a class="bx-rail-dot" href="#supply" aria-label="The supply schedule"><span></span></a>
+    <a class="bx-rail-dot" href="#security" aria-label="Why it holds"><span></span></a>
+    <a class="bx-rail-dot" href="#lightning" aria-label="Lightning"><span></span></a>
+    <a class="bx-rail-dot" href="#myths" aria-label="Misconceptions"><span></span></a>
+    <a class="bx-rail-dot" href="#playground" aria-label="Network playground"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -554,26 +554,26 @@ extra_js:
 
     <div class="bx-factrow" data-bx-reveal>
       <div class="bx-fact">
-        <h4>No accounts, only outputs</h4>
+        <h3>No accounts, only outputs</h3>
         <p>Bitcoin has no balances table. Coins live as <em>unspent transaction
         outputs</em> (UTXOs) &mdash; like bills in a cash drawer. Alice's 0.8
         BTC output is consumed whole; 0.5 goes to Bob and 0.2995 returns to her
         as change.</p>
       </div>
       <div class="bx-fact">
-        <h4>Fees are a market</h4>
+        <h3>Fees are a market</h3>
         <p>The small difference between inputs and outputs is the fee. Block
         space is limited, so wallets bid &mdash; busier network, higher fees.
         Miners naturally pick the best-paying waiting transactions.</p>
       </div>
       <div class="bx-fact">
-        <h4>Bob can be offline</h4>
+        <h3>Bob can be offline</h3>
         <p>Bob's computer plays no role in receiving. The payment is a ledger
         update, not a message to him. His wallet simply notices the new output
         the next time it looks at the chain.</p>
       </div>
       <div class="bx-fact">
-        <h4>Confirmations deepen</h4>
+        <h3>Confirmations deepen</h3>
         <p>One confirmation means the transaction is in the latest block. Each
         further block buries it deeper and makes reversal exponentially harder.
         Six confirmations (&asymp; 1 hour) is the traditional
@@ -607,19 +607,19 @@ extra_js:
       <div class="bx-keys-right">
         <div class="bx-keys-stepwrap">
           <div class="bx-keys-step">
-            <div class="bx-keys-stephead"><span class="bx-keys-n">1</span><h4>Private key</h4>
+            <div class="bx-keys-stephead"><span class="bx-keys-n">1</span><h3>Private key</h3>
               <span class="bx-chip bx-chip-rose">Never share</span></div>
             <p class="bx-mono" id="bx-keys-priv">&mdash; press generate &mdash;</p>
           </div>
           <div class="bx-keys-arrow" aria-hidden="true"><span>elliptic-curve multiplication</span><b>easy &darr; &middot; reversing: no known way</b></div>
           <div class="bx-keys-step">
-            <div class="bx-keys-stephead"><span class="bx-keys-n">2</span><h4>Public key</h4>
+            <div class="bx-keys-stephead"><span class="bx-keys-n">2</span><h3>Public key</h3>
               <span class="bx-chip bx-chip-teal">Shareable</span></div>
             <p class="bx-mono" id="bx-keys-pub">&mdash;</p>
           </div>
           <div class="bx-keys-arrow" aria-hidden="true"><span>SHA-256, then RIPEMD-160, then Base58Check</span><b>easy &darr; &middot; one-way</b></div>
           <div class="bx-keys-step">
-            <div class="bx-keys-stephead"><span class="bx-keys-n">3</span><h4>Address</h4>
+            <div class="bx-keys-stephead"><span class="bx-keys-n">3</span><h3>Address</h3>
               <span class="bx-chip bx-chip-teal">Give this out</span></div>
             <p class="bx-mono" id="bx-keys-addr">&mdash;</p>
           </div>
@@ -871,28 +871,28 @@ extra_js:
 
     <div class="bx-factrow" data-bx-reveal>
       <div class="bx-fact">
-        <h4>Why burn guesses?</h4>
+        <h3>Why burn guesses?</h3>
         <p>Because guesses are unfakeable. A valid hash proves real computation
         was spent; there is no shortcut, no forgery, no partial credit.
         Writing ledger history costs something real &mdash; so rewriting it
         does too.</p>
       </div>
       <div class="bx-fact">
-        <h4>The reward</h4>
+        <h3>The reward</h3>
         <p>The winner's block includes a special <em>coinbase</em> transaction
         paying them newly issued bitcoin &mdash; 3.125 BTC per block since the
         2024 halving &mdash; plus every fee in the block. This is the only way
         new bitcoin is ever created.</p>
       </div>
       <div class="bx-fact">
-        <h4>Winning &ne; ruling</h4>
+        <h3>Winning &ne; ruling</h3>
         <p>The lottery earns the right to <em>propose</em> a block, not to
         decree one. A block containing an invalid transaction is rejected by
         every node no matter how much work it proves. Mining and validation
         are separate powers.</p>
       </div>
       <div class="bx-fact">
-        <h4>A four-byte knob isn't enough</h4>
+        <h3>A four-byte knob isn't enough</h3>
         <p>The nonce only counts to about 4 billion; industrial miners exhaust
         it in a blink, then vary the coinbase and timestamp to open fresh
         search space. The principle is unchanged: enumerate, hash, hope.</p>
@@ -991,14 +991,14 @@ extra_js:
 
     <div class="bx-factrow" data-bx-reveal>
       <div class="bx-fact">
-        <h4>What every node checks</h4>
+        <h3>What every node checks</h3>
         <p>Signatures valid &middot; no output spent twice &middot; no coins
         minted beyond schedule &middot; block within the size limit &middot;
         proof-of-work target met. Fail any test and the block is discarded,
         whoever mined it.</p>
       </div>
       <div class="bx-fact">
-        <h4>Forks are routine</h4>
+        <h3>Forks are routine</h3>
         <p>When two miners find valid blocks seconds apart, the network briefly
         splits. Miners build on whichever they saw first; as soon as the next
         block lands, one branch carries more work and everyone converges on
@@ -1006,14 +1006,14 @@ extra_js:
         the queue.</p>
       </div>
       <div class="bx-fact">
-        <h4>&ldquo;Longest&rdquo; means most work</h4>
+        <h3>&ldquo;Longest&rdquo; means most work</h3>
         <p>Nodes actually follow the chain with the greatest <em>total
         accumulated proof of work</em> &mdash; usually, but not necessarily,
         the one with the most blocks. A rival chain can't win by being merely
         longer; it must out-compute the honest network.</p>
       </div>
       <div class="bx-fact">
-        <h4>Finality is probabilistic</h4>
+        <h3>Finality is probabilistic</h3>
         <p>No block is ever &ldquo;officially&rdquo; final &mdash; it just
         becomes astronomically unlikely to be replaced as blocks pile on top.
         A handful of confirmations is treated as settled in practice, because
@@ -1023,14 +1023,14 @@ extra_js:
 
     <div class="bx-vs" data-bx-reveal>
       <div class="bx-vs-col">
-        <h4>Miners</h4>
+        <h3>Miners</h3>
         <p>Order transactions into blocks and prove work. Powerful, but only
         within the rules &mdash; their blocks are worthless unless nodes
         accept them.</p>
       </div>
       <div class="bx-vs-mid" aria-hidden="true">vs</div>
       <div class="bx-vs-col">
-        <h4>Nodes</h4>
+        <h3>Nodes</h3>
         <p>Enforce the rules by refusing anything invalid. Running one takes a
         home computer &mdash; deliberately, so verification stays cheap and
         authority stays distributed. Rule changes ship only when node
@@ -1072,28 +1072,28 @@ extra_js:
 
     <div class="bx-factrow" data-bx-reveal>
       <div class="bx-fact">
-        <h4>The halving</h4>
+        <h3>The halving</h3>
         <p>50 &rarr; 25 &rarr; 12.5 &rarr; 6.25 &rarr; 3.125 BTC&hellip; Each
         halving (2012, 2016, 2020, 2024, next &asymp;2028) cuts new issuance in
         half, on schedule, regardless of demand, politics, or price. The last
         fraction of a coin arrives around the year 2140.</p>
       </div>
       <div class="bx-fact">
-        <h4>Already mostly issued</h4>
+        <h3>Already mostly issued</h3>
         <p>About 95% of all bitcoin that will ever exist has been mined
         already (as of 2026). Annual issuance is now below 1% of supply &mdash;
         lower than gold's typical mine inflation &mdash; and it only falls
         from here.</p>
       </div>
       <div class="bx-fact">
-        <h4>Verified, not promised</h4>
+        <h3>Verified, not promised</h3>
         <p>Every node continuously enforces the schedule: a block claiming
         even one satoshi too much is rejected outright. The 21 million cap
         holds not because anyone promises it, but because breaking it would
         require nearly every participant to voluntarily adopt new rules.</p>
       </div>
       <div class="bx-fact">
-        <h4>Fees take over</h4>
+        <h3>Fees take over</h3>
         <p>As the subsidy shrinks, transaction fees are designed to become
         miners' main income. Whether fees alone will fund enough security is
         one of Bitcoin's genuinely open long-term questions &mdash; the
@@ -1125,22 +1125,22 @@ extra_js:
 
     <div class="bx-layers" data-bx-reveal>
       <div class="bx-layer"><span class="bx-layer-n">Layer 1</span>
-        <h4>Cryptography</h4>
+        <h3>Cryptography</h3>
         <p>SHA-256 and elliptic-curve signatures &mdash; the same primitive
         families that protect global banking and the web. Forging a signature
         or reversing a hash has no known feasible attack.</p></div>
       <div class="bx-layer"><span class="bx-layer-n">Layer 2</span>
-        <h4>Independent verification</h4>
+        <h3>Independent verification</h3>
         <p>Tens of thousands of nodes re-check every rule on every
         transaction. There is no privileged server to hack &mdash; a lie must
         fool everyone at once.</p></div>
       <div class="bx-layer"><span class="bx-layer-n">Layer 3</span>
-        <h4>Accumulated work</h4>
+        <h3>Accumulated work</h3>
         <p>History is buried under a mountain of energy. Rewriting even
         yesterday means redoing the whole world's mining while it keeps
         extending the real chain.</p></div>
       <div class="bx-layer"><span class="bx-layer-n">Layer 4</span>
-        <h4>Economic incentives</h4>
+        <h3>Economic incentives</h3>
         <p>The hardware and power needed to attack earn far more by mining
         honestly &mdash; and a successful attack would devalue the very prize
         it targets. Rationality is a security feature.</p></div>
@@ -1271,27 +1271,27 @@ extra_js:
 
     <div class="bx-factrow" data-bx-reveal>
       <div class="bx-fact">
-        <h4>Payment channels</h4>
+        <h3>Payment channels</h3>
         <p>Two parties lock funds in a shared on-chain address, then exchange
         signed balance updates directly &mdash; thousands of them, instantly,
         for fractions of a cent. Only the open and the close ever touch the
         blockchain.</p>
       </div>
       <div class="bx-fact">
-        <h4>Routing</h4>
+        <h3>Routing</h3>
         <p>No channel to the coffee shop? No problem: payments hop across
         connected channels &mdash; Alice &rarr; Bob &rarr; Carol &mdash; and
         cryptographic locks (HTLCs) guarantee every hop settles or none does.
         Nobody along the path can steal the payment.</p>
       </div>
       <div class="bx-fact">
-        <h4>Cheating loses money</h4>
+        <h3>Cheating loses money</h3>
         <p>Try to close a channel with an old, more favorable balance and the
         protocol lets your counterparty claim <em>everything</em> in it during
         a dispute window. Honesty is enforced by penalty, not politeness.</p>
       </div>
       <div class="bx-fact">
-        <h4>The layered future</h4>
+        <h3>The layered future</h3>
         <p>The base chain becomes the settlement court &mdash; slow, global,
         final; Lightning becomes the checkout lane &mdash; instant, cheap,
         private-ish. Tradeoffs remain: funds must be locked in advance, and

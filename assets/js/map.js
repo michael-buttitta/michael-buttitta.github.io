@@ -21,6 +21,7 @@
 
   var VB_W = 1240;
   var VB_H = 820;
+  var COMPACT_SCALE = 0.7; // CSS pixels per graph unit at reset
   var R = 46;          // live-topic node radius
   var R_PLANNED = 34;  // planned-topic node radius
   var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -127,11 +128,13 @@
         role: 'button',
         'aria-label': t.name + (t.capstone ? ' — capstone experience' : '') +
           (t.url ? '' : ' — coming soon') +
-          (stateText(t.id) ? ', ' + stateText(t.id) : '') + '. Opens details.'
+          (stateText(t.id) ? ', ' + stateText(t.id) : '') + '. ' + t.tagline + ' Opens details.'
       }, gNodes);
 
       g.dataset.id = t.id;
 
+      // At 104 units across, even the closest pair (ML and LLMs) stay separate.
+      el('circle', { 'class': 'tm-node-hit', r: 52 }, g);
       var float = el('g', { 'class': 'tm-node-float' }, g);
       if (t.capstone) {
         el('polygon', { 'class': 'tm-node-bg', points: hexPoints(r) }, float);
@@ -163,10 +166,10 @@
 
       if (!t.url) {
         el('text', { 'class': 'tm-node-soon', y: r + 38 }, float)
-          .textContent = 'COMING SOON';
+          .textContent = 'Coming soon';
       }
 
-      g.addEventListener('mouseenter', function (ev) {
+      function previewTopic(ev) {
         focusNode(t.id);
         var extra = t.url
           ? (stateText(t.id) ? '<span class="tm-tooltip-state">' + stateText(t.id) + '</span>' : '')
@@ -174,14 +177,31 @@
         showTooltip(ev,
           '<div class="tm-tooltip-title">' + t.name + '</div>' +
           '<div class="tm-tooltip-sub">' + t.tagline + '</div>' + extra);
-      });
+      }
+      g.addEventListener('mouseenter', previewTopic);
       g.addEventListener('mousemove', moveTooltip);
       g.addEventListener('mouseleave', function () {
         clearFocus();
         hideTooltip();
       });
-      g.addEventListener('focus', function () { focusNode(t.id); });
-      g.addEventListener('blur', function () { clearFocus(); });
+      g.addEventListener('focus', function () {
+        // A previous pan or zoom may have moved the Tab target off screen.
+        if (g.matches(':focus-visible')) {
+          revealTopic(t.id);
+          var box = g.getBoundingClientRect();
+          previewTopic({ clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 });
+          if (compact) {
+            // The preview can span most of a phone. Keep it off the focused label.
+            var bounds = svg.getBoundingClientRect();
+            var below = box.bottom - bounds.top + 8;
+            var above = box.top - bounds.top - tooltip.offsetHeight - 8;
+            tooltip.style.top = (below + tooltip.offsetHeight <= bounds.height ? below : Math.max(0, above)) + 'px';
+          }
+        } else {
+          focusNode(t.id);
+        }
+      });
+      g.addEventListener('blur', function () { clearFocus(); hideTooltip(); });
       g.addEventListener('click', function (ev) {
         if (suppressClick) return;
         ev.stopPropagation();
@@ -274,24 +294,24 @@
     var html = '';
     html += '<span class="tm-panel-cat">' +
       (G.categories[t.cat] ? G.categories[t.cat].name : '') + '</span>';
-    html += '<h3 id="tm-panel-title" tabindex="-1">' + t.name + '</h3>';
+    html += '<h2 id="tm-panel-title" tabindex="-1">' + t.name + '</h2>';
     html += '<p>' + (t.blurb || t.tagline) + '</p>';
 
     var prereqs = G.prereqsOf(id).map(function (pid) { return G.byId[pid]; }).filter(Boolean);
     if (prereqs.length) {
-      html += '<h4 class="tm-panel-h4">Learn first</h4><ul class="tm-panel-links">' +
+      html += '<h3 class="tm-panel-heading">Learn first</h3><ul class="tm-panel-links">' +
         prereqs.map(pill).join('') + '</ul>';
     }
 
     var unlocks = G.unlocksOf(id).map(function (uid) { return G.byId[uid]; }).filter(Boolean);
     if (unlocks.length) {
-      html += '<h4 class="tm-panel-h4">Ready afterwards</h4><ul class="tm-panel-links">' +
+      html += '<h3 class="tm-panel-heading">Ready afterwards</h3><ul class="tm-panel-links">' +
         unlocks.map(pill).join('') + '</ul>';
     }
 
     var conns = G.neighborsOf(id);
     if (conns.length) {
-      html += '<h4 class="tm-panel-h4">How it connects</h4><ul class="tm-panel-connections">';
+      html += '<h3 class="tm-panel-heading">How it connects</h3><ul class="tm-panel-connections">';
       conns.forEach(function (c) {
         var ct = G.byId[c.id];
         if (!ct) return;
@@ -333,7 +353,8 @@
   /* ======================================================================
      Pan & zoom (pointer events: drag, wheel, pinch)
   ====================================================================== */
-  var view;
+  var view, home;
+  var compact = false;
   var pointers = new Map();
   var suppressClick = false;
   var dragDist = 0;
@@ -344,9 +365,42 @@
   }
 
   function resetView() {
-    // Leave room above the LLM node for its radius and progress ring.
-    view = { x: 0, y: 48, k: 1 };
+    view = { x: home.x, y: home.y, k: home.k };
     applyView();
+  }
+
+  function layoutView() {
+    var m = pxScale();
+    if (!m.s) return;
+    var previous = home;
+    compact = m.rect.width < VB_W * COMPACT_SCALE;
+    svg.classList.toggle('is-compact', compact);
+    // Desktop fits the graph with clearance above the LLM progress ring.
+    home = { x: 0, y: 48, k: 1 };
+    if (compact) {
+      // Open on CPU, GPU and Memory. Use the full SVG viewport, including
+      // the space above and below the viewBox on portrait screens.
+      var k = COMPACT_SCALE / m.s;
+      var centerX = Math.min(VB_W / 2, 180 + m.rect.width / (2 * COMPACT_SCALE));
+      home = { x: VB_W / 2 - centerX * k, y: VB_H / 2 - 356 * k, k: k };
+    }
+    if (!previous || (view.x === previous.x && view.y === previous.y && view.k === previous.k)) {
+      resetView();
+    } else {
+      // Keep the current topic under the center through rotation or resize.
+      zoomAt(VB_W / 2, VB_H / 2, view.k * home.k / previous.k);
+    }
+  }
+
+  function revealTopic(id) {
+    var bounds = svg.getBoundingClientRect();
+    var box = nodeEls[id].getBoundingClientRect();
+    if (box.left < bounds.left + 4 || box.right > bounds.right - 4 ||
+        box.top < bounds.top + 4 || box.bottom > bounds.bottom - 4) {
+      view.x = VB_W / 2 - G.byId[id].x * view.k;
+      view.y = VB_H / 2 - G.byId[id].y * view.k;
+      applyView();
+    }
   }
 
   /* px-per-viewBox-unit for the current layout (preserveAspectRatio=meet) */
@@ -369,7 +423,7 @@
   }
 
   function zoomAt(vbX, vbY, newK) {
-    newK = Math.max(0.4, Math.min(3.2, newK));
+    newK = Math.max(0.4, Math.min(3.2 * home.k, newK));
     var w = { x: (vbX - view.x) / view.k, y: (vbY - view.y) / view.k };
     view.x = vbX - newK * w.x;
     view.y = vbY - newK * w.y;
@@ -378,7 +432,27 @@
   }
 
   function initPanZoom() {
-    resetView();
+    layoutView();
+    if (window.ResizeObserver) new ResizeObserver(layoutView).observe(stage);
+    else window.addEventListener('resize', layoutView);
+    var status = document.getElementById('tm-view-status');
+    function announceView() {
+      status.textContent = 'Zoom ' + Math.round(view.k / home.k * 100) + '%. Map offset ' +
+        Math.round(view.x - home.x) + ' horizontal, ' + Math.round(view.y - home.y) + ' vertical.';
+    }
+    stage.addEventListener('keydown', function (ev) {
+      if (ev.target !== stage || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      if (ev.key === 'ArrowLeft') view.x += 80;
+      else if (ev.key === 'ArrowRight') view.x -= 80;
+      else if (ev.key === 'ArrowUp') view.y += 80;
+      else if (ev.key === 'ArrowDown') view.y -= 80;
+      else if (ev.key === 'Escape' && panel.hidden) resetView();
+      else return;
+      ev.preventDefault();
+      hideTooltip();
+      applyView();
+      announceView();
+    });
     stage.addEventListener('wheel', function (ev) {
       /* The details panel scrolls independently of the graph beneath it. */
       if (ev.target.closest('.tm-panel')) return;
@@ -388,12 +462,14 @@
     }, { passive: false });
 
     stage.addEventListener('pointerdown', function (ev) {
-      /* don't capture gestures that start on a node or the panel — pointer
-         capture would retarget the resulting click and break them */
-      if (ev.target.closest('.tm-node') || ev.target.closest('.tm-panel')) return;
+      if (ev.target.closest('.tm-panel')) return;
+      // Touch has implicit capture. Track drags and pinches on large mobile
+      // targets, leaving capture on the node so a tap still opens details.
+      var node = ev.target.closest('.tm-node');
+      if (node && !(compact && ev.pointerType === 'touch')) return;
       pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-      dragDist = 0;
-      stage.setPointerCapture(ev.pointerId);
+      if (pointers.size === 1) dragDist = 0;
+      if (!node) stage.setPointerCapture(ev.pointerId);
       stage.classList.add('is-panning');
     });
 
@@ -424,7 +500,7 @@
     });
 
     function endPointer(ev) {
-      pointers.delete(ev.pointerId);
+      if (!pointers.delete(ev.pointerId)) return;
       if (pointers.size === 0) stage.classList.remove('is-panning');
       /* a real drag should not count as a click on a node */
       suppressClick = dragDist > 6;
@@ -446,17 +522,23 @@
 
     document.getElementById('tm-zoom-in').addEventListener('click', function () {
       zoomAt(VB_W / 2, VB_H / 2, view.k * 1.3);
+      announceView();
     });
     document.getElementById('tm-zoom-out').addEventListener('click', function () {
       zoomAt(VB_W / 2, VB_H / 2, view.k / 1.3);
+      announceView();
     });
-    document.getElementById('tm-zoom-reset').addEventListener('click', resetView);
+    document.getElementById('tm-zoom-reset').addEventListener('click', function () {
+      resetView();
+      announceView();
+    });
 
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !panel.hidden) {
         ev.preventDefault();
         closePanel();
       }
+      if (ev.key === 'Escape') hideTooltip();
     });
     document.getElementById('tm-panel-close').addEventListener('click', closePanel);
   }
@@ -478,6 +560,7 @@
     Object.keys(nodeEls).forEach(function (id) {
       nodeEls[id].classList.toggle('is-match', matchIds.indexOf(id) !== -1);
     });
+    if (compact && matchIds.length) revealTopic(matchIds[0]);
   }
 
   function initSearch() {

@@ -896,7 +896,10 @@
   background: var(--white);
 }
 
-#bitcoin-experience .bx-fact h4 {
+#bitcoin-experience .bx-fact h3 {
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   margin: 0 0 0.4rem;
   font-size: 0.95rem;
   font-weight: 700;
@@ -970,7 +973,10 @@
   margin-bottom: 0.45rem;
 }
 
-#bitcoin-experience .bx-keys-stephead h4 {
+#bitcoin-experience .bx-keys-stephead h3 {
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   margin: 0;
   flex: 1;
   font-size: 0.92rem;
@@ -1650,14 +1656,17 @@
   background: var(--white);
 }
 
-#bitcoin-experience .bx-vs-col h4 {
+#bitcoin-experience .bx-vs-col h3 {
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   margin: 0 0 0.4rem;
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--link);
 }
 
-#bitcoin-experience .bx-vs-col:last-child h4 {
+#bitcoin-experience .bx-vs-col:last-child h3 {
   color: var(--link);
 }
 
@@ -1759,7 +1768,10 @@
   color: var(--link);
 }
 
-#bitcoin-experience .bx-layer h4 {
+#bitcoin-experience .bx-layer h3 {
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   margin: 0 0 0.4rem;
   font-size: 0.94rem;
   font-weight: 700;

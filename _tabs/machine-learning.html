@@ -28,22 +28,22 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="ml-rail" aria-label="Chapters">
-    <a class="ml-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="ml-rail-dot" href="#what" data-label="What is ML?"><span></span></a>
-    <a class="ml-rail-dot" href="#landscape" data-label="The landscape"><span></span></a>
-    <a class="ml-rail-dot" href="#data" data-label="Data"><span></span></a>
-    <a class="ml-rail-dot" href="#supervised" data-label="Supervised learning"><span></span></a>
-    <a class="ml-rail-dot" href="#unsupervised" data-label="Unsupervised learning"><span></span></a>
-    <a class="ml-rail-dot" href="#reinforcement" data-label="Reinforcement learning"><span></span></a>
-    <a class="ml-rail-dot" href="#training" data-label="Training"><span></span></a>
-    <a class="ml-rail-dot" href="#loss" data-label="Loss functions"><span></span></a>
-    <a class="ml-rail-dot" href="#gradient" data-label="Gradient descent"><span></span></a>
-    <a class="ml-rail-dot" href="#fit" data-label="Over- &amp; underfitting"><span></span></a>
-    <a class="ml-rail-dot" href="#split" data-label="Train / val / test"><span></span></a>
-    <a class="ml-rail-dot" href="#metrics" data-label="Evaluation"><span></span></a>
-    <a class="ml-rail-dot" href="#applications" data-label="Applications"><span></span></a>
-    <a class="ml-rail-dot" href="#misconceptions" data-label="Misconceptions"><span></span></a>
-    <a class="ml-rail-dot" href="#lab" data-label="ML Lab"><span></span></a>
+    <a class="ml-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="ml-rail-dot" href="#what" aria-label="What is ML?"><span></span></a>
+    <a class="ml-rail-dot" href="#landscape" aria-label="The landscape"><span></span></a>
+    <a class="ml-rail-dot" href="#data" aria-label="Data"><span></span></a>
+    <a class="ml-rail-dot" href="#supervised" aria-label="Supervised learning"><span></span></a>
+    <a class="ml-rail-dot" href="#unsupervised" aria-label="Unsupervised learning"><span></span></a>
+    <a class="ml-rail-dot" href="#reinforcement" aria-label="Reinforcement learning"><span></span></a>
+    <a class="ml-rail-dot" href="#training" aria-label="Training"><span></span></a>
+    <a class="ml-rail-dot" href="#loss" aria-label="Loss functions"><span></span></a>
+    <a class="ml-rail-dot" href="#gradient" aria-label="Gradient descent"><span></span></a>
+    <a class="ml-rail-dot" href="#fit" aria-label="Over- &amp; underfitting"><span></span></a>
+    <a class="ml-rail-dot" href="#split" aria-label="Train / val / test"><span></span></a>
+    <a class="ml-rail-dot" href="#metrics" aria-label="Evaluation"><span></span></a>
+    <a class="ml-rail-dot" href="#applications" aria-label="Applications"><span></span></a>
+    <a class="ml-rail-dot" href="#misconceptions" aria-label="Misconceptions"><span></span></a>
+    <a class="ml-rail-dot" href="#lab" aria-label="ML Lab"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -256,7 +256,8 @@ extra_js:
         you give it. The dashed curve is the <em>true</em> relationship the
         model is trying to discover. Click the plot to add your own houses.
       </p>
-      <canvas id="ml-data-canvas" class="ml-canvas" aria-hidden="true"></canvas>
+      <canvas id="ml-data-canvas" class="ml-canvas"
+              aria-label="House prices. Add a sale by floor area and price to refit the line."></canvas>
       <div class="ml-ctrl-row">
         <button class="ml-btn" id="ml-data-noise" type="button">Add noise</button>
         <button class="ml-btn" id="ml-data-outlier" type="button">Add an outlier</button>
@@ -327,7 +328,8 @@ extra_js:
         <button class="ml-btn" id="ml-sup-sample" type="button">+15 labeled examples</button>
         <button class="ml-btn ml-btn-ghost" id="ml-sup-clear" type="button">Clear</button>
       </div>
-      <canvas id="ml-sup-canvas" class="ml-canvas ml-canvas-tall" aria-hidden="true"></canvas>
+      <canvas id="ml-sup-canvas" class="ml-canvas ml-canvas-tall"
+              aria-label="Spam training plot. Add a labeled email by its levels of shouty words and links."></canvas>
       <div class="ml-stat-row" aria-live="polite">
         <span class="ml-stat">Labeled examples <output id="ml-sup-n">0</output></span>
         <span class="ml-stat">Training accuracy <output id="ml-sup-acc">&mdash;</output></span>
@@ -541,7 +543,8 @@ extra_js:
         <button class="ml-btn" id="ml-loss-good" type="button">Low loss</button>
         <button class="ml-btn" id="ml-loss-anim" type="button">Watch loss improve</button>
       </div>
-      <canvas id="ml-loss-canvas" class="ml-canvas" aria-hidden="true"></canvas>
+      <canvas id="ml-loss-canvas" class="ml-canvas"
+              aria-label="Mean squared error. Adjust the fitted line or either endpoint."></canvas>
       <div class="ml-stat-row" aria-live="polite">
         <span class="ml-stat">Loss (mean squared error) <output id="ml-loss-val">&mdash;</output></span>
         <span class="ml-stat">Your best <output id="ml-loss-best">&mdash;</output></span>
@@ -594,7 +597,8 @@ extra_js:
         <button class="ml-btn ml-btn-primary" id="ml-gd-run" type="button">Run descent</button>
         <button class="ml-btn ml-btn-ghost" id="ml-gd-reset" type="button">Reset</button>
       </div>
-      <canvas id="ml-gd-canvas" class="ml-canvas ml-canvas-tall" aria-hidden="true"></canvas>
+      <canvas id="ml-gd-canvas" class="ml-canvas ml-canvas-tall"
+              aria-label="Gradient descent landscape. Place the ball at the starting position."></canvas>
       <div class="ml-stat-row" aria-live="polite">
         <span class="ml-stat">Steps taken <output id="ml-gd-taken">0</output></span>
         <span class="ml-stat">Final loss <output id="ml-gd-loss">&mdash;</output></span>

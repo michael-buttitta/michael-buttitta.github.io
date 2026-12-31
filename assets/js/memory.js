@@ -160,7 +160,6 @@
     if (!dots.length) { return; }
     var byId = {};
     dots.forEach(function (dot) {
-      dot.setAttribute('aria-label', dot.getAttribute('data-label') || 'Section');
       byId[dot.getAttribute('href').slice(1)] = dot;
     });
     var sections = Object.keys(byId)

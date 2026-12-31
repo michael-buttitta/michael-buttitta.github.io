@@ -28,21 +28,21 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="net-rail" aria-label="Chapters">
-    <a class="net-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="net-rail-dot" href="#bigpicture" data-label="What is the Internet?"><span></span></a>
-    <a class="net-rail-dot" href="#dns" data-label="DNS"><span></span></a>
-    <a class="net-rail-dot" href="#ip" data-label="IP addresses"><span></span></a>
-    <a class="net-rail-dot" href="#routing" data-label="Routers &amp; ISPs"><span></span></a>
-    <a class="net-rail-dot" href="#packets" data-label="Packets"><span></span></a>
-    <a class="net-rail-dot" href="#tcpudp" data-label="TCP vs UDP"><span></span></a>
-    <a class="net-rail-dot" href="#tls" data-label="HTTPS &amp; TLS"><span></span></a>
-    <a class="net-rail-dot" href="#cdn" data-label="CDNs"><span></span></a>
-    <a class="net-rail-dot" href="#lb" data-label="Load balancers"><span></span></a>
-    <a class="net-rail-dot" href="#datacenter" data-label="Data centers"><span></span></a>
-    <a class="net-rail-dot" href="#rendering" data-label="Browser rendering"><span></span></a>
-    <a class="net-rail-dot" href="#speed" data-label="Why sites are fast"><span></span></a>
-    <a class="net-rail-dot" href="#myths" data-label="Misconceptions"><span></span></a>
-    <a class="net-rail-dot" href="#simulator" data-label="Request simulator"><span></span></a>
+    <a class="net-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="net-rail-dot" href="#bigpicture" aria-label="What is the Internet?"><span></span></a>
+    <a class="net-rail-dot" href="#dns" aria-label="DNS"><span></span></a>
+    <a class="net-rail-dot" href="#ip" aria-label="IP addresses"><span></span></a>
+    <a class="net-rail-dot" href="#routing" aria-label="Routers &amp; ISPs"><span></span></a>
+    <a class="net-rail-dot" href="#packets" aria-label="Packets"><span></span></a>
+    <a class="net-rail-dot" href="#tcpudp" aria-label="TCP vs UDP"><span></span></a>
+    <a class="net-rail-dot" href="#tls" aria-label="HTTPS &amp; TLS"><span></span></a>
+    <a class="net-rail-dot" href="#cdn" aria-label="CDNs"><span></span></a>
+    <a class="net-rail-dot" href="#lb" aria-label="Load balancers"><span></span></a>
+    <a class="net-rail-dot" href="#datacenter" aria-label="Data centers"><span></span></a>
+    <a class="net-rail-dot" href="#rendering" aria-label="Browser rendering"><span></span></a>
+    <a class="net-rail-dot" href="#speed" aria-label="Why sites are fast"><span></span></a>
+    <a class="net-rail-dot" href="#myths" aria-label="Misconceptions"><span></span></a>
+    <a class="net-rail-dot" href="#simulator" aria-label="Request simulator"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -309,8 +309,8 @@ extra_js:
     </p>
 
     <div class="net-panel" data-net-reveal>
-      <canvas id="net-route-canvas" class="net-canvas net-canvas-tall" role="img"
-        aria-label="Interactive network of routers between a home and a data center. Packets hop between routers; clicking a router disables it and traffic reroutes."></canvas>
+      <canvas id="net-route-canvas" class="net-canvas net-canvas-tall"
+              aria-label="Routing network. Disable or repair routers to change the path between home and the data center."></canvas>
       <div class="net-panel-controls">
         <button type="button" class="net-btn" id="net-route-send">Stream packets</button>
         <label class="net-check"><input type="checkbox" id="net-route-congestion"> Congest the fast path</label>
@@ -355,11 +355,11 @@ extra_js:
     </p>
 
     <div class="net-panel" data-net-reveal>
-      <canvas id="net-packet-canvas" class="net-canvas" role="img"
-        aria-label="Animation of a web page divided into numbered packets that travel along different paths and are reassembled in order at the destination. Packets can be clicked to inspect their headers."></canvas>
+      <canvas id="net-packet-canvas" class="net-canvas"
+              aria-label="Packet inspector. Explore twelve packets numbered 0 through 11 as a page is reassembled."></canvas>
       <div class="net-panel-controls">
         <button type="button" class="net-btn" id="net-packet-replay">Replay</button>
-        <p class="net-panel-status" id="net-packet-hint">Click a packet in flight to inspect it.</p>
+        <p class="net-panel-status" id="net-packet-hint">Click a moving or delivered packet, or use the arrow keys and Enter to inspect it.</p>
       </div>
       <div class="net-packet-inspect" id="net-packet-inspect" aria-live="polite" hidden></div>
       <p class="net-caption">

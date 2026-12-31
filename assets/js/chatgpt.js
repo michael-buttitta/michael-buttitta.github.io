@@ -675,7 +675,7 @@
           bar.style.height = Math.round(4 + rng() * 18) + 'px';
           emb.appendChild(bar);
         }
-        embEl.appendChild(emb);
+        window.exhibitAppendToken(embEl, emb);
       });
       countEl.textContent = text.length + ' characters → ' + toks.length +
         ' tokens' + (toks.length ? ' (␣ marks a leading space — part of the token)' : '');
@@ -799,31 +799,41 @@
       return best;
     }
 
+    var word = 0;
+    function inspectWord(p) {
+      hover = p;
+      draw();
+      if (hover) {
+        word = points.indexOf(hover);
+        var names = nearest(hover, 3).map(function (r) { return r.q.w; }).join(', ');
+        info.textContent = '“' + hover.w + '” — nearest neighbors: ' + names + '.';
+      } else {
+        info.textContent = 'Hover, tap or use the arrow keys to explore words.';
+      }
+    }
     canvas.addEventListener('mousemove', function (ev) {
       var p = pick(ev.clientX, ev.clientY);
-      if (p !== hover) {
-        hover = p;
-        draw();
-        if (p) {
-          var names = nearest(p, 3).map(function (r) { return r.q.w; }).join(', ');
-          info.textContent = '“' + p.w + '” — nearest neighbors: ' + names + '.';
-        } else {
-          info.textContent = 'Hover or tap a word to see its nearest neighbors.';
-        }
-      }
+      if (p !== hover) { inspectWord(p); }
       canvas.style.cursor = p ? 'pointer' : 'default';
     });
     canvas.addEventListener('click', function (ev) {
-      hover = pick(ev.clientX, ev.clientY);
-      draw();
-      if (hover) {
-        var names = nearest(hover, 3).map(function (r) { return r.q.w; }).join(', ');
-        info.textContent = '“' + hover.w + '” — nearest neighbors: ' + names + '.';
-      }
+      inspectWord(pick(ev.clientX, ev.clientY));
     });
     canvas.addEventListener('mouseleave', function () {
       hover = null;
       draw();
+    });
+
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows browse words. Enter or Space shows neighbors. Escape clears the highlight.',
+      move: function (dx, dy) {
+        word = (word + dx + dy + points.length) % points.length;
+        inspectWord(points[word]);
+      },
+      activate: function () { inspectWord(points[word]); },
+      escape: function () { inspectWord(null); },
+      point: function () { return px(points[word]); },
+      describe: function () { return points[word].w + ', ' + points[word].g + '.'; }
     });
 
     draw();

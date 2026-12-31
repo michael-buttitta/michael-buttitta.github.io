@@ -30,21 +30,21 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="llm-rail" aria-label="Chapters">
-    <a class="llm-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="llm-rail-dot" href="#what" data-label="What is a language model?"><span></span></a>
-    <a class="llm-rail-dot" href="#tokens" data-label="Tokens"><span></span></a>
-    <a class="llm-rail-dot" href="#embeddings" data-label="Embeddings"><span></span></a>
-    <a class="llm-rail-dot" href="#position" data-label="Positional encoding"><span></span></a>
-    <a class="llm-rail-dot" href="#attention" data-label="Self-attention"><span></span></a>
-    <a class="llm-rail-dot" href="#heads" data-label="Multi-head attention"><span></span></a>
-    <a class="llm-rail-dot" href="#blocks" data-label="Transformer blocks"><span></span></a>
-    <a class="llm-rail-dot" href="#context" data-label="Context windows"><span></span></a>
-    <a class="llm-rail-dot" href="#training" data-label="Training vs. inference"><span></span></a>
-    <a class="llm-rail-dot" href="#sampling" data-label="Sampling"><span></span></a>
-    <a class="llm-rail-dot" href="#hallucinations" data-label="Hallucinations"><span></span></a>
-    <a class="llm-rail-dot" href="#scale" data-label="Scaling"><span></span></a>
-    <a class="llm-rail-dot" href="#beyond" data-label="Beyond the transformer"><span></span></a>
-    <a class="llm-rail-dot" href="#lab" data-label="Transformer Lab"><span></span></a>
+    <a class="llm-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="llm-rail-dot" href="#what" aria-label="What is a language model?"><span></span></a>
+    <a class="llm-rail-dot" href="#tokens" aria-label="Tokens"><span></span></a>
+    <a class="llm-rail-dot" href="#embeddings" aria-label="Embeddings"><span></span></a>
+    <a class="llm-rail-dot" href="#position" aria-label="Positional encoding"><span></span></a>
+    <a class="llm-rail-dot" href="#attention" aria-label="Self-attention"><span></span></a>
+    <a class="llm-rail-dot" href="#heads" aria-label="Multi-head attention"><span></span></a>
+    <a class="llm-rail-dot" href="#blocks" aria-label="Transformer blocks"><span></span></a>
+    <a class="llm-rail-dot" href="#context" aria-label="Context windows"><span></span></a>
+    <a class="llm-rail-dot" href="#training" aria-label="Training vs. inference"><span></span></a>
+    <a class="llm-rail-dot" href="#sampling" aria-label="Sampling"><span></span></a>
+    <a class="llm-rail-dot" href="#hallucinations" aria-label="Hallucinations"><span></span></a>
+    <a class="llm-rail-dot" href="#scale" aria-label="Scaling"><span></span></a>
+    <a class="llm-rail-dot" href="#beyond" aria-label="Beyond the transformer"><span></span></a>
+    <a class="llm-rail-dot" href="#lab" aria-label="Transformer Lab"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -291,11 +291,12 @@ extra_js:
         to measure distances from anywhere.
       </p>
       <div class="llm-duo llm-duo-emb">
-        <canvas id="llm-emb-canvas" class="llm-canvas llm-canvas-tall" aria-label="2D map of word embeddings; interactive"></canvas>
+        <canvas id="llm-emb-canvas" class="llm-canvas llm-canvas-tall"
+              aria-label="Word embedding map. Inspect neighbors, compare words or move them on the projection."></canvas>
         <div class="llm-side-panel">
           <p class="llm-panel-h">Inspector</p>
           <div id="llm-emb-panel" aria-live="polite">
-            <p class="llm-why-hint">Click any word on the map.</p>
+            <p class="llm-why-hint">Select any word on the map.</p>
           </div>
           <div class="llm-ctrl-row">
             <button class="llm-btn llm-btn-ghost" id="llm-emb-clear" type="button">Clear selection</button>
@@ -371,10 +372,11 @@ extra_js:
           is the sinusoidal value that gets <em>added</em> to whatever token
           sits there. Every row is unique, nearby rows are similar &mdash;
           which is exactly what lets the model judge both order and distance.
-          Click a row to see its raw numbers.
+          Select a row to see its raw numbers.
         </p>
-        <canvas id="llm-pos-canvas" class="llm-canvas llm-canvas-heat" aria-label="Heatmap of sinusoidal positional encodings; click a row to inspect"></canvas>
-        <div class="llm-matrix-scroll"><table class="llm-matrix" id="llm-pos-table"></table></div>
+        <canvas id="llm-pos-canvas" class="llm-canvas llm-canvas-heat"
+              aria-label="Sinusoidal positional encoding heatmap. Inspect positions 0 through 15."></canvas>
+        <div class="llm-matrix-scroll" role="region" aria-label="Selected position values"><table class="llm-matrix" id="llm-pos-table"></table></div>
       </div>
     </div>
 
@@ -557,14 +559,14 @@ extra_js:
         <button class="llm-btn llm-btn-ghost" id="llm-block-play" type="button">Autoplay</button>
       </div>
       <ol class="llm-block-stages" id="llm-block-stages">
-        <li data-stage="0"><span>Input</span><small>embeddings + position</small></li>
-        <li data-stage="1"><span>LayerNorm</span><small>steady the scale</small></li>
-        <li data-stage="2"><span>Attention</span><small>tokens exchange info</small></li>
-        <li data-stage="3"><span>+ Residual</span><small>add back the input</small></li>
-        <li data-stage="4"><span>LayerNorm</span><small>steady again</small></li>
-        <li data-stage="5"><span>Feed-forward</span><small>per-token processing</small></li>
-        <li data-stage="6"><span>+ Residual</span><small>add back again</small></li>
-        <li data-stage="7"><span>Output</span><small>into the next block</small></li>
+        <li><button type="button" data-stage="0"><span>Input</span><small>embeddings + position</small></button></li>
+        <li><button type="button" data-stage="1"><span>LayerNorm</span><small>steady the scale</small></button></li>
+        <li><button type="button" data-stage="2"><span>Attention</span><small>tokens exchange info</small></button></li>
+        <li><button type="button" data-stage="3"><span>+ Residual</span><small>add back the input</small></button></li>
+        <li><button type="button" data-stage="4"><span>LayerNorm</span><small>steady again</small></button></li>
+        <li><button type="button" data-stage="5"><span>Feed-forward</span><small>per-token processing</small></button></li>
+        <li><button type="button" data-stage="6"><span>+ Residual</span><small>add back again</small></button></li>
+        <li><button type="button" data-stage="7"><span>Output</span><small>into the next block</small></button></li>
       </ol>
       <canvas id="llm-block-canvas" class="llm-canvas llm-canvas-heat" aria-label="Activation heatmap at the selected stage"></canvas>
       <p class="llm-widget-note" id="llm-block-note" aria-live="polite"></p>

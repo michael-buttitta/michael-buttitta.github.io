@@ -28,21 +28,21 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="bc-rail" aria-label="Chapters">
-    <a class="bc-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="bc-rail-dot" href="#trust" data-label="The trust problem"><span></span></a>
-    <a class="bc-rail-dot" href="#history" data-label="Timeline"><span></span></a>
-    <a class="bc-rail-dot" href="#systems" data-label="Centralized vs decentralized"><span></span></a>
-    <a class="bc-rail-dot" href="#anatomy" data-label="What is a blockchain?"><span></span></a>
-    <a class="bc-rail-dot" href="#hashing" data-label="Hashing"><span></span></a>
-    <a class="bc-rail-dot" href="#tamper" data-label="Why blocks are secure"><span></span></a>
-    <a class="bc-rail-dot" href="#consensus" data-label="Distributed consensus"><span></span></a>
-    <a class="bc-rail-dot" href="#mechanisms" data-label="Consensus mechanisms"><span></span></a>
-    <a class="bc-rail-dot" href="#pubpriv" data-label="Public vs private"><span></span></a>
-    <a class="bc-rail-dot" href="#contracts" data-label="Smart contracts"><span></span></a>
-    <a class="bc-rail-dot" href="#adoption" data-label="Real-world adoption"><span></span></a>
-    <a class="bc-rail-dot" href="#whennot" data-label="When NOT to use it"><span></span></a>
-    <a class="bc-rail-dot" href="#myths" data-label="Misconceptions"><span></span></a>
-    <a class="bc-rail-dot" href="#playground" data-label="Blockchain builder"><span></span></a>
+    <a class="bc-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="bc-rail-dot" href="#trust" aria-label="The trust problem"><span></span></a>
+    <a class="bc-rail-dot" href="#history" aria-label="Timeline"><span></span></a>
+    <a class="bc-rail-dot" href="#systems" aria-label="Centralized vs decentralized"><span></span></a>
+    <a class="bc-rail-dot" href="#anatomy" aria-label="What is a blockchain?"><span></span></a>
+    <a class="bc-rail-dot" href="#hashing" aria-label="Hashing"><span></span></a>
+    <a class="bc-rail-dot" href="#tamper" aria-label="Why blocks are secure"><span></span></a>
+    <a class="bc-rail-dot" href="#consensus" aria-label="Distributed consensus"><span></span></a>
+    <a class="bc-rail-dot" href="#mechanisms" aria-label="Consensus mechanisms"><span></span></a>
+    <a class="bc-rail-dot" href="#pubpriv" aria-label="Public vs private"><span></span></a>
+    <a class="bc-rail-dot" href="#contracts" aria-label="Smart contracts"><span></span></a>
+    <a class="bc-rail-dot" href="#adoption" aria-label="Real-world adoption"><span></span></a>
+    <a class="bc-rail-dot" href="#whennot" aria-label="When NOT to use it"><span></span></a>
+    <a class="bc-rail-dot" href="#myths" aria-label="Misconceptions"><span></span></a>
+    <a class="bc-rail-dot" href="#playground" aria-label="Blockchain builder"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -331,39 +331,39 @@ extra_js:
 
     <div class="bc-fieldgrid" data-bc-reveal>
       <div class="bc-field">
-        <h4>Transactions</h4>
+        <h3>Transactions</h3>
         <p>The payload: transfers, records, or events. Real systems bundle
         hundreds or thousands per block and summarize them with a
         <em>Merkle tree</em> &mdash; a hash of hashes that lets anyone prove a
         single transaction is included without downloading the whole block.</p>
       </div>
       <div class="bc-field">
-        <h4>Timestamp</h4>
+        <h3>Timestamp</h3>
         <p>When the block was produced. Nodes tolerate small clock drift, so
         blockchain time is approximate &mdash; good enough for ordering
         blocks, not for stopwatches.</p>
       </div>
       <div class="bc-field">
-        <h4>Previous hash</h4>
+        <h3>Previous hash</h3>
         <p>The fingerprint of the parent block. This is the
         &ldquo;chain&rdquo;: change any historical block and every descendant&rsquo;s
         link breaks, as you will see two chapters from now.</p>
       </div>
       <div class="bc-field">
-        <h4>Nonce</h4>
+        <h3>Nonce</h3>
         <p>A number the block producer is free to vary. In proof-of-work
         systems, miners grind through nonces until the block&rsquo;s hash
         satisfies a difficulty target. In other systems it plays a smaller
         role &mdash; here, think of it as the adjustable dial.</p>
       </div>
       <div class="bc-field">
-        <h4>Current hash</h4>
+        <h3>Current hash</h3>
         <p>The SHA-256 fingerprint of everything above. It is not stored
         <em>in</em> the block so much as derived <em>from</em> it &mdash;
         recompute it any time to check that nothing changed.</p>
       </div>
       <div class="bc-field">
-        <h4>Where does it live?</h4>
+        <h3>Where does it live?</h3>
         <p>On every node&rsquo;s disk, in full. A ledger replicated to
         thousands of machines is the opposite of a normal database&rsquo;s
         &ldquo;store it once&rdquo; economics &mdash; the
@@ -414,25 +414,25 @@ extra_js:
 
     <div class="bc-fieldgrid" data-bc-reveal>
       <div class="bc-field">
-        <h4>Deterministic</h4>
+        <h3>Deterministic</h3>
         <p>The same input always produces the same hash, on any machine, in
         any decade. That is what lets thousands of independent nodes check
         each other&rsquo;s work.</p>
       </div>
       <div class="bc-field">
-        <h4>One-way</h4>
+        <h3>One-way</h3>
         <p>Going from input to hash is fast; going from hash back to input is
         computationally infeasible. The only known way is guessing inputs
         until one matches.</p>
       </div>
       <div class="bc-field">
-        <h4>Avalanche effect</h4>
+        <h3>Avalanche effect</h3>
         <p>A one-bit change to the input flips, on average, half of the
         output bits. Similar inputs give wildly different hashes, so you
         cannot &ldquo;sneak up&rdquo; on a target hash by tweaking.</p>
       </div>
       <div class="bc-field">
-        <h4>Integrity checking</h4>
+        <h3>Integrity checking</h3>
         <p>Publish a file&rsquo;s hash and anyone can later verify the file
         was not altered &mdash; recompute and compare. A blockchain applies
         this idea to an entire ledger, block by block.</p>
@@ -527,19 +527,19 @@ extra_js:
 
     <div class="bc-fieldgrid" data-bc-reveal>
       <div class="bc-field">
-        <h4>Why every node keeps a full copy</h4>
+        <h3>Why every node keeps a full copy</h3>
         <p>If you only trust your own disk, you never have to ask anyone what
         the ledger says. Replication is the price of removing the trusted
         middleman &mdash; storage is spent to buy independence.</p>
       </div>
       <div class="bc-field">
-        <h4>Validation before gossip</h4>
+        <h3>Validation before gossip</h3>
         <p>Nodes do not blindly forward data. Each one checks signatures,
         balances, and rules first, and drops anything invalid. Bad
         transactions die within a hop or two.</p>
       </div>
       <div class="bc-field">
-        <h4>Forks are normal</h4>
+        <h3>Forks are normal</h3>
         <p>Two block producers can succeed at nearly the same moment, briefly
         splitting the network into two histories. The rule
         &ldquo;follow the chain with the most accumulated work (or
@@ -547,7 +547,7 @@ extra_js:
         recent blocks are treated as tentative and older ones as settled.</p>
       </div>
       <div class="bc-field">
-        <h4>Byzantine fault tolerance</h4>
+        <h3>Byzantine fault tolerance</h3>
         <p>The deep problem here is agreeing when some participants may lie
         or fail arbitrarily &mdash; computer science calls these
         <em>Byzantine faults</em>. Every consensus mechanism in the next

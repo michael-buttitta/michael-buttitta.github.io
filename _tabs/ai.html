@@ -28,20 +28,20 @@ extra_js:
 
   <!-- Chapter rail (desktop) -->
   <nav class="ai-rail" aria-label="Chapters">
-    <a class="ai-rail-dot" href="#top" data-label="Top"><span></span></a>
-    <a class="ai-rail-dot" href="#intelligence" data-label="What is intelligence?"><span></span></a>
-    <a class="ai-rail-dot" href="#history" data-label="A brief history"><span></span></a>
-    <a class="ai-rail-dot" href="#map" data-label="The map of AI"><span></span></a>
-    <a class="ai-rail-dot" href="#rules" data-label="Rule-based AI"><span></span></a>
-    <a class="ai-rail-dot" href="#ai-search" data-label="Search &amp; planning"><span></span></a>
-    <a class="ai-rail-dot" href="#ml" data-label="Machine learning"><span></span></a>
-    <a class="ai-rail-dot" href="#deep" data-label="Deep learning"><span></span></a>
-    <a class="ai-rail-dot" href="#rl" data-label="Reinforcement learning"><span></span></a>
-    <a class="ai-rail-dot" href="#generative" data-label="Generative AI"><span></span></a>
-    <a class="ai-rail-dot" href="#everyday" data-label="AI in everyday life"><span></span></a>
-    <a class="ai-rail-dot" href="#limits" data-label="Limitations"><span></span></a>
-    <a class="ai-rail-dot" href="#future" data-label="The future"><span></span></a>
-    <a class="ai-rail-dot" href="#explorer" data-label="AI Explorer"><span></span></a>
+    <a class="ai-rail-dot" href="#top" aria-label="Top"><span></span></a>
+    <a class="ai-rail-dot" href="#intelligence" aria-label="What is intelligence?"><span></span></a>
+    <a class="ai-rail-dot" href="#history" aria-label="A brief history"><span></span></a>
+    <a class="ai-rail-dot" href="#map" aria-label="The map of AI"><span></span></a>
+    <a class="ai-rail-dot" href="#rules" aria-label="Rule-based AI"><span></span></a>
+    <a class="ai-rail-dot" href="#ai-search" aria-label="Search &amp; planning"><span></span></a>
+    <a class="ai-rail-dot" href="#ml" aria-label="Machine learning"><span></span></a>
+    <a class="ai-rail-dot" href="#deep" aria-label="Deep learning"><span></span></a>
+    <a class="ai-rail-dot" href="#rl" aria-label="Reinforcement learning"><span></span></a>
+    <a class="ai-rail-dot" href="#generative" aria-label="Generative AI"><span></span></a>
+    <a class="ai-rail-dot" href="#everyday" aria-label="AI in everyday life"><span></span></a>
+    <a class="ai-rail-dot" href="#limits" aria-label="Limitations"><span></span></a>
+    <a class="ai-rail-dot" href="#future" aria-label="The future"><span></span></a>
+    <a class="ai-rail-dot" href="#explorer" aria-label="AI Explorer"><span></span></a>
   </nav>
 
   <!-- ================================================================
@@ -529,7 +529,7 @@ extra_js:
         <button type="button" id="ai-search-maze" class="ai-btn ai-btn-ghost">New maze</button>
       </div>
       <canvas id="ai-search-canvas" class="ai-canvas ai-canvas-tall"
-              aria-label="Interactive pathfinding grid. A start cell and a goal cell sit in a maze of walls. Running a search animates the cells each algorithm explores and then traces the path it found. Clicking cells toggles walls."></canvas>
+              aria-label="Pathfinding maze editor. Change walls between the fixed start and goal."></canvas>
       <div class="ai-statrow" id="ai-search-stats">
         <div class="ai-stat"><span class="ai-stat-label">Cells explored</span><span class="ai-stat-val" id="ai-search-explored">&ndash;</span></div>
         <div class="ai-stat"><span class="ai-stat-label">Path length</span><span class="ai-stat-val" id="ai-search-plen">&ndash;</span></div>
@@ -589,14 +589,14 @@ extra_js:
     <div class="ai-panel" data-ai-reveal>
       <div class="ai-panel-controls" role="group" aria-label="Classifier controls">
         <button type="button" id="ai-ml-train" class="ai-btn ai-btn-primary">Train</button>
-        <span class="ai-seg" role="group" aria-label="Class of point to add on click">
+        <span class="ai-seg" role="group" aria-label="Class of point to add">
           <button type="button" class="ai-seg-btn is-active" id="ai-ml-addcat" aria-pressed="true">Add <span class="ai-dot ai-dot-sky"></span> cat</button>
           <button type="button" class="ai-seg-btn" id="ai-ml-adddog" aria-pressed="false">Add <span class="ai-dot ai-dot-amber"></span> dog</button>
         </span>
         <button type="button" id="ai-ml-reset" class="ai-btn ai-btn-ghost">Reset data</button>
       </div>
       <canvas id="ai-ml-canvas" class="ai-canvas"
-              aria-label="Interactive scatter plot of two classes of points with axes for weight and ear length. Pressing Train animates a decision boundary line rotating and shifting as a perceptron learns to separate the classes. Clicking adds new training points."></canvas>
+              aria-label="Cat and dog training plot. Add an example by weight and ear length."></canvas>
       <div class="ai-statrow">
         <div class="ai-stat"><span class="ai-stat-label">Pipeline stage</span><span class="ai-stat-val" id="ai-ml-stage">Data</span></div>
         <div class="ai-stat"><span class="ai-stat-label">Training passes</span><span class="ai-stat-val" id="ai-ml-epochs">&ndash;</span></div>

@@ -14,6 +14,82 @@ window.exhibitColors = (() => {
   };
 })();
 
-for (const link of document.querySelectorAll('nav a[data-label]')) {
-  link.setAttribute('aria-label', link.dataset.label);
-}
+// Keep the keyboard cursor separate from the bitmap so animation frames
+// cannot erase it. Each exhibit maps its own data coordinates to CSS pixels.
+window.exhibitCanvasKeys = (canvas, controls) => {
+  const wrap = document.createElement('div');
+  const cursor = document.createElement('span');
+  const help = document.createElement('div');
+  const status = document.createElement('strong');
+  wrap.className = 'canvas-control';
+  cursor.className = 'canvas-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  help.className = 'canvas-help';
+  help.id = canvas.id + '-help';
+  status.setAttribute('role', 'status');
+  help.append(controls.hint + ' ', status);
+  canvas.before(wrap);
+  wrap.append(canvas, cursor, help);
+
+  // Scope raw arrow keys to this single custom control. Tab still exits.
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'application');
+  canvas.setAttribute('aria-describedby', help.id);
+
+  function refresh() {
+    if (document.activeElement !== canvas) return;
+    const point = controls.point();
+    if (!point) return;
+    cursor.style.left = point.x + 'px';
+    cursor.style.top = point.y + 'px';
+    const text = controls.describe();
+    if (status.textContent !== text) status.textContent = text;
+  }
+
+  canvas.addEventListener('focus', refresh);
+  canvas.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    const key = event.key;
+    const dx = Number(key === 'ArrowRight') - Number(key === 'ArrowLeft');
+    const dy = Number(key === 'ArrowDown') - Number(key === 'ArrowUp');
+    if (dx || dy) {
+      controls.move(dx, dy, event.shiftKey);
+    } else if (key === 'Enter' || key === ' ') {
+      if (!event.repeat) controls.activate();
+    } else if (key === 'Escape') {
+      controls.escape();
+    } else {
+      return;
+    }
+    event.preventDefault();
+    refresh();
+  });
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => requestAnimationFrame(refresh)).observe(canvas);
+  } else {
+    window.addEventListener('resize', refresh);
+  }
+};
+
+// Keep native hover titles, with just one Tab stop per set of token details.
+window.exhibitAppendToken = (row, token) => {
+  if (token.title) {
+    token.tabIndex = row.querySelector('[title]') ? -1 : 0;
+    token.classList.add('token-detail');
+    token.setAttribute('role', 'group');
+    token.setAttribute('aria-label', token.textContent + ' ' + token.title + '. Use left and right arrows for more.');
+    token.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const items = Array.from(row.querySelectorAll('[title]'));
+      const next = items[items.indexOf(token) + (event.key === 'ArrowLeft' ? -1 : 1)];
+      if (next) {
+        token.tabIndex = -1;
+        next.tabIndex = 0;
+        next.focus();
+      }
+    });
+  }
+  row.appendChild(token);
+};

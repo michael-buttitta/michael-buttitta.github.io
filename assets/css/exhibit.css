@@ -101,7 +101,7 @@
   #main [class$="-rail-dot"]:is(:hover, :focus-visible) span { background: var(--ink); }
   #main [class$="-rail-dot"]:focus-visible { outline-offset: -4px; }
   #main [class$="-rail-dot"]:is(:hover, :focus-visible)::after {
-    content: attr(data-label);
+    content: attr(aria-label);
     position: fixed;
     right: 44px;
     background: var(--ink);
@@ -168,4 +168,49 @@ small { color: var(--muted); font: 500 14px/1.5 var(--mono); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   #main :is(button, a[class*="-btn"]):active, button:active { transform: none; }
+}
+
+/* The ring and key guide appear only for keyboard focus. */
+.canvas-control { position: relative; min-width: 0; }
+.canvas-cursor {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--white), inset 0 0 0 2px var(--white);
+}
+canvas:focus-visible + .canvas-cursor { display: block; }
+.canvas-help {
+  margin-block: 8px;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--ink);
+}
+canvas:not(:focus-visible) ~ .canvas-help, .exhibit-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* These controls sit inside clipped groups. */
+#main :is(.ml-seg-btn, .ai-seg-btn, .llm-seg-btn, .token-detail):focus-visible {
+  outline-offset: -3px;
+}
+#main .token-detail:focus-visible {
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  padding: 8px;
+}
+#main .token-detail:focus-visible::after {
+  content: " ← " attr(title) " →";
+  color: var(--ink);
+  font: 400 14px/1.5 var(--sans);
 }

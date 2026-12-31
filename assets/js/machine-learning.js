@@ -622,9 +622,24 @@
       var mx = e.clientX - rect.left, my = e.clientY - rect.top;
       var x = X0 + (mx - pad) / (cv.state.w - 2 * pad) * (X1 - X0);
       var y = Y0 + (cv.state.h - pad - my) / (cv.state.h - 2 * pad) * (Y1 - Y0);
+      addHouse(x, y);
+    });
+    function addHouse(x, y) {
       if (x < X0 || x > X1 || y < Y0 || y > Y1) { return; }
       pts.push({ x: x, y: y, kind: 'clean' });
       draw();
+    }
+    var area = 125, price = 325;
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows change area and price. Shift takes larger steps. Enter or Space adds a house. Escape centers the cursor.',
+      move: function (dx, dy, fast) {
+        area = clamp(area + dx * (fast ? 10 : 1), X0, X1);
+        price = clamp(price - dy * (fast ? 25 : 1), Y0, Y1);
+      },
+      activate: function () { addHouse(area, price); },
+      escape: function () { area = 125; price = 325; },
+      point: function () { return { x: px(area, cv.state.w, 34), y: py(price, cv.state.h, 34) }; },
+      describe: function () { return area + ' m², $' + (price * 1000).toLocaleString('en-US') + '.'; }
     });
 
     var bNoise = $('#ml-data-noise');
@@ -767,44 +782,70 @@
       ctx.fillStyle = C.sky;
       ctx.fillText('● legit', pad + 60, pad + 16);
 
-      if (outN) { outN.textContent = String(pts.length); }
+      if (outN && outN.textContent !== String(pts.length)) { outN.textContent = String(pts.length); }
       if (outAcc) {
+        var accuracy = '—';
         if (pts.length >= 2) {
           var ok = 0;
           pts.forEach(function (p) { if ((predict(p.x, p.y) > 0.5 ? 1 : 0) === p.label) { ok++; } });
-          outAcc.textContent = fmt(100 * ok / pts.length, 0) + '%';
-        } else {
-          outAcc.textContent = '—';
+          accuracy = fmt(100 * ok / pts.length, 0) + '%';
         }
+        if (outAcc.textContent !== accuracy) { outAcc.textContent = accuracy; }
       }
     }
 
-    /* continuous background training while visible */
+    /* With reduced motion, fit in one batch after each edit. */
+    function fitExamples() {
+      if (reduced()) { trainEpochs(300); }
+      draw();
+    }
     var loop = makeLoop(function () {
+      if (reduced()) { loop.stop(); fitExamples(); return; }
       if (pts.length >= 2) {
         trainEpochs(30);
         draw();
       }
     });
-    onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
+    onScreen(canvas, function () { if (!reduced()) { loop.start(); } }, function () { loop.stop(); });
 
     canvas.addEventListener('click', function (e) {
       var rect = canvas.getBoundingClientRect();
       var pad = 34;
       var x = (e.clientX - rect.left - pad) / (cv.state.w - 2 * pad);
       var y = 1 - (e.clientY - rect.top - pad) / (cv.state.h - 2 * pad);
+      addEmail(x, y);
+    });
+    function addEmail(x, y) {
       if (x < 0 || x > 1 || y < 0 || y > 1) { return; }
       pts.push({ x: x, y: y, label: currentClass });
-      draw();
+      fitExamples();
+    }
+
+    var words = 50, links = 50;
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows change the two features. Shift takes larger steps. Enter or Space adds an email. Escape centers the cursor.',
+      move: function (dx, dy, fast) {
+        words = clamp(words + dx * (fast ? 10 : 1), 0, 100);
+        links = clamp(links - dy * (fast ? 10 : 1), 0, 100);
+      },
+      activate: function () { addEmail(words / 100, links / 100); },
+      escape: function () { words = links = 50; },
+      point: function () {
+        return { x: 34 + words / 100 * (cv.state.w - 68), y: 34 + (1 - links / 100) * (cv.state.h - 68) };
+      },
+      describe: function () {
+        return (currentClass ? 'Spam' : 'Legit') + ', shouty words ' + words + '%, links ' + links + '% of scale.';
+      }
     });
 
     var bA = $('#ml-sup-class-a');
     var bB = $('#ml-sup-class-b');
     function setClass(c) {
       currentClass = c;
-      if (bA) { bA.classList.toggle('is-active', c === 1); }
-      if (bB) { bB.classList.toggle('is-active', c === 0); }
+      if (bA) { bA.classList.toggle('is-active', c === 1); bA.setAttribute('aria-pressed', c === 1); }
+      if (bB) { bB.classList.toggle('is-active', c === 0); bB.setAttribute('aria-pressed', c === 0); }
     }
+    setClass(currentClass);
     if (bA) { bA.addEventListener('click', function () { setClass(1); }); }
     if (bB) { bB.addEventListener('click', function () { setClass(0); }); }
 
@@ -820,7 +861,7 @@
             label: spam
           });
         }
-        draw();
+        fitExamples();
       });
     }
     var bClear = $('#ml-sup-clear');
@@ -1416,6 +1457,7 @@
     var best = Infinity;
     var pad = 34;
     var drag = null; /* 'L' | 'R' | 'mid' */
+    var animation;
 
     function lineY(x) { return yL + (yR - yL) * x; }
 
@@ -1500,6 +1542,7 @@
     }
 
     function onDown(e) {
+      cancelAnimationFrame(animation);
       var p = ptFromEvent(e);
       var dL = Math.abs(p.x - 0) + Math.abs(p.y - yL) * 0.8;
       var dR = Math.abs(p.x - 1) + Math.abs(p.y - yR) * 0.8;
@@ -1532,12 +1575,38 @@
     canvas.addEventListener('touchstart', onDown, { passive: false });
     canvas.addEventListener('touchmove', onMove, { passive: false });
     window.addEventListener('touchend', onUp);
+    window.addEventListener('touchcancel', onUp);
+
+    var handle = 1;
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Left and right choose an end or the whole line. Up and down adjust height. Enter or Space cycles handles. Escape selects the whole line.',
+      move: function (dx, dy, fast) {
+        handle = clamp(handle + dx, 0, 2);
+        if (!dy) { return; }
+        cancelAnimationFrame(animation);
+        var change = -dy * (fast ? 0.1 : 0.01);
+        if (handle !== 2) { yL = clamp(yL + change, -0.1, 1.1); }
+        if (handle !== 0) { yR = clamp(yR + change, -0.1, 1.1); }
+        draw();
+      },
+      activate: function () { handle = (handle + 1) % 3; },
+      escape: function () { handle = 1; },
+      point: function () {
+        var x = handle / 2;
+        var y = (1 - x) * clamp(yL, 0, 1) + x * clamp(yR, 0, 1);
+        return { x: pad + x * (cv.state.w - 2 * pad), y: pad + (1 - y) * (cv.state.h - 2 * pad) };
+      },
+      describe: function () {
+        return ['Left end', 'Whole line', 'Right end'][handle] + '. Left ' + yL.toFixed(2) + ', right ' + yR.toFixed(2) + '.';
+      }
+    });
 
     var bBad = $('#ml-loss-bad');
-    if (bBad) { bBad.addEventListener('click', function () { yL = 0.1; yR = 0.95; draw(); }); }
+    if (bBad) { bBad.addEventListener('click', function () { cancelAnimationFrame(animation); yL = 0.1; yR = 0.95; draw(); }); }
     var bGood = $('#ml-loss-good');
     if (bGood) {
       bGood.addEventListener('click', function () {
+        cancelAnimationFrame(animation);
         var f = lsqFit();
         yL = f.yL; yR = f.yR;
         draw();
@@ -1546,6 +1615,7 @@
     var bAnim = $('#ml-loss-anim');
     if (bAnim) {
       bAnim.addEventListener('click', function () {
+        cancelAnimationFrame(animation);
         var f = lsqFit();
         if (reduced()) { yL = f.yL; yR = f.yR; draw(); return; }
         var sL = 0.1, sR = 0.95;
@@ -1556,7 +1626,7 @@
           yL = sL + (f.yL - sL) * p;
           yR = sR + (f.yR - sR) * p;
           draw();
-          if (p < 1) { requestAnimationFrame(frame); }
+          if (p < 1) { animation = requestAnimationFrame(frame); }
         })(t0);
       });
     }
@@ -1595,6 +1665,7 @@
     }
 
     var startX = 0.08;
+    var candidate = 8;
     var trail = [];
     var running = false;
 
@@ -1712,15 +1783,32 @@
     }
 
     canvas.addEventListener('click', function (e) {
-      if (running) { return; }
       var rect = canvas.getBoundingClientRect();
       var x = ((e.clientX - rect.left) - pad) / (cv.state.w - 2 * pad);
+      placeBall(x);
+    });
+
+    function placeBall(x) {
+      if (running) { return; }
       startX = clamp(x, 0.01, 0.99);
+      candidate = Math.round(startX * 100);
       trail = [];
       if (outTaken) { outTaken.textContent = '0'; }
       if (outLoss) { outLoss.textContent = fmt(f(startX), 3); }
       if (outOutcome) { outOutcome.textContent = '—'; }
       draw();
+    }
+
+    window.exhibitCanvasKeys(canvas, {
+      hint: 'Arrows preview a start. Shift takes larger steps. Enter or Space places the ball. Escape returns to the current start.',
+      move: function (dx, dy, fast) { candidate = clamp(candidate + (dx - dy) * (fast ? 10 : 1), 1, 99); },
+      activate: function () { placeBall(candidate / 100); },
+      escape: function () { candidate = Math.round(startX * 100); },
+      point: function () { return { x: X(candidate / 100), y: Y(f(candidate / 100)) - 8 }; },
+      describe: function () {
+        return 'Position ' + candidate + '%, loss ' + fmt(f(candidate / 100), 3) +
+          (running ? '. Wait for descent to finish.' : '.');
+      }
     });
 
     if (lrSlider) { lrSlider.addEventListener('input', updateOuts); }
@@ -1732,6 +1820,7 @@
       bReset.addEventListener('click', function () {
         trail = [];
         startX = 0.08;
+        candidate = 8;
         if (outTaken) { outTaken.textContent = '0'; }
         if (outLoss) { outLoss.textContent = '—'; }
         if (outOutcome) { outOutcome.textContent = '—'; }

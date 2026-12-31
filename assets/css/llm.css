@@ -866,7 +866,9 @@
   counter-reset: stage;
 }
 
-#llm-experience .llm-block-stages li {
+#llm-experience .llm-block-stages button {
+  font: inherit;
+  text-align: left;
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
@@ -877,27 +879,27 @@
   cursor: pointer;
 }
 
-#llm-experience .llm-block-stages li:hover {
+#llm-experience .llm-block-stages button:hover {
   border-color: var(--focus);
 }
 
-#llm-experience .llm-block-stages li.is-active {
+#llm-experience .llm-block-stages button.is-active {
   border-color: var(--link);
   background: var(--wash);
 }
 
-#llm-experience .llm-block-stages li span {
+#llm-experience .llm-block-stages button span {
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--ink);
 }
 
-#llm-experience .llm-block-stages li.is-active span,
-#llm-experience .llm-block-stages li.is-active small {
+#llm-experience .llm-block-stages button.is-active span,
+#llm-experience .llm-block-stages button.is-active small {
   color: var(--link);
 }
 
-#llm-experience .llm-block-stages li small {
+#llm-experience .llm-block-stages button small {
   font-size: 0.875rem;
   color: var(--muted);
 }
