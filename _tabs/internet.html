@@ -4,10 +4,8 @@ title: Internet
 icon: fas fa-globe
 order: 7
 description: >-
-  An interactive visual guide to how the internet works — follow one web
-  request from your keyboard through DNS, routers, undersea cables, CDNs,
-  load balancers, and data centers, all the way back to pixels on your
-  screen, explained with live simulations.
+  Should a video call wait for a lost packet? Try 20% loss. TCP retries, while
+  plain UDP leaves gaps. The link here is simulated.
 extra_css:
   - /assets/css/internet.css
   - /assets/css/knowledge-nav.css
@@ -61,8 +59,9 @@ extra_js:
       <p class="net-kicker">An interactive exhibit</p>
       <h1 class="net-hero-title">How the Internet Works</h1>
       <p class="net-hero-sub">
-        Follow a single web request from your keyboard to servers halfway
-        around the world &mdash; and back again.
+        Would I wait for a missing packet? At 20% loss on this simulated
+        link, TCP can stall while it retries. Plain UDP keeps going and
+        leaves gaps. I’d make a different call for a file than for a video.
       </p>
       <div class="net-hero-cta">
         <a class="net-btn net-btn-primary" href="#bigpicture">Begin the journey</a>
@@ -75,14 +74,9 @@ extra_js:
   </header>
 
   <p class="net-prose net-framing">
-    Here is the whole page in one sentence: you type
-    <code>https://www.google.com</code>, press Enter, and roughly a quarter of
-    a second later a finished page appears. That quarter second contains a
-    name lookup across a global directory, a negotiation of encryption keys,
-    hundreds of packets crossing fiber under oceans, decisions made by dozens
-    of routers that have never heard of each other, and a rendering pipeline
-    that turns text into pixels. Every chapter below follows that same single
-    request one stage further.
+    Follow a request from the browser to a server. Then switch between
+    a file download and a video call. A missing piece can ruin a spreadsheet.
+    On a call, I might barely notice a dropped frame.
   </p>
 
   <!-- ================================================================

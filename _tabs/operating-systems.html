@@ -4,9 +4,8 @@ title: OS
 icon: fas fa-cogs
 order: 6
 description: >-
-  An interactive visual guide to operating systems — boot your machine step
-  by step, schedule processes on a CPU, translate virtual addresses, walk a
-  file system, and run your own OS control center, all with live simulations.
+  Try 30 ms CPU slices. In this operating system demo a click waits 60 ms
+  instead of 450 ms. The extra switches cost no time in the simulation.
 extra_css:
   - /assets/css/operating-systems.css
   - /assets/css/knowledge-nav.css
@@ -59,27 +58,25 @@ extra_js:
       <p class="os-kicker">An interactive exhibit</p>
       <h1 class="os-hero-title">Understanding Operating Systems</h1>
       <p class="os-hero-sub">
-        Discover how software coordinates billions of hardware operations
-        every second to make your computer feel effortless.
+        I’d let a video take longer to finish if my click got through sooner.
+        With 30 ms turns on one core, the click waits 60 ms instead of 450.
+        The catch is 21 switches between jobs, up from 4. The demo assumes
+        each switch takes no time.
       </p>
       <div class="os-hero-cta">
         <a class="os-btn os-btn-primary" href="#whatis">Begin exploring</a>
         <span class="os-hero-hint">14 chapters &middot; live simulations &middot; one conductor</span>
       </div>
       <div class="os-hero-boot" aria-hidden="true">
-        <span class="os-hero-boot-ok">[ OK ]</span>&nbsp;<span id="os-hero-bootline">Reached target: Graphical Interface</span><span class="os-hero-caret"></span>
+        <span class="os-hero-boot-ok">[ OK ]</span>&nbsp;<span id="os-hero-bootline">Desktop ready</span><span class="os-hero-caret"></span>
       </div>
     </div>
   </header>
 
   <p class="os-prose os-framing">
-    Here is the whole page in one sentence: between the applications you see
-    and the silicon you own sits one program &mdash; the operating system
-    &mdash; that decides which code runs next, which memory belongs to whom,
-    where every file physically lives, and whether any given request should
-    be allowed at all. Windows, macOS, Linux, Android, and iOS are all
-    answers to the same question. Every chapter below shows one part of the
-    job, and at the end you get to run the whole machine yourself.
+    The video needs 260 ms on the CPU. The click needs just 20 ms.
+    Run the five jobs first come, first served, then switch to round robin.
+    Compare the wait for the click and the number of context switches.
   </p>
 
   <!-- ================================================================

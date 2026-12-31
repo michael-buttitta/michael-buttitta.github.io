@@ -4,10 +4,8 @@ title: Cloud
 icon: fas fa-cloud
 order: 8
 description: >-
-  An interactive visual guide to cloud computing — what the cloud actually is,
-  data centers, regions and availability zones, virtual machines, containers
-  and Kubernetes, cloud networking, storage, auto scaling, serverless,
-  security, and real-world architectures, explained with live simulations.
+  How much cloud capacity would you buy? At a 5× evening peak and 2× fixed
+  capacity, 23% sits idle and 22% of demand goes unmet in this one-day model.
 extra_css:
   - /assets/css/cloud.css
   - /assets/css/knowledge-nav.css
@@ -62,8 +60,10 @@ extra_js:
       <p class="cl-kicker">An interactive exhibit</p>
       <h1 class="cl-hero-title">Understanding Cloud Computing</h1>
       <p class="cl-hero-sub">
-        Discover how millions of servers around the world work together to
-        power the modern internet.
+        How much capacity would I buy for a 5× evening peak? At 2× the
+        base load, 23% of paid capacity sits idle and 22% of demand goes
+        unserved in this one-day model. Spare capacity at noon can’t cover
+        a rush at 8 p.m.
       </p>
       <div class="cl-hero-cta">
         <a class="cl-btn cl-btn-primary" id="cl-hero-cta" href="#what">Begin exploring</a>
@@ -212,11 +212,11 @@ extra_js:
     </p>
 
     <p class="cl-prose">
-      The chart below makes the economics concrete. Demand for almost every
-      consumer service follows a daily curve &mdash; quiet at night, busy in
-      the evening. Compare owning fixed capacity against elastic capacity that
-      follows the curve, then drag the spike slider to simulate your product
-      going viral.
+      Start with <strong>Own servers</strong>. Set the evening peak to 5×
+      and capacity to 2×. Every six minutes the chart compares demand with
+      capacity. Idle capacity is a share of what you paid for. Missed demand
+      is a share of what people asked for. A request that doesn’t fit gets
+      dropped immediately.
     </p>
 
     <div class="cl-panel" data-cl-reveal>
@@ -231,13 +231,13 @@ extra_js:
           <output id="cl-demand-spike-out">2.0&times;</output>
         </div>
         <div class="cl-slider" id="cl-demand-prov-wrap">
-          <label for="cl-demand-prov">Servers you bought</label>
+          <label for="cl-demand-prov">Fixed capacity</label>
           <input type="range" id="cl-demand-prov" min="1" max="6" step="0.1" value="3">
           <output id="cl-demand-prov-out">3.0&times;</output>
         </div>
       </div>
       <canvas id="cl-demand-canvas" class="cl-canvas"
-              aria-label="Chart of demand over 24 hours with an evening peak. In owned-server mode a flat capacity line shows wasted idle capacity below it and an outage where demand exceeds it. In cloud mode capacity steps up and down to track demand closely."></canvas>
+              aria-label="Chart of demand over 24 hours with an evening peak. In owned-server mode a flat line shows fixed capacity. In cloud mode capacity resets hourly. Demand above either line goes unserved."></canvas>
       <div class="cl-statrow">
         <div class="cl-stat"><span class="cl-stat-label">Average utilization</span><span class="cl-stat-val" id="cl-demand-util">&ndash;</span></div>
         <div class="cl-stat"><span class="cl-stat-label">Capacity paid for but idle</span><span class="cl-stat-val" id="cl-demand-waste">&ndash;</span></div>
@@ -247,12 +247,11 @@ extra_js:
     </div>
 
     <p class="cl-prose">
-      This is the core economic argument, and it cuts both ways: elasticity is
-      transformative for spiky, growing, or unpredictable workloads &mdash;
-      but a perfectly steady workload running for years can genuinely be
-      cheaper on hardware you own. The cloud&rsquo;s deepest value is less
-      about price than about <strong>speed</strong>: any idea can have
-      world-class infrastructure in minutes.
+      Switch to <strong>Cloud (elastic)</strong>. At the start of each hour
+      the model adds 15% to current demand and rounds up to the next quarter
+      of the base load. Traffic can still outrun that buffer. To decide which
+      option costs less, I’d need the price of each, plus the cost of a
+      missed request.
     </p>
   </section>
 
@@ -648,17 +647,16 @@ extra_js:
     </div>
 
     <p class="cl-prose">
-      Drag the slider from a quiet hundred users to a viral million and
-      watch the system respond: instances boot when utilization climbs,
-      drain and terminate when it falls. Each on-screen server may represent
-      many real instances at the high end &mdash; the counter tells the
-      truth.
+      Try a 4× spike. At 200 users the two servers already running can
+      handle it. Start at 1,000 users and the target grows to three.
+      Watch the running count while the new server boots. Each box represents
+      a group at high loads, so use the counters for exact totals.
     </p>
 
     <div class="cl-panel" data-cl-reveal>
       <div class="cl-sliders">
         <div class="cl-slider cl-slider-wide">
-          <label for="cl-scale-users">Concurrent users</label>
+          <label for="cl-scale-users">Users before spike</label>
           <input type="range" id="cl-scale-users" min="2" max="6" step="0.01" value="2.3">
           <output id="cl-scale-users-out">200</output>
         </div>
@@ -667,15 +665,21 @@ extra_js:
         <button type="button" id="cl-scale-spike" class="cl-btn cl-btn-ghost">Simulate a traffic spike</button>
       </div>
       <canvas id="cl-scale-canvas" class="cl-canvas cl-canvas-tall"
-              aria-label="Live simulation: a load balancer distributes user traffic across a fleet of server instances. As the user count rises, new instances boot and join the fleet; as it falls, instances drain and terminate. Each instance shows its current utilization."></canvas>
+              aria-label="Live simulation: a load balancer distributes user traffic across a fleet of server instances. As the user count rises, new instances boot and join the fleet; as it falls, instances drain and terminate. Boxes illustrate fleet load and may group several instances."></canvas>
       <div class="cl-statrow">
         <div class="cl-stat"><span class="cl-stat-label">Running instances</span><span class="cl-stat-val" id="cl-scale-instances">&ndash;</span></div>
         <div class="cl-stat"><span class="cl-stat-label">Fleet utilization</span><span class="cl-stat-val" id="cl-scale-util">&ndash;</span></div>
         <div class="cl-stat"><span class="cl-stat-label">Cost right now</span><span class="cl-stat-val" id="cl-scale-cost">&ndash;</span></div>
-        <div class="cl-stat"><span class="cl-stat-label">If sized for peak 24/7</span><span class="cl-stat-val" id="cl-scale-fixed">&ndash;</span></div>
+        <div class="cl-stat"><span class="cl-stat-label">Fixed fleet for 1M users</span><span class="cl-stat-val" id="cl-scale-fixed">&ndash;</span></div>
       </div>
       <p class="cl-panel-status" id="cl-scale-status" aria-live="polite"></p>
-      <p class="cl-caption">Illustrative numbers: each instance handles ~2,000 concurrent users at a target 70% utilization, at $0.10 per instance-hour. Real policies also react to request latency, queue depth, or custom metrics.</p>
+      <p class="cl-caption">
+        Each instance handles 2,000 concurrent users at full load. At a 70%
+        target, that’s 1,400. This example charges $0.10 per hour for each
+        running or booting instance. Billing stops when draining starts.
+        The comparison stays fixed at the cost of serving one million
+        users, even when the spike takes traffic higher.
+      </p>
     </div>
 
     <p class="cl-prose">

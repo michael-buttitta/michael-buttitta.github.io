@@ -4,12 +4,8 @@ title: ChatGPT
 icon: fas fa-comment-dots
 order: 15
 description: >-
-  How ChatGPT works, end to end — follow one prompt from the keystroke on
-  your keyboard through the operating system, DNS, TLS, the internet
-  backbone, a cloud load balancer, tokenization, embeddings, transformer
-  layers, attention, GPU inference, and token sampling, all the way back to
-  a streamed answer on your screen. The capstone experience connecting
-  every exhibit on this site.
+  Should a chat app stream its reply? In this scripted ChatGPT demo, you
+  can read the first word at 0.3 seconds. Both versions finish at 2.64 seconds.
 extra_css:
   - /assets/css/chatgpt.css
   - /assets/css/knowledge-nav.css
@@ -22,11 +18,8 @@ extra_js:
 <div id="chatgpt-experience">
   <noscript>
     <p class="cg-noscript">
-      The live demonstrations on this page &mdash; the tokenizer, the
-      attention visualizer, the sampling playground, the prompt tracer
-      &mdash; need JavaScript. All of the explanations below still read
-      fine without it, and every stage links to a full exhibit that also
-      works without JavaScript.
+      The scripted walkthrough, tokenizer and sampling controls need
+      JavaScript. You can still read the explanations and follow the links.
     </p>
   </noscript>
 
@@ -61,41 +54,31 @@ extra_js:
       <path class="signal" d="M202 92h8v10h-8z"/>
     </svg>
     <div class="cg-hero-inner">
-      <p class="cg-kicker">The capstone experience</p>
+      <p class="cg-kicker">Scripted walkthrough</p>
       <h1 class="cg-hero-title">How ChatGPT Works</h1>
       <p class="cg-hero-sub">
-        Every exhibit on this site &mdash; CPUs, memory, GPUs, operating
-        systems, the internet, cryptography, the cloud, AI &mdash; working
-        together in the two seconds between pressing Enter and seeing the
-        first word of an answer.
+        Before I pay for faster hardware, I’d ask which wait matters.
+        In this scripted demo, streaming gets the first word on screen
+        in 0.3 seconds. I can start reading sooner, but the last word
+        takes just as long.
       </p>
-      <div class="cg-hero-prompt" role="img"
-           aria-label="A chat input containing the prompt: Explain why sunsets are red.">
+      <div class="cg-hero-prompt" role="group" aria-label="Example prompt">
         <span class="cg-hero-prompt-text" id="cg-hero-typed">Explain why sunsets are red.</span><span class="cg-hero-caret" aria-hidden="true"></span>
         <button type="button" class="cg-btn cg-btn-primary cg-hero-send" id="cg-hero-send">
-          Send <span aria-hidden="true">&#8599;</span>
+          Start demo <span aria-hidden="true">&#8599;</span>
         </button>
       </div>
       <p class="cg-hero-hint">
-        13 chapters &middot; one prompt &middot; ten technologies &middot;
-        live demonstrations
+        13 chapters &middot; one example prompt &middot; no model call
       </p>
     </div>
   </header>
 
   <p class="cg-prose cg-framing">
-    Here is the whole page in one sentence: you type
-    <strong>&ldquo;Explain why sunsets are red.&rdquo;</strong>, press Send,
-    and about two seconds later words start appearing &mdash; and in between,
-    your keystroke crossed an operating system, your prompt was encrypted and
-    routed across the internet backbone, a load balancer picked a server in a
-    data center, your sentence was chopped into tokens and turned into
-    vectors, thousands of GPU cores multiplied enormous matrices dozens of
-    times, a probability distribution was sampled one token at a time, and
-    each token raced back across the planet to be drawn on your screen.
-    Every chapter below follows that same single prompt one stage further.
-    None of this describes any one company&rsquo;s exact system &mdash; it is
-    the common architecture that most modern AI assistants share.
+    Follow <strong>“Explain why sunsets are red.”</strong> from keyboard to
+    reply. The route and timings are examples. The sampler does the math
+    here in your browser using hand-picked probabilities. The streaming
+    demo plays back a written answer. Nothing you type goes to ChatGPT.
   </p>
 
   <!-- ================================================================
@@ -205,10 +188,10 @@ extra_js:
         <span class="cg-hop-track" aria-hidden="true"><span class="cg-hop-dot" id="cg-net-dot"></span></span>
       </div>
       <div class="cg-hop-detail" id="cg-net-detail" aria-live="polite">
-        <p>Select any hop to inspect it, or send the prompt across all six.</p>
+        <p>Select any hop to inspect it, or play all six steps.</p>
       </div>
       <div class="cg-panel-controls">
-        <button type="button" class="cg-btn" id="cg-net-play">Send the prompt</button>
+        <button type="button" class="cg-btn" id="cg-net-play">Play the route</button>
         <p class="cg-panel-status" id="cg-net-status" aria-live="polite"></p>
       </div>
       <p class="cg-caption">
@@ -307,7 +290,7 @@ extra_js:
       <canvas id="cg-cloud-canvas" class="cg-canvas" role="img"
         aria-label="Animation of requests arriving at a load balancer, being distributed to the least busy of several application servers, and forwarded to a GPU cluster. One highlighted request represents your prompt."></canvas>
       <div class="cg-panel-controls">
-        <button type="button" class="cg-btn" id="cg-cloud-play">Route my prompt</button>
+        <button type="button" class="cg-btn" id="cg-cloud-play">Play routing demo</button>
         <p class="cg-panel-status" id="cg-cloud-status" aria-live="polite"></p>
       </div>
       <p class="cg-caption">
@@ -362,14 +345,11 @@ extra_js:
         </div>
       </div>
       <p class="cg-caption">
-        This is an <strong>illustrative</strong> tokenizer built for this
-        page &mdash; real model families (GPT, Claude, Llama&hellip;) each
-        train their own vocabularies with byte-pair encoding or similar
-        algorithms, so the same sentence tokenizes differently in each. The
-        principle is identical: text &rarr; subword pieces &rarr; integer IDs
-        &rarr; vectors. If you want the real thing rather than its shape,
-        <a href="/llm/#tokens">Large Language Models</a> trains a genuine
-        byte-pair encoder in your browser and shows you every merge it learns.
+        This demo splits text with a short word list, assigns IDs with a
+        hash and draws sample vectors from those IDs. The numbers are
+        illustrative. The display uses up to 240 characters and shows the
+        first 48 tokens. For a tokenizer that learns from text, try
+        <a href="/llm/#tokens">Large Language Models</a>.
       </p>
     </div>
   </section>
@@ -441,16 +421,14 @@ extra_js:
         <div class="cg-tf-out" id="cg-tf-out" aria-hidden="true"></div>
       </div>
       <div class="cg-panel-controls">
-        <button type="button" class="cg-btn" id="cg-tf-play">Run one forward pass</button>
+        <button type="button" class="cg-btn" id="cg-tf-play">Play the layer walkthrough</button>
         <p class="cg-panel-status" id="cg-tf-status" aria-live="polite"></p>
       </div>
       <p class="cg-caption">
-        Deliberately conceptual: real models have many more layers, multiple
-        attention heads per layer, normalization, and residual connections.
-        The intuition &mdash; embed, repeatedly mix context and transform,
-        then score the vocabulary &mdash; is the honest core. For how the
-        model <em>learned</em> its weights in the first place, see
-        <a href="/ai/">Understanding AI</a> on training vs inference.
+        This script highlights six layers and always ends with “Sunsets”.
+        It doesn’t run a transformer or calculate a prediction. For the
+        math, try the <a href="/llm/#blocks">small transformer</a>.
+        For training, see <a href="/ai/">Understanding AI</a>.
       </p>
     </div>
   </section>
@@ -528,25 +506,24 @@ extra_js:
         <figure class="cg-gpu-side">
           <figcaption>CPU &mdash; a few powerful cores, in sequence</figcaption>
           <canvas id="cg-gpu-cpu" class="cg-canvas cg-canvas-half" role="img"
-            aria-label="A grid of matrix cells being computed a few at a time by CPU cores."></canvas>
+            aria-label="Scripted CPU illustration filling five cells per frame."></canvas>
         </figure>
         <figure class="cg-gpu-side">
           <figcaption>GPU &mdash; thousands of small cores, at once</figcaption>
           <canvas id="cg-gpu-gpu" class="cg-canvas cg-canvas-half" role="img"
-            aria-label="The same grid of matrix cells computed in large parallel waves by GPU cores."></canvas>
+            aria-label="Scripted GPU illustration filling 96 cells per frame."></canvas>
         </figure>
       </div>
       <div class="cg-panel-controls">
-        <button type="button" class="cg-btn" id="cg-gpu-race">Race: one attention matrix</button>
+        <button type="button" class="cg-btn" id="cg-gpu-race">Play the comparison</button>
         <p class="cg-panel-status" id="cg-gpu-status" aria-live="polite"></p>
       </div>
       <p class="cg-caption">
-        Illustrative speeds, honest shape: both sides compute the same
-        matrix, the GPU just does it in wide parallel waves. Inside a real
-        inference step this happens hundreds of times per token &mdash;
-        which is why models are served from
-        <a href="/cloud/">GPU clusters</a>, not laptops. The full story is in
-        <a href="/gpu/">Inside a Modern GPU</a>.
+        This animation colors five cells per frame on the CPU side and 96
+        on the GPU side. It illustrates parallel work. It doesn’t multiply
+        matrices or measure the hardware in your computer. See
+        <a href="/gpu/">Inside a Modern GPU</a> and
+        <a href="/cloud/">Cloud Computing</a> for how that work gets divided.
       </p>
     </div>
   </section>
@@ -568,7 +545,7 @@ extra_js:
         three dials: <strong>temperature</strong> reshapes the distribution,
         <strong>top-k</strong> keeps only the k likeliest tokens, and
         <strong>top-p</strong> keeps the smallest set whose probabilities sum
-        to p. Drag them and watch the same model produce different prose.
+        to p. Try those settings on the toy word model below.
       </p>
     </div>
 
@@ -600,11 +577,10 @@ extra_js:
       </div>
       <p class="cg-samp-out" id="cg-samp-out" aria-live="polite"></p>
       <p class="cg-caption">
-        A tiny hand-built word model, so the effect is unmistakable: near
-        temperature 0 it converges on the same sentence every time; near 2
-        it wanders. Production systems make exactly this trade &mdash; low
-        temperature for code and facts, higher for brainstorming. Grayed
-        bars are tokens the current top-k / top-p settings have eliminated.
+        The bars and the sentence use the same settings but separate
+        draws. The bars show a single choice. The sentence uses a small
+        table of word pairs and weights. Both run in your browser without
+        calling ChatGPT.
       </p>
     </div>
   </section>
@@ -618,15 +594,12 @@ extra_js:
       <p class="cg-kicker"><span class="cg-kicker-num">11</span> Streaming</p>
       <h2 id="streaming-h">Why the answer appears word by word</h2>
       <p class="cg-lede">
-        The model produces one token at a time &mdash; each new token
-        requires a full pass through every transformer layer, with all the
-        text so far as context. Rather than make you stare at a spinner
-        until the last token is done, the server <strong>streams</strong>
-        each token back over the open HTTPS connection the moment it exists.
-        Your <a href="/operating-systems/">OS</a> delivers the bytes to the
-        browser, the browser appends them to the page, and your
-        <a href="/cpu/">CPU</a> re-renders &mdash; dozens of times per
-        answer.
+        A chat service can send pieces of an answer while the model is
+        still generating the rest. Your <a href="/operating-systems/">OS</a>
+        delivers the bytes to the browser, which updates the page with help
+        from the <a href="/cpu/">CPU</a>. A chunk can contain several tokens.
+        This <strong>scripted playback</strong> uses whole words so you can
+        compare when each version becomes readable.
       </p>
     </div>
 
@@ -648,13 +621,14 @@ extra_js:
         </div>
       </div>
       <div class="cg-panel-controls">
-        <button type="button" class="cg-btn" id="cg-stream-play">Ask both servers</button>
+        <button type="button" class="cg-btn" id="cg-stream-play">Play both versions</button>
         <p class="cg-panel-status" id="cg-stream-status" aria-live="polite"></p>
       </div>
       <p class="cg-caption">
-        Identical total time; wildly different experience. The streamed side
-        also happens to contain the real answer to our prompt &mdash; the
-        physics is called Rayleigh scattering. Timings are illustrative.
+        Both sides use the same written reply. Playback starts the first
+        word at 0.3 seconds and adds a word every 65 milliseconds. The other
+        side reveals everything at the last word. These are preset times.
+        With reduced motion, both replies appear immediately.
       </p>
     </div>
   </section>
@@ -716,16 +690,11 @@ extra_js:
       <p class="cg-kicker"><span class="cg-kicker-num">13</span> Costs &amp; scale</p>
       <h2 id="scale-h">What it takes to answer everyone at once</h2>
       <p class="cg-lede">
-        Multiply this page by everyone using AI assistants at the same
-        moment: millions of concurrent conversations, each one running the
-        full transformer once <em>per token</em>. Serving that means fleets
-        of GPU servers across <a href="/cloud/">cloud regions</a>, petabytes
-        of fast storage holding model weights and logs, and networks moving
-        tokens between machines with microsecond budgets. Every operator
-        works the same trade-off triangle: <strong>latency</strong> (how
-        fast your tokens arrive), <strong>throughput</strong> (how many
-        users share each GPU), and <strong>energy</strong> (what the whole
-        thing costs to run).
+        How many requests should share a GPU? In this example,
+        <strong>latency</strong> is the wait between tokens for one person.
+        <strong>Throughput</strong> counts all the tokens the GPU produces
+        per second. Try changing the batch size before adding another GPU
+        to a <a href="/cloud/">cloud</a> budget.
       </p>
     </div>
 
@@ -749,11 +718,10 @@ extra_js:
         </div>
       </div>
       <p class="cg-caption">
-        Illustrative units, real dilemma: batching more users onto one GPU
-        raises total throughput (and energy efficiency per token) but makes
-        each individual user wait longer between tokens. Providers tune this
-        constantly; none of the numbers above are measurements of any real
-        system.
+        This example assumes each batch takes 40 ms plus 11 ms per
+        request and returns one token per request. Larger batches increase
+        total throughput but make each person wait longer. The numbers
+        are illustrative. The demo doesn’t measure GPU speed or energy use.
       </p>
     </div>
   </section>
@@ -766,9 +734,9 @@ extra_js:
       <p class="cg-kicker"><span class="cg-kicker-num">&#9733;</span> Playground</p>
       <h2 id="trace-h">Trace my prompt</h2>
       <p class="cg-lede">
-        The whole page in one simulator. Type any prompt and watch it make
-        the complete journey &mdash; fourteen stages, each one clickable,
-        each one linking to the exhibit that teaches it in full.
+        Your text labels a scripted walkthrough. Every prompt follows
+        the same 14 stages with example timings. Choose a stage to inspect
+        it. The text stays in your browser and no answer is generated.
       </p>
     </div>
 
@@ -778,14 +746,14 @@ extra_js:
         <input type="text" id="cg-trace-input" class="cg-input"
                value="Explain why sunsets are red." maxlength="120"
                spellcheck="false">
-        <button type="button" class="cg-btn cg-btn-primary" id="cg-trace-run">Trace it</button>
+        <button type="button" class="cg-btn cg-btn-primary" id="cg-trace-run">Play walkthrough</button>
       </div>
       <ol class="cg-trace-steps" id="cg-trace-steps">
         <!-- steps rendered by chatgpt.js; the static links below keep the
              journey navigable without JavaScript -->
       </ol>
       <div class="cg-trace-detail" id="cg-trace-detail" aria-live="polite">
-        <p>Run a trace, or select any stage to inspect it.</p>
+        <p>Play the walkthrough or select a stage to inspect it.</p>
       </div>
       <p class="cg-caption">
         Timings are order-of-magnitude illustrations. Without JavaScript,
@@ -892,19 +860,12 @@ extra_js:
   ================================================================ -->
   <section class="cg-section cg-closing" aria-label="Closing">
     <div class="cg-panel cg-closing-panel" data-cg-reveal>
-      <h2 class="cg-closing-title">&ldquo;I understand what happens every time I send a prompt.&rdquo;</h2>
+      <h2 class="cg-closing-title">Which wait would I pay to shorten?</h2>
       <p class="cg-prose">
-        A keystroke became an interrupt, an interrupt became a request, a
-        request became ciphertext, ciphertext crossed the backbone, a load
-        balancer chose a server, a tokenizer chopped your sentence, thousands
-        of GPU cores pushed vectors through a transformer, a sampler rolled
-        weighted dice one token at a time, and the answer streamed back to be
-        painted on your screen &mdash; all in about the time it takes to
-        blink twice. And one distinction is worth keeping: the model
-        <em>predicts</em>; it does not understand the way you do. It is
-        statistical pattern completion, executed on an extraordinary stack of
-        engineering &mdash; which makes it more impressive to understand,
-        not less.
+        If I’m reading the answer, the first word matters. If my code needs
+        the whole answer before it can run, I care about the last word.
+        The playback shows why I’d measure both before spending more on GPUs.
+        I’d need timings from the actual service to make that call.
       </p>
       <div class="cg-closing-ctas">
         <a class="cg-btn cg-btn-primary" href="/map/">Explore the full Technology Map &rarr;</a>

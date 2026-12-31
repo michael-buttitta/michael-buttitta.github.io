@@ -4,10 +4,8 @@ title: CPU
 icon: fas fa-brain
 order: 3
 description: >-
-  An interactive visual guide to how modern CPUs work — the fetch-decode-execute
-  cycle, registers, caches and the memory hierarchy, pipelines, branch
-  prediction, out-of-order execution, multi-core chips, and performance,
-  explained with live simulations.
+  Are 8 CPU cores worth paying for? With 10% of the work running in sequence,
+  the model gives a 4.7× speedup even before coordination costs.
 extra_css:
   - /assets/css/cpu.css
   - /assets/css/knowledge-nav.css
@@ -53,8 +51,9 @@ extra_js:
       <p class="cx-kicker">An interactive exhibit</p>
       <h1 class="cx-hero-title">Inside a Modern CPU</h1>
       <p class="cx-hero-sub">
-        Discover how billions of transistors transform software into billions
-        of instructions every second.
+        Would I pay for 8 cores? If 10% of the job has to run in sequence, 8
+        cores finish it 4.7× as fast as one. That’s the optimistic case here.
+        The model charges nothing for coordinating the cores.
       </p>
       <div class="cx-hero-cta">
         <a class="cx-btn cx-btn-primary" id="cx-hero-cta" href="#why">Begin exploring</a>
@@ -482,11 +481,9 @@ extra_js:
       <p class="cx-kicker"><span class="cx-kicker-num">04</span> The translation</p>
       <h2 id="code-h">From code to machine code</h2>
       <p class="cx-lede">
-        A CPU cannot run Python, C, or JavaScript. It runs exactly one
-        language: its <em>instruction set</em>, encoded as raw bytes. Everything
-        you write is translated down to that &mdash; ahead of time by a
-        compiler, or on the fly by an interpreter and JIT. Here is a real
-        translation, byte for byte.
+        There’s more than one way to translate the same C function into
+        machine code. I picked this x86-64 version so you can see the copy,
+        the addition and the return as separate instructions.
       </p>
     </div>
 
@@ -511,7 +508,7 @@ extra_js:
 <span class="cx-xline" data-ln="h2">C3</span></code></pre>
         </div>
         <div class="cx-xlate-pane" data-pane="bin">
-          <p class="cx-xlate-head">What the silicon sees</p>
+          <p class="cx-xlate-head">Machine code (binary)</p>
           <pre><code><span class="cx-xline" data-ln="b0">10001001 11111000</span>
 <span class="cx-xline" data-ln="b1">00000001 11110000</span>
 <span class="cx-xline" data-ln="b2">11000011</span></code></pre>
@@ -532,12 +529,12 @@ extra_js:
     </div>
 
     <p class="cx-caption">
-      Every byte above is genuine: compile that function with a C compiler at
-      <code>-O1</code> on Linux and you will get these five bytes (arguments
-      arrive in <code>edi</code> and <code>esi</code>, results leave in
-      <code>eax</code> &mdash; that contract is the <em>calling convention</em>).
-      There is no smaller step left: <code>89&nbsp;F8</code> <em>is</em> the
-      program, and the decoder reads it the way you read words.
+      Under the System V x86-64 calling convention, these arguments arrive
+      in <code>edi</code> and <code>esi</code>. The sum comes back in
+      <code>eax</code>. The five bytes above encode one valid implementation.
+      An optimizing compiler can combine the copy and addition into
+      <code>lea eax, [rdi + rsi]</code>. Even at <code>-O1</code>, the
+      bytes depend on the compiler and target.
     </p>
 
     <h3 class="cx-subhead">One idea, two dialects: x86 and ARM</h3>

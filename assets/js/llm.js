@@ -117,7 +117,8 @@
   function preTokenize(text) {
     var out = [];
     var lower = String(text).toLowerCase();
-    var re = /[a-z]+|[0-9]+|[^\sa-z0-9]/g;
+    /* Use Unicode code points throughout BPE, including unknown symbols. */
+    var re = /[a-z]+|[0-9]+|[^\sa-z0-9]/gu;
     var m;
     while ((m = re.exec(lower)) !== null) {
       if (/[a-z0-9]/.test(m[0].charAt(0))) { out.push(WORD_MARK + m[0]); }
@@ -147,7 +148,7 @@
       preTokenize(s).forEach(function (w) { freq[w] = (freq[w] || 0) + 1; });
     });
     var words = Object.keys(freq).sort();
-    var seqs = words.map(function (w) { return w.split(''); });
+    var seqs = words.map(function (w) { return Array.from(w); });
 
     var baseSet = {};
     seqs.forEach(function (seq) {
@@ -197,7 +198,7 @@
 
   /* apply learned merges to one pre-token, lowest-rank pair first (real BPE) */
   function bpeSegment(T, word) {
-    var seq = word.split('');
+    var seq = Array.from(word);
     for (;;) {
       var bestRank = Infinity;
       var bestAt = -1;
@@ -1277,7 +1278,7 @@
         idc.style.borderColor = color;
         idsRow.appendChild(idc);
       });
-      if (outChars) { outChars.textContent = String(input.value.length); }
+      if (outChars) { outChars.textContent = String(Array.from(input.value).length); }
       if (outCount) { outCount.textContent = String(detail.length); }
     }
 

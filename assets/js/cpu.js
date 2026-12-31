@@ -594,7 +594,7 @@
 
     var STEPS = [
       { on: ['c1'],
-        html: 'The compiler starts from <code>return a + b;</code> — one human-readable idea that has to become arithmetic on named hardware registers.' },
+        html: 'Start with <code>return a + b;</code>. This example puts the result in <code>eax</code>.' },
       { on: ['c1', 'a0', 'h0', 'b0'],
         html: '<code>mov eax, edi</code> copies argument <em>a</em> into the accumulator. Its encoding is <code>89 F8</code>: opcode <code>89</code> means “copy register to register,” and the ModRM byte <code>F8</code> names the pair EDI → EAX.' },
       { on: ['c1', 'a1', 'h1', 'b1'],
@@ -602,7 +602,7 @@
       { on: ['c2', 'a2', 'h2', 'b2'],
         html: '<code>ret</code> is a single byte, <code>C3</code> — x86 instructions range from 1 to 15 bytes. The whole function is five bytes of machine code.' },
       { on: ['c0', 'c1', 'c2', 'a0', 'a1', 'a2', 'h0', 'h1', 'h2', 'b0', 'b1', 'b2'],
-        html: 'Five bytes, three instructions, zero magic left. The rightmost column is literally the voltage pattern the decoder receives — and the decoder reads it the way you read words: by recognizing structure, billions of times per second.' }
+        html: 'These three instructions take five bytes. The two columns on the right show the same bytes in hexadecimal and binary.' }
     ];
 
     var idx = -1;

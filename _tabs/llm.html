@@ -4,11 +4,9 @@ title: LLM
 icon: fas fa-language
 order: 14
 description: >-
-  An interactive visual guide to large language models — how a trained neural
-  network becomes a system that generates coherent language. Tokenize text,
-  explore real embeddings, click through genuine self-attention mathematics,
-  run a transformer forward pass, and tune temperature, top-k, and top-p on a
-  live sampling playground.
+  How many tokens am I paying for? “Catastrophe” takes 6 here, as many as a
+  six-word sentence. Cutting words may save nothing. Counts vary by
+  tokenizer.
 extra_css:
   - /assets/css/llm.css
   - /assets/css/knowledge-nav.css
@@ -56,10 +54,9 @@ extra_js:
       <p class="llm-kicker">An interactive exhibit</p>
       <h1 class="llm-hero-title">Large Language Models</h1>
       <p class="llm-hero-sub">
-        The missing chapter between <a href="/machine-learning/">machine
-        learning</a> and <a href="/chatgpt/">ChatGPT</a> &mdash; how a trained
-        neural network becomes a system that generates coherent language, one
-        token at a time.
+        Would cutting words cut my bill? “Catastrophe” and “the cat sat on the
+        mat” each take 6 tokens here. I could lose useful context and save
+        nothing. Your model’s tokenizer may count differently.
       </p>
       <div class="llm-hero-cta">
         <a class="llm-btn llm-btn-primary" id="llm-hero-cta" href="#what">Start learning</a>
@@ -75,13 +72,12 @@ extra_js:
     <div class="llm-question" data-llm-reveal>
       <p class="llm-question-mark" aria-hidden="true">?</p>
       <p class="llm-question-text">
-        How can a computer generate <strong>the next word</strong> in a
-        sentence?
+        How does a language model pick the <strong>next token</strong>?
       </p>
       <p class="llm-question-sub">
-        That one question is the whole subject. Every chapter on this page is
-        a piece of its answer &mdash; and every paragraph an LLM has ever
-        produced is that answer, repeated thousands of times.
+        Start with a small vocabulary. Then follow the numbers from
+        <a href="/machine-learning/">machine learning</a> to the kind of
+        reply you see in <a href="/chatgpt/">ChatGPT</a>.
       </p>
     </div>
   </section>
@@ -209,7 +205,7 @@ extra_js:
         <span class="llm-chip-row" role="group" aria-label="Example inputs" id="llm-tok-presets">
           <button class="llm-chip" type="button" data-text="the cat sat on the mat">familiar words</button>
           <button class="llm-chip" type="button" data-text="catastrophe">rare word</button>
-          <button class="llm-chip" type="button" data-text="run, running, runner">word family</button>
+          <button class="llm-chip" type="button" data-text="run running runner">word family</button>
           <button class="llm-chip" type="button" data-text="x&eacute;&#128640;">unknown symbols</button>
         </span>
       </div>
@@ -239,15 +235,16 @@ extra_js:
     <div class="llm-prose" data-llm-reveal>
       <h3>Why tokens, and not characters or dictionary words?</h3>
       <p>
-        Characters make sequences brutally long &mdash; every extra position
-        costs attention computation (chapter 5 shows why that cost grows
-        quadratically). Whole dictionary words can&rsquo;t handle
-        &ldquo;transformerify&rdquo;, typos, code, or Finnish. Subword tokens
-        are the engineering compromise: <strong>frequent strings get their own
-        token, everything else decomposes into pieces</strong>, and no input
-        is ever truly out of vocabulary. You saw it above &mdash; this
-        tokenizer has never seen &ldquo;catastrophe&rdquo;, yet it still
-        encodes it from pieces like <code>▁cat</code> it learned elsewhere.
+        A vocabulary of whole words would need an entry for every spelling.
+        This tokenizer learns common pieces instead. Try “catastrophe”.
+        It starts with <code>▁cat</code> and uses six tokens in all.
+        That works because the training text contains each letter.
+      </p>
+      <p>
+        Try <strong>unknown symbols</strong>. The training text has neither
+        <code>é</code> nor <code>🚀</code>. Each becomes <code>&lt;unk&gt;</code>
+        (ID 0). Once you have just the IDs, you can’t tell which was which.
+        A tokenizer with a full byte fallback can represent both.
       </p>
       <p>
         Two consequences worth remembering: models are billed and limited in

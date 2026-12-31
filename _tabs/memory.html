@@ -4,9 +4,8 @@ title: Memory
 icon: fas fa-memory
 order: 4
 description: >-
-  An interactive visual guide to how computers remember — registers, caches,
-  RAM, SSDs, virtual memory and paging, flash cells, latency and bandwidth,
-  explained with live simulations.
+  Would more cache help? A sequential scan hits 7 times in 8 here. Reading in
+  order saves RAM trips, but the 87.5% hit rate depends on the access pattern.
 extra_css:
   - /assets/css/memory.css
   - /assets/css/knowledge-nav.css
@@ -55,10 +54,9 @@ extra_js:
       <p class="mx-kicker">An interactive exhibit</p>
       <h1 class="mx-hero-title">Inside Computer Memory</h1>
       <p class="mx-hero-sub">
-        Why does one machine need five different kinds of memory instead of one
-        &mdash; and how does that choice decide how fast everything you do
-        feels? Eleven chapters and a simulator, answering it from the register
-        outward.
+        Before I pay for more cache, I’d try changing the order of the reads.
+        In this sweep, one trip to RAM buys 8 reads. That’s an 87.5% hit rate,
+        as long as we use the whole line before moving on.
       </p>
       <div class="mx-hero-cta">
         <a class="mx-btn mx-btn-primary" id="mx-hero-cta" href="#what">Begin exploring</a>
@@ -371,21 +369,19 @@ extra_js:
       <div class="mx-duo-card">
         <h3>Spatial locality</h3>
         <p>
-          If you touched address 1000, you will probably touch 1001 next.
-          Caches exploit this by moving memory in 64-byte <em>lines</em>: one
-          RAM fetch pre-pays for the next fifteen accesses. That is why the
-          <em>sequential sweep</em> still hits ~94% despite never reusing data.
+          Each 64-byte line in the <em>sequential sweep</em> holds eight
+          8-byte values. The first read goes to RAM and the next seven hit
+          L1. Across 128 lines, that’s 896 hits in 1,024 reads, or
+          <strong>87.5%</strong>.
         </p>
       </div>
     </div>
 
     <p class="mx-caption">
-      The simulator is a deliberately small cartoon &mdash; a handful of
-      cache lines, simplified LRU replacement, no associativity conflicts
-      &mdash; but the hit rates and the ~10&times; performance spread between
-      patterns mirror real hardware. The lesson generalizes: <em>the same
-      computation, ordered differently, can run an order of magnitude faster.</em>
-      Random pointer-chasing is the memory hierarchy&rsquo;s worst case.
+      Compare the sweep with random jumps. These are simulated cycles
+      with fixed costs and small caches. Real results depend on the size
+      of each read, what’s already cached and what the processor fetches
+      ahead of time.
     </p>
   </section>
 

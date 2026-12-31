@@ -653,7 +653,7 @@
         return 'Every new line misses once, then the next ' + (WORDS - 1) +
           ' accesses hit — spatial locality turns one RAM trip into ' + WORDS + ' useful reads.';
       }
-      return 'Random jumps defeat both kinds of locality: most accesses fall through to RAM and the CPU spends its time waiting. Same hardware, ~10× slower than the loop.';
+      return 'Random jumps defeat both kinds of locality: most accesses fall through to RAM and the CPU spends its time waiting. Compare the speed-up with the tight loop.';
     }
 
     function finish(s) {

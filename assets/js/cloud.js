@@ -555,20 +555,25 @@
       ctx.fillText('capacity', padL + 107, padT + 4);
 
       var util = sumServed / sumCap;
-      var waste = Math.max(0, sumCap - sumD) / sumCap;
+      /* A shortfall at peak cannot consume spare capacity from earlier hours. */
+      var waste = (sumCap - sumServed) / sumCap;
       var dropPct = sumDrop / sumD;
       utilEl.textContent = Math.round(util * 100) + '%';
       wasteEl.textContent = Math.round(waste * 100) + '%';
-      dropEl.textContent = dropPct < 0.002 ? 'none' : Math.round(dropPct * 100) + '%';
+      dropEl.textContent = sumDrop === 0 ? 'none' : (dropPct < 0.01 ? '<1%' : Math.round(dropPct * 100) + '%');
 
       if (mode === 'own') {
-        if (dropPct >= 0.002) {
-          setStatus(statusEl, 'Outage: at peak, demand exceeds the servers you own — the red region is users seeing errors. Buying more fixes tonight and wastes every quiet night for years.', 'bad');
+        if (sumDrop === 0) {
+          setStatus(statusEl, 'The fleet covers every sample. The gap above demand is capacity you paid for but didn’t use.', 'ok');
         } else {
-          setStatus(statusEl, 'No outage — but the gap between the flat blue line and the demand curve is hardware you bought that idles most of the day.');
+          setStatus(statusEl, waste > 0
+            ? 'You have spare capacity at some hours and miss demand at others. The red area shows the shortfall.'
+            : 'The fleet is fully used. Demand above the line goes unserved.', 'bad');
         }
       } else {
-        setStatus(statusEl, 'Elastic capacity steps with demand, holding ~15% headroom. Utilization stays high at every hour — you stop paying for midnight capacity you never use.', 'ok');
+        setStatus(statusEl, sumDrop > 0
+          ? 'Demand outgrows the buffer between hourly adjustments. The shortfall counts even when it’s under 1%.'
+          : 'The hourly adjustments cover demand throughout this day.', sumDrop > 0 ? 'bad' : 'ok');
       }
     }
 
@@ -1311,28 +1316,32 @@
     var RATE = 0.10;              /* $/instance-hour */
     var MAX_SHOWN = 24;
 
-    var fleet = [];               /* {state:'boot'|'run'|'drain', p:0..1, wobble} */
+    var fleet = [];               /* {state:'boot'|'run'|'drain', p:0..1} */
     var i;
-    for (i = 0; i < 2; i++) { fleet.push({ state: 'run', p: 1, wobble: rng() * 7 }); }
+    for (i = 0; i < 2; i++) { fleet.push({ state: 'run', p: 1 }); }
     var spikeMult = 1;
-    var spikeUntil = 0;
+    var spikeTimer;
     var packets = [];
     var adjustTimer = 0;
 
+    function baseUsers() {
+      return Math.round(Math.pow(10, parseFloat(slider.value)));
+    }
+
     function usersNow() {
-      return Math.round(Math.pow(10, parseFloat(slider.value)) * spikeMult);
+      return baseUsers() * spikeMult;
     }
 
     function desiredCount() {
-      return clamp(Math.ceil(usersNow() / (PER_INSTANCE * TARGET_UTIL)), 2, 999);
+      return Math.max(2, Math.ceil(usersNow() / (PER_INSTANCE * TARGET_UTIL)));
     }
 
     function aliveCount() {
-      return fleet.filter(function (f) { return f.state !== 'drain'; }).length;
+      return fleet.reduce(function (sum, f) { return sum + (f.state !== 'drain' ? 1 : 0); }, 0);
     }
 
     function runningCount() {
-      return fleet.filter(function (f) { return f.state === 'run'; }).length;
+      return fleet.reduce(function (sum, f) { return sum + (f.state === 'run' ? 1 : 0); }, 0);
     }
 
     function adjust(instant) {
@@ -1342,7 +1351,7 @@
       if (want > have) {
         var add = instant ? (want - have) : Math.min(want - have, Math.max(1, Math.round((want - have) / 3)));
         for (n = 0; n < add; n++) {
-          fleet.push({ state: instant ? 'run' : 'boot', p: instant ? 1 : 0, wobble: rng() * 7 });
+          fleet.push({ state: instant ? 'run' : 'boot', p: instant ? 1 : 0 });
         }
       } else if (want < have) {
         var cut = instant ? (have - want) : Math.min(have - want, Math.max(1, Math.round((have - want) / 3)));
@@ -1355,31 +1364,33 @@
       }
     }
 
+    function loadPerInstance(run) {
+      return usersNow() / (run * PER_INSTANCE);
+    }
+
     function updateStats() {
-      var users = usersNow();
-      var run = Math.max(1, runningCount());
-      var util = clamp(users / (run * PER_INSTANCE), 0, 1.35);
+      var run = runningCount();
       var count = aliveCount();
-      instEl.textContent = fmt(count) + (fleet.some(function (f) { return f.state === 'boot'; }) ? ' (booting…)' : '');
-      utilEl.textContent = Math.round(util * 100) + '%';
+      var load = loadPerInstance(run);
+      instEl.textContent = fmt(run) + (count > run ? ' + ' + fmt(count - run) + ' booting' : '');
+      utilEl.textContent = load > 1 ? '100% (overloaded)' : Math.round(load * 100) + '%';
       costEl.textContent = '$' + (count * RATE).toFixed(2) + '/hr';
-      var peak = Math.ceil(1000000 / (PER_INSTANCE * TARGET_UTIL));
-      fixedEl.textContent = '$' + (peak * RATE).toFixed(2) + '/hr';
-      sliderOut.textContent = fmt(Math.pow(10, parseFloat(slider.value)));
-      return util;
+      var fixed = Math.ceil(1000000 / (PER_INSTANCE * TARGET_UTIL));
+      fixedEl.textContent = '$' + (fixed * RATE).toFixed(2) + '/hr';
     }
 
     function boxLayout() {
-      var count = aliveCount();
-      var shown = Math.min(count, MAX_SHOWN);
-      var per = Math.ceil(count / Math.max(1, shown));
-      var cols = Math.ceil(Math.sqrt(shown * 1.6));
-      var rows = Math.ceil(shown / cols);
       var x0 = st.w * 0.34, x1 = st.w * 0.97;
       var y0 = 34, y1 = st.h - 16;
+      /* Leave room for the state and multiplier even on a narrow phone. */
+      var maxCols = Math.max(1, Math.floor((x1 - x0) / 60));
+      var maxRows = Math.max(1, Math.floor((y1 - y0) / 52));
+      var shown = Math.min(fleet.length, MAX_SHOWN, maxCols * maxRows);
+      var cols = Math.min(maxCols, Math.max(Math.ceil(shown / maxRows), Math.ceil(Math.sqrt(shown * 1.6))));
+      var rows = Math.ceil(shown / cols);
       var bw = Math.min(92, (x1 - x0) / cols - 8);
       var bh = Math.min(46, (y1 - y0) / rows - 8);
-      return { shown: shown, per: per, cols: cols, rows: rows, x0: x0, y0: y0, bw: bw, bh: bh,
+      return { shown: shown, cols: cols, rows: rows, x0: x0, y0: y0, bw: bw, bh: bh,
                cw: (x1 - x0) / cols, ch: (y1 - y0) / rows };
     }
 
@@ -1394,7 +1405,7 @@
       t = t || 0;
       ctx.clearRect(0, 0, st.w, st.h);
       var users = usersNow();
-      var util = clamp(users / (Math.max(1, runningCount()) * PER_INSTANCE), 0, 1.3);
+      var util = Math.min(loadPerInstance(runningCount()), 1);
       var L = boxLayout();
 
       /* users cloud + lb */
@@ -1403,7 +1414,7 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = C.muted;
-      ctx.fillText(fmt(users) + ' users', st.w * 0.08, st.h * 0.16);
+      ctx.fillText(fmt(users) + ' users', lbX, st.h * 0.16, st.w * 0.32);
       var u;
       for (u = 0; u < 9; u++) {
         var ux = st.w * 0.05 + (u % 3) * st.w * 0.032;
@@ -1415,10 +1426,12 @@
       }
       drawNodeBox(ctx, lbX, lbY, 90, 40, 'Load balancer', C.sky, { hot: false });
 
-      /* instance boxes */
-      var alive = fleet.filter(function (f) { return f.state !== 'drain' || f.p > 0; });
-      var shownList = alive.slice(0, L.shown);
-      shownList.forEach(function (f, idx) {
+      /* Group the full fleet into at most 24 boxes. Show a representative
+         state per group and let the counters report exact running totals. */
+      for (var idx = 0; idx < L.shown; idx++) {
+        var start = Math.floor(idx * fleet.length / L.shown);
+        var size = Math.floor((idx + 1) * fleet.length / L.shown) - start;
+        var f = fleet[start];
         var p = boxPos(L, idx);
         var w = L.bw, h = L.bh;
         roundRect(ctx, p.x - w / 2, p.y - h / 2, w, h, 6);
@@ -1437,19 +1450,17 @@
         ctx.setLineDash([]);
         /* utilization fill */
         if (f.state === 'run') {
-          var uu = clamp(util + 0.06 * Math.sin(t / 900 + f.wobble), 0, 1);
-          ctx.fillStyle = uu > 0.95 ? 'rgba(225, 29, 72, 0.4)' : 'rgba(13, 148, 136, 0.35)';
-          ctx.fillRect(p.x - w / 2 + 2, p.y + h / 2 - 2 - (h - 4) * uu, w - 4, (h - 4) * uu);
+          ctx.fillStyle = util > 0.95 ? 'rgba(225, 29, 72, 0.4)' : 'rgba(13, 148, 136, 0.35)';
+          ctx.fillRect(p.x - w / 2 + 2, p.y + h / 2 - 2 - (h - 4) * util, w - 4, (h - 4) * util);
         }
-        ctx.font = '600 9px "IBM Plex Sans", sans-serif';
-        ctx.fillStyle = f.state === 'boot' ? C.amber : C.muted;
+        ctx.font = '600 12px "IBM Plex Sans", sans-serif';
+        ctx.fillStyle = C.text;
         ctx.textAlign = 'center';
-        ctx.fillText(f.state === 'boot' ? 'booting' : (f.state === 'drain' ? 'draining' : 'server'), p.x, p.y - 2);
-        if (L.per > 1 && f.state === 'run') {
-          ctx.fillStyle = C.faint;
-          ctx.fillText('×' + L.per, p.x, p.y + 10);
+        ctx.fillText(f.state === 'boot' ? 'booting' : (f.state === 'drain' ? 'draining' : 'server'), p.x, p.y - 2, w);
+        if (size > 1) {
+          ctx.fillText('×' + size, p.x, p.y + 12, w);
         }
-      });
+      }
 
       /* packets from lb to instances */
       packets.forEach(function (pk) {
@@ -1473,20 +1484,15 @@
     }
 
     function narrate() {
-      var users = usersNow();
+      var base = baseUsers();
+      sliderOut.textContent = fmt(base);
+      slider.setAttribute('aria-valuetext', fmt(base) + ' users before spike');
       var want = desiredCount();
-      if (spikeMult > 1.01) {
-        setStatus(statusEl, 'Traffic spike! Utilization jumped, the scaling policy fired, and ' + fmt(want) +
-          ' instances are the new target. Boot time is why fleets keep a little headroom.', 'bad');
-      } else if (users >= 500000) {
-        setStatus(statusEl, fmt(users) + ' concurrent users → ' + fmt(want) +
-          ' instances. Same architecture as at 100 users — that’s the point. Nothing about the design changed; only the count did.', 'ok');
-      } else if (users <= 300) {
-        setStatus(statusEl, 'Quiet hours: the fleet floor is 2 instances — never one, because a single machine is a single point of failure.');
-      } else {
-        setStatus(statusEl, fmt(users) + ' users → target ' + fmt(want) +
-          ' instances at ~70% utilization. The load balancer spreads requests; the policy resizes the fleet.');
-      }
+      var summary = (spikeMult > 1 ? '4× spike. ' : '') + fmt(usersNow()) +
+        ' users need ' + fmt(want) + ' instances under this policy.';
+      setStatus(statusEl, summary + (want === 2
+        ? ' The two-instance minimum still covers this load.'
+        : ' The target rounds up to keep each instance at or below 70% once the fleet settles.'));
     }
 
     var loop = makeLoop(function (t, dt) {
@@ -1494,10 +1500,6 @@
       if (adjustTimer <= 0) {
         adjustTimer = 600;
         adjust(false);
-      }
-      if (spikeUntil && t > spikeUntil) {
-        spikeMult = Math.max(1, spikeMult - dt / 1400);
-        if (spikeMult === 1) { spikeUntil = 0; narrate(); }
       }
       fleet.forEach(function (f) {
         if (f.state === 'boot') {
@@ -1519,42 +1521,29 @@
       draw(t);
     });
 
-    slider.addEventListener('input', function () {
-      if (reduced()) {
-        adjust(true);
-        updateStats();
-        draw();
-      }
-      narrate();
-    });
-
-    spikeBtn.addEventListener('click', function () {
-      spikeMult = 4;
-      spikeUntil = performance.now() + 5200;
-      if (reduced()) {
-        adjust(true);
-        updateStats();
-        draw();
-        setStatus(statusEl, 'Spike: users ×4 for a moment → the fleet target jumps to ' + fmt(desiredCount()) +
-          ' instances, then shrinks back as traffic fades. That round trip is elasticity.', 'ok');
-        spikeMult = 1;
-        spikeUntil = 0;
-        setTimeout(function () { adjust(true); updateStats(); draw(); }, 2500);
-        return;
-      }
-      narrate();
-    });
-
-    updateStats();
-    if (reduced()) {
-      adjust(true);
+    function changeLoad() {
+      if (reduced()) { adjust(true); }
       updateStats();
       draw();
       narrate();
+    }
+
+    slider.addEventListener('input', changeLoad);
+    spikeBtn.addEventListener('click', function () {
+      clearTimeout(spikeTimer);
+      spikeMult = 4;
+      changeLoad();
+      spikeTimer = setTimeout(function () {
+        spikeMult = 1;
+        changeLoad();
+      }, reduced() ? 2500 : 5200);
+    });
+
+    changeLoad();
+    if (reduced()) {
       onScreen(canvas, function () { draw(); });
     } else {
       onScreen(canvas, function () { loop.start(); }, function () { loop.stop(); });
-      narrate();
     }
   }
 

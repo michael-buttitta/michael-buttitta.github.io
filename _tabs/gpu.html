@@ -4,9 +4,8 @@ title: GPU
 icon: fas fa-microchip
 order: 5
 description: >-
-  An interactive visual guide to how modern GPUs work — massive parallelism,
-  the graphics pipeline, VRAM and bandwidth, tensor cores, ray tracing, and
-  GPU architecture, explained with live simulations.
+  When is a GPU worth renting? An NVIDIA warp groups 32 threads. Different
+  branches can leave lanes idle, so thread count alone can’t price a job.
 extra_css:
   - /assets/css/gpu.css
   - /assets/css/knowledge-nav.css
@@ -57,14 +56,13 @@ extra_js:
       <p class="gx-kicker">An interactive exhibit</p>
       <h1 class="gx-hero-title">Inside a Modern GPU</h1>
       <p class="gx-hero-sub">
-        Explore how billions of transistors work together to render graphics,
-        accelerate simulations, and power today's AI revolution.
+        Before I rent a GPU, I want to know how much work can run together. An
+        NVIDIA warp groups 32 threads. If they take different branches, some
+        lanes sit idle.
       </p>
       <p class="gx-hero-q">
-        One question runs through every chapter below:
-        <em>why does a chip with weaker, slower cores beat your CPU at some
-        jobs and lose badly at others &mdash; and what is it actually made
-        of?</em>
+        <em>What does an hour of GPU time buy me if half the chip is
+        waiting?</em> I’d need a benchmark on my workload to price the job.
       </p>
       <div class="gx-hero-cta">
         <a class="gx-btn gx-btn-primary" id="gx-hero-cta" href="#why">Begin exploring</a>

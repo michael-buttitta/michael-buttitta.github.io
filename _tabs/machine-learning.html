@@ -4,10 +4,8 @@ title: ML
 icon: fas fa-chart-line
 order: 13
 description: >-
-  An interactive visual guide to machine learning — how computers learn
-  patterns from data instead of following hand-written rules. Build a dataset,
-  train a classifier, roll a ball down a loss landscape, overfit a model on
-  purpose, and run your own ML lab, all with live simulations in the browser.
+  Lower the spam cutoff from 50 to 26. In 1,000 simulated emails, that
+  catches 41 more junk messages and flags 390 more good ones. Is it worth it?
 extra_css:
   - /assets/css/machine-learning.css
   - /assets/css/knowledge-nav.css
@@ -60,9 +58,10 @@ extra_js:
       <p class="ml-kicker">An interactive exhibit</p>
       <h1 class="ml-hero-title">Understanding Machine Learning</h1>
       <p class="ml-hero-sub">
-        Discover how computers learn patterns from data instead of following
-        hand-written rules &mdash; and train real models in your browser along
-        the way.
+        How many junk emails would I put up with to avoid missing one invoice?
+        In this sample of 1,000 emails, lowering the cutoff from 50 to 26
+        catches 41 more spam messages and flags 390 more good ones. The
+        model can’t tell me what a missed invoice costs.
       </p>
       <div class="ml-hero-cta">
         <a class="ml-btn ml-btn-primary" id="ml-hero-cta" href="#what">Start learning</a>
@@ -82,9 +81,8 @@ extra_js:
         without someone writing every rule?
       </p>
       <p class="ml-question-sub">
-        Hold on to that question. We will come back to it in almost every
-        chapter &mdash; and by the end, you will be able to answer it in
-        detail.
+        First train a filter on examples. Later, try setting the cutoff
+        yourself and see how many legitimate messages land in spam.
       </p>
     </div>
   </section>
@@ -766,7 +764,7 @@ extra_js:
           <output id="ml-met-thresh-out">50</output>
         </label>
         <button class="ml-btn" id="ml-met-strict" type="button">Protect the inbox</button>
-        <button class="ml-btn" id="ml-met-loose" type="button">Catch all spam</button>
+        <button class="ml-btn" id="ml-met-loose" type="button">Catch more spam</button>
       </div>
       <canvas id="ml-met-canvas" class="ml-canvas" aria-hidden="true"></canvas>
       <div class="ml-met-grid">

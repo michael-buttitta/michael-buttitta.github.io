@@ -371,7 +371,7 @@
       if (reduced()) {
         hops.forEach(function (h) { h.classList.add('is-visited'); });
         select(hops[hops.length - 1], true);
-        status.textContent = 'Six hops, one encrypted prompt — arrived at the cloud region.';
+        status.textContent = 'Example route complete. Six steps to the cloud region.';
         status.classList.add('is-ok');
         return;
       }
@@ -380,10 +380,10 @@
       var i = 0;
       function next() {
         if (i >= hops.length) {
-          status.textContent = 'Arrived — total network time is usually a few dozen milliseconds.';
+          status.textContent = 'Example route complete. Playback time is illustrative.';
           status.classList.add('is-ok');
           play.disabled = false;
-          play.textContent = 'Send it again';
+          play.textContent = 'Replay the route';
           timer = null;
           return;
         }
@@ -538,7 +538,7 @@
               ' checked the session and handed the prompt to the inference service…');
           } else {
             if (d.mine) {
-              setStatusText('Queued on the GPU cluster — chapter 5 begins.');
+              setStatusText('The example request reached the simulated GPU queue.');
               status.classList.add('is-ok');
               play.disabled = false;
               play.textContent = 'Route it again';
@@ -575,7 +575,7 @@
       play.disabled = true;
       mine = { p: 0, phase: 0, server: 0, mine: true };
       dots.push(mine);
-      setStatusText('Your prompt arrives with everyone else’s…');
+      setStatusText('Routing the example prompt…');
       loop.start();
     });
   }
@@ -647,8 +647,9 @@
     if (!input || !toksEl || !idsEl || !embEl || !countEl) { return; }
 
     function render() {
-      var text = input.value.slice(0, 240);
-      var toks = tokenize(text).slice(0, 48);
+      var text = Array.from(input.value).slice(0, 240).join('');
+      var allTokens = tokenize(text);
+      var toks = allTokens.slice(0, 48);
       toksEl.innerHTML = '';
       idsEl.innerHTML = '';
       embEl.innerHTML = '';
@@ -677,8 +678,9 @@
         }
         window.exhibitAppendToken(embEl, emb);
       });
-      countEl.textContent = text.length + ' characters → ' + toks.length +
-        ' tokens' + (toks.length ? ' (␣ marks a leading space — part of the token)' : '');
+      countEl.textContent = Array.from(text).length + ' characters → ' + allTokens.length +
+        ' tokens' + (allTokens.length > toks.length ? ' (first 48 shown)' : '') +
+        (toks.length ? ' · ␣ marks a leading space' : '');
     }
 
     var deb = null;
@@ -852,7 +854,7 @@
     var diagram = $('#cg-tf-diagram');
     if (!layersEl || !inEl || !outEl || !play || !status || !diagram) { return; }
 
-    var TOKS = ['Explain', '␣why', '␣sun', 'sets', '␣are', '␣red', '.'];
+    var TOKS = tokenize('Explain why sunsets are red.').map(function (token) { return token.replace(/ /g, '␣'); });
     TOKS.forEach(function (t) {
       var c = document.createElement('span');
       c.className = 'cg-tf-chip';
@@ -878,7 +880,7 @@
       'Feed-forward: each vector is transformed on its own.',
       'The same two moves repeat, layer after layer — meaning accumulates.',
       'The final vectors are scored against every token in the vocabulary.',
-      'Highest-probability candidate: “␣Sunsets” — the answer’s first token.'
+      'Scripted example complete. “Sunsets” is the preset first word.'
     ];
 
     var timer = null;
@@ -893,12 +895,12 @@
     function finish() {
       var chip = document.createElement('span');
       chip.className = 'cg-tf-chip is-out';
-      chip.textContent = '␣Sunsets';
+      chip.textContent = 'Sunsets';
       outEl.appendChild(chip);
       status.textContent = NARRATION[5];
       status.classList.add('is-ok');
       play.disabled = false;
-      play.textContent = 'Run it again';
+      play.textContent = 'Replay layers';
     }
 
     play.addEventListener('click', function () {
@@ -1141,47 +1143,41 @@
       drawGrid(gpu, gpuDone, C.teal);
     }
 
-    var cpuT = null, gpuT = null;
+    var CPU_STEP = 5, GPU_STEP = 96;
+    var summary = 'Scripted comparison. CPU side fills in ' + Math.ceil(TOTAL / CPU_STEP) +
+      ' frames and GPU side in ' + Math.ceil(TOTAL / GPU_STEP) + ' frames.';
     var loop = makeLoop(function () {
       if (cpuDone < TOTAL) {
-        cpuDone = Math.min(TOTAL, cpuDone + 5);
-        if (cpuDone >= TOTAL) { cpuT = performance.now(); }
+        cpuDone = Math.min(TOTAL, cpuDone + CPU_STEP);
       }
       if (gpuDone < TOTAL) {
-        gpuDone = Math.min(TOTAL, gpuDone + 96);
-        if (gpuDone >= TOTAL) { gpuT = performance.now(); }
+        gpuDone = Math.min(TOTAL, gpuDone + GPU_STEP);
       }
       render();
       if (cpuDone >= TOTAL && gpuDone >= TOTAL) {
         loop.stop();
         running = false;
         btn.disabled = false;
-        btn.textContent = 'Race again';
-        var ratio = cpuT && gpuT && (gpuT - t0) > 0
-          ? ((cpuT - t0) / (gpuT - t0)).toFixed(0) : '≈20';
-        status.textContent = 'Same matrix, same work — the GPU finished ~' + ratio +
-          '× sooner by doing it in wide parallel waves. (Illustrative speeds.)';
+        btn.textContent = 'Replay comparison';
+        status.textContent = summary;
         status.classList.add('is-ok');
       }
     });
-    var t0 = 0;
 
     btn.addEventListener('click', function () {
       if (running) { return; }
-      cpuDone = 0; gpuDone = 0; cpuT = null; gpuT = null;
+      cpuDone = 0; gpuDone = 0;
       status.classList.remove('is-ok');
       if (reduced()) {
         cpuDone = TOTAL; gpuDone = TOTAL;
         render();
-        status.textContent = 'Both compute the same matrix — the GPU in a few wide ' +
-          'parallel waves, the CPU cell by cell. (Illustrative.)';
+        status.textContent = summary;
         status.classList.add('is-ok');
         return;
       }
       running = true;
       btn.disabled = true;
-      status.textContent = 'Computing one attention score matrix…';
-      t0 = performance.now();
+      status.textContent = 'Playing the two fill patterns…';
       loop.start();
     });
 
@@ -1404,61 +1400,46 @@
       'atmosphere on its way to your eyes. Air molecules scatter the short blue ' +
       'wavelengths in every direction, so mostly the longer red and orange light ' +
       'survives the trip.').split(' ');
-    var PER_WORD = 65;
-    var timers = [];
+    var FIRST_WORD = 300, PER_WORD = 65;
+    var total = FIRST_WORD + (ANSWER.length - 1) * PER_WORD;
+    var firstLabel = 'First word at ' + (FIRST_WORD / 1000).toFixed(1) + ' s';
+    var lastTime = (total / 1000).toFixed(2) + ' s';
 
-    function resetSides() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      waitB.innerHTML = '<span class="cg-stream-placeholder">—</span>';
-      liveB.innerHTML = '<span class="cg-stream-placeholder">—</span>';
-      waitT.textContent = '';
-      liveT.textContent = '';
+    function finish() {
+      waitB.textContent = ANSWER.join(' ');
+      waitT.textContent = 'Full reply at ' + lastTime;
+      liveT.textContent = firstLabel + ' · done at ' + lastTime;
+      play.disabled = false;
+      play.textContent = 'Replay both versions';
+      if (status) {
+        status.textContent = 'Scripted playback complete. Both versions finish at the same point.';
+        status.classList.add('is-ok');
+      }
     }
 
     play.addEventListener('click', function () {
-      resetSides();
-      var total = ANSWER.length * PER_WORD + 350;
-
       if (reduced()) {
-        waitB.textContent = ANSWER.join(' ');
         liveB.textContent = ANSWER.join(' ');
-        waitT.textContent = 'first word after ~' + (total / 1000).toFixed(1) + ' s';
-        liveT.textContent = 'first word after ~0.3 s';
-        if (status) {
-          status.textContent = 'Same total time — streaming just shows each token as it exists.';
-        }
+        finish();
         return;
       }
 
       play.disabled = true;
-      if (status) { status.textContent = 'Both replies are being generated…'; }
-
-      /* streaming side: words appear as generated */
-      liveB.innerHTML = '';
-      ANSWER.forEach(function (w, i) {
-        timers.push(setTimeout(function () {
-          liveB.appendChild(document.createTextNode((i ? ' ' : '') + w));
-          if (i === 0) { liveT.textContent = 'first word after ~0.3 s'; }
-          if (i === ANSWER.length - 1) {
-            liveT.textContent = 'first word after ~0.3 s · done at ~' +
-              (total / 1000).toFixed(1) + ' s';
-          }
-        }, 300 + i * PER_WORD));
-      });
-
-      /* waiting side: spinner until everything is done */
+      if (status) {
+        status.classList.remove('is-ok');
+        status.textContent = 'Playing the same written reply two ways…';
+      }
       waitB.innerHTML = '<span class="cg-spin" aria-hidden="true"></span>';
-      timers.push(setTimeout(function () {
-        waitB.textContent = ANSWER.join(' ');
-        waitT.textContent = 'first word after ~' + (total / 1000).toFixed(1) + ' s';
-        play.disabled = false;
-        play.textContent = 'Run it again';
-        if (status) {
-          status.textContent = 'Identical generation time — only the delivery differed.';
-          status.classList.add('is-ok');
-        }
-      }, 300 + total));
+      liveB.textContent = '';
+      waitT.textContent = '';
+      liveT.textContent = '';
+      ANSWER.forEach(function (w, i) {
+        setTimeout(function () {
+          liveB.appendChild(document.createTextNode((i ? ' ' : '') + w));
+          if (i === 0) { liveT.textContent = firstLabel; }
+          if (i === ANSWER.length - 1) { finish(); }
+        }, FIRST_WORD + i * PER_WORD);
+      });
     });
   }
 
@@ -1595,8 +1576,8 @@
       desc: 'Thousands of cores push your tokens through every layer: attention, feed-forward, repeat.' },
     { name: 'Token sampling', t: 'every single token', topic: 'ai', link: '/ai/', linkName: 'Understanding AI',
       desc: 'Temperature, top-k, and top-p turn the probability distribution into one chosen token — again and again.' },
-    { name: 'Streaming back', t: 'tokens as they exist', topic: 'internet', link: '/internet/', linkName: 'How the Internet Works',
-      desc: 'Each new token is encrypted and sent immediately over the same connection your prompt used.' },
+    { name: 'Streaming back', t: 'in chunks', topic: 'internet', link: '/internet/', linkName: 'How the Internet Works',
+      desc: 'The service sends chunks of the answer over an encrypted connection as they become available.' },
     { name: 'Browser render', t: '~16 ms per frame', topic: 'cpu', link: '/cpu/', linkName: 'Inside a CPU',
       desc: 'The browser appends each token to the page and your CPU and GPU repaint the text.' },
     { name: 'Pixels on screen', t: 'total: roughly 1–3 s', topic: 'chatgpt', link: '/map/', linkName: 'The Technology Map',
@@ -1659,14 +1640,13 @@
       var p = document.createElement('p');
       var b = document.createElement('span');
       b.className = 'cg-trace-detail-name';
-      b.textContent = 'Delivered.';
+      b.textContent = 'Walkthrough complete.';
       p.appendChild(b);
-      p.appendChild(document.createTextNode('“' + promptText + '” made the full journey — ' +
-        TRACE_STEPS.length + ' stages across ten technologies, in roughly the time it takes to blink twice. ' +
-        'Select any stage above to revisit it.'));
+      p.appendChild(document.createTextNode('“' + promptText + '” labeled this ' +
+        TRACE_STEPS.length + '-stage example. No prompt was sent. Select any stage to revisit it.'));
       detail.appendChild(p);
       run.disabled = false;
-      run.textContent = 'Trace it again';
+      run.textContent = 'Replay walkthrough';
       timer = null;
     }
 

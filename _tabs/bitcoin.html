@@ -4,10 +4,9 @@ title: Bitcoin
 icon: fab fa-bitcoin
 order: 11
 description: >-
-  An interactive visual guide to how Bitcoin works — the double-spending
-  problem, blockchains, keys and signatures, mining and proof of work,
-  consensus, the 21 million supply schedule, and the Lightning Network,
-  explained with live cryptography running in your browser.
+  Would you ship an order on a signature alone? Sign “Pay Bob 0.5 BTC” and
+  edit the amount. Verification is quick, but it can’t tell you the payment
+  settled.
 extra_css:
   - /assets/css/bitcoin.css
   - /assets/css/knowledge-nav.css
@@ -54,8 +53,9 @@ extra_js:
       <p class="bx-kicker">An interactive exhibit</p>
       <h1 class="bx-hero-title">Understanding Bitcoin</h1>
       <p class="bx-hero-sub">
-        Explore how mathematics, cryptography, and decentralized consensus
-        created the world's first truly digital money.
+        I wouldn’t ship an order on a signature alone. Sign “Pay Bob 0.5 BTC”
+        and change the amount. Checking a signature is fast. Waiting for a
+        payment to confirm takes longer. This demo moves no bitcoin.
       </p>
       <div class="bx-hero-cta">
         <a class="bx-btn bx-btn-primary" id="bx-hero-cta" href="#money">Begin exploring</a>
@@ -661,10 +661,10 @@ extra_js:
       </div>
       <p class="bx-mono bx-sign-sig" id="bx-sign-sig"></p>
       <p class="bx-caption">
-        This is exactly how spending works: a transaction is a message, and the
-        network accepts it only with a valid signature from the key that owns
-        the coins. Verification needs only the <em>public</em> key &mdash;
-        anyone can check, no one can forge. Bitcoin uses ECDSA and, since the
+        The public key lets you check a signature on this message. To spend
+        bitcoin, a wallet signs transaction data. The network also checks
+        that the outputs being spent exist and are still unspent.
+        Bitcoin uses ECDSA and, since the
         2021 Taproot upgrade, Schnorr signatures.
       </p>
     </div>

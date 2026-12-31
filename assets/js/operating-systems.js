@@ -179,11 +179,11 @@
 
   function initHero() {
     var BOOTLINES = [
-      'Reached target: Graphical Interface',
+      'Desktop ready',
       'Started scheduler on 8 CPUs',
       'Memory: 16268 MB available',
       'Mounted /dev/nvme0n1p2 as /',
-      'Loaded driver: gpu, nvme, usbhid, wifi',
+      'Loaded device drivers',
       'Started Network Manager',
       'Session opened for user'
     ];
