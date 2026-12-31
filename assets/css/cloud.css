@@ -685,8 +685,7 @@
 }
 
 #cloud-experience .cl-k8s-node.is-dead {
-  opacity: 0.45;
-  border-color: var(--focus);
+  background: var(--wash);
 }
 
 #cloud-experience .cl-k8s-node-title {
@@ -723,7 +722,6 @@
 
 #cloud-experience .cl-pod.is-starting {
   border-style: dashed;
-  opacity: 0.75;
 }
 
 #cloud-experience .cl-pod.is-lost {
@@ -1127,7 +1125,7 @@
 #cloud-experience .cl-build-box.is-fail {
   border-color: var(--focus);
   color: var(--link);
-  opacity: 0.6;
+  background: var(--wash);
 }
 
 #cloud-experience .cl-build-empty {

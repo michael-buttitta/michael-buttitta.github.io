@@ -1,7 +1,6 @@
 p, dd { max-width: 68ch; text-wrap: pretty; }
 h3 { font-size: 24px; }
 ol, ul { list-style: none; padding: 0; }
-h1 span { color: var(--blue); }
 h1 { font-size: clamp(56px, 5.25vw, 72px); letter-spacing: -.035em; }
 .intro {
   display: grid;

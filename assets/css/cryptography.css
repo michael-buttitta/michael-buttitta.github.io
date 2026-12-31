@@ -690,8 +690,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-position: center;
-  background-repeat: no-repeat;
+  mask-position: center;
+  mask-repeat: no-repeat;
 }
 
 #crypto-experience .cy-verdict[data-state='valid'] {
@@ -706,7 +706,8 @@
 }
 
 #crypto-experience .cy-verdict[data-state='valid'] .cy-verdict-icon::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232dd4bf' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: var(--ink);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 #crypto-experience .cy-verdict[data-state='invalid'] {
@@ -721,7 +722,8 @@
 }
 
 #crypto-experience .cy-verdict[data-state='invalid'] .cy-verdict-icon::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fb7185' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: var(--ink);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* ---------- 07: TLS steps ------------------------------------------------ */
@@ -1074,7 +1076,6 @@
   border: 1px solid var(--rule);
   border-radius: 10px;
   background: var(--white);
-  opacity: 0.55;
 }
 
 #crypto-experience .cy-lab-stage h4 {
@@ -1115,13 +1116,16 @@
   content: '';
   position: absolute;
   inset: -2px;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 15px 15px;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 15px 15px;
+}
+
+#crypto-experience .cy-lab-stage:is(.is-active, .is-bad, .is-warn) .cy-lab-stage-detail {
+  color: var(--link);
 }
 
 #crypto-experience .cy-lab-stage.is-active {
-  opacity: 1;
   border-color: var(--focus);
   background: var(--wash);
 }
@@ -1130,21 +1134,17 @@
   border-color: var(--link);
 }
 
-#crypto-experience .cy-lab-stage.is-ok {
-  opacity: 1;
-}
-
 #crypto-experience .cy-lab-stage.is-ok .cy-lab-stage-icon {
   border-color: var(--focus);
   background: var(--wash);
 }
 
 #crypto-experience .cy-lab-stage.is-ok .cy-lab-stage-icon::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232dd4bf' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: var(--ink);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 #crypto-experience .cy-lab-stage.is-bad {
-  opacity: 1;
   border-color: var(--focus);
   background: var(--wash);
 }
@@ -1155,7 +1155,8 @@
 }
 
 #crypto-experience .cy-lab-stage.is-bad .cy-lab-stage-icon::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fb7185' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: var(--ink);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 #crypto-experience .cy-lab-stage.is-bad .cy-lab-stage-out {
@@ -1163,7 +1164,6 @@
 }
 
 #crypto-experience .cy-lab-stage.is-warn {
-  opacity: 1;
   border-color: var(--focus);
   background: var(--wash);
 }

@@ -475,6 +475,7 @@
 
 #blockchain-experience .bc-block.is-selected .bc-block-inner {
   border-color: var(--link);
+  box-shadow: inset 0 0 0 2px var(--link);
   background: var(--wash);
   color: var(--ink);
   transform: translateY(-2px);

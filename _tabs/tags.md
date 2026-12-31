@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: Tags
+description: Browse posts by tag.
 order: 3
 ---
 

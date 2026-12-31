@@ -79,6 +79,14 @@ to avoid the vibe-coded look. The dark slate/teal system is superseded.
 - White labels on the dark exhibit data series reach 6.75:1 on teal
   (`#08675e`), 7.24:1 on amber (`#854709`), 7.47:1 on rose (`#9e2642`),
   7.83:1 on violet (`#63418f`) and 7.23:1 on lime (`#406018`).
+- Exhibit UI: focus blue `#2a6fa1` on wash reaches 4.38:1 and muted
+  `#5b6b7c` reaches 4.44:1. Use these for marks only on wash. Use navy or
+  link blue for text, including status details and diagram labels.
+- On the white map, nodes at 85% opacity keep navy labels at 9.10:1 and
+  link-blue glyphs at 5.84:1 on white or 4.89:1 on wash. Focus strokes
+  reach 4.00:1 or 3.36:1 respectively and the nested progress ring 4.68:1.
+  At 80% on white, focus and link-blue edges reach 3.63:1 and 5.12:1.
+  At the same opacity, amber and rose plot points reach 4.53:1 and 4.92:1.
 - Contrast floor: 4.5:1 body, 3:1 large/UI (WCAG AA). New pairings are
   computed and added here before use.
 - Dark mode, if offered later, is a variant of this system, not the default.

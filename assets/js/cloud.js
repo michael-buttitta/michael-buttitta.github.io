@@ -427,7 +427,6 @@
     var spikeOut = $('#cl-demand-spike-out');
     var prov = $('#cl-demand-prov');
     var provOut = $('#cl-demand-prov-out');
-    var provWrap = $('#cl-demand-prov-wrap');
     var utilEl = $('#cl-demand-util');
     var wasteEl = $('#cl-demand-waste');
     var dropEl = $('#cl-demand-drop');
@@ -578,7 +577,6 @@
       ownBtn.setAttribute('aria-pressed', String(m === 'own'));
       cloudBtn.setAttribute('aria-pressed', String(m === 'cloud'));
       prov.disabled = (m === 'cloud');
-      provWrap.style.opacity = (m === 'cloud') ? '0.45' : '1';
       render();
     }
 

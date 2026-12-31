@@ -699,7 +699,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-#chatgpt-experience .cg-samp-bar.is-cut { opacity: 0.38; }
+#chatgpt-experience .cg-samp-bar.is-cut .cg-samp-word {
+  color: var(--muted);
+}
 
 #chatgpt-experience .cg-samp-bar.is-cut .cg-samp-fill {
   background: var(--muted);
@@ -911,7 +913,7 @@
   display: block;
   width: 100%;
   padding: 0.65rem 0.75rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--focus);
   border-radius: 10px;
   background: var(--white);
   color: var(--ink);
@@ -946,16 +948,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-#chatgpt-experience .cg-trace-step.is-pending > button { opacity: 0.45; }
-
-#chatgpt-experience .cg-trace-step.is-active > button {
-  opacity: 1;
-  border-color: var(--link);
+#chatgpt-experience .cg-trace-step.is-pending:not(.is-active) .cg-trace-name {
+  color: var(--muted);
 }
 
-#chatgpt-experience .cg-trace-step.is-done > button {
-  opacity: 1;
-  border-color: var(--focus);
+#chatgpt-experience .cg-trace-step.is-active > button {
+  border-color: var(--link);
+  box-shadow: inset 0 0 0 2px var(--link);
 }
 
 #chatgpt-experience .cg-trace-detail {

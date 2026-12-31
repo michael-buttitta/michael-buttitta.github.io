@@ -824,8 +824,12 @@
 }
 
 #ml-experience .ml-lab-controls .ml-slider-label.is-disabled {
-  opacity: 0.4;
+  color: var(--muted);
   pointer-events: none;
+}
+
+#ml-experience .ml-lab-controls .ml-slider-label.is-disabled output {
+  color: inherit;
 }
 
 #ml-experience .ml-lab-btns {

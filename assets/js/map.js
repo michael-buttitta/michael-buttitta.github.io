@@ -333,7 +333,7 @@
   /* ======================================================================
      Pan & zoom (pointer events: drag, wheel, pinch)
   ====================================================================== */
-  var view = { x: 0, y: 0, k: 1 };
+  var view;
   var pointers = new Map();
   var suppressClick = false;
   var dragDist = 0;
@@ -341,6 +341,12 @@
   function applyView() {
     gRoot.setAttribute('transform',
       'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')');
+  }
+
+  function resetView() {
+    // Leave room above the LLM node for its radius and progress ring.
+    view = { x: 0, y: 48, k: 1 };
+    applyView();
   }
 
   /* px-per-viewBox-unit for the current layout (preserveAspectRatio=meet) */
@@ -372,6 +378,7 @@
   }
 
   function initPanZoom() {
+    resetView();
     stage.addEventListener('wheel', function (ev) {
       /* The details panel scrolls independently of the graph beneath it. */
       if (ev.target.closest('.tm-panel')) return;
@@ -443,10 +450,7 @@
     document.getElementById('tm-zoom-out').addEventListener('click', function () {
       zoomAt(VB_W / 2, VB_H / 2, view.k / 1.3);
     });
-    document.getElementById('tm-zoom-reset').addEventListener('click', function () {
-      view = { x: 0, y: 0, k: 1 };
-      applyView();
-    });
+    document.getElementById('tm-zoom-reset').addEventListener('click', resetView);
 
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !panel.hidden) {

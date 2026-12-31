@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+description: I explore technologies as I seek to better understand AI and crypto.
 portrait: /assets/img/headshot.jpg
 order: 1
 ---

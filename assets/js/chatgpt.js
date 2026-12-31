@@ -762,7 +762,7 @@
       if (hover) {
         nearest(hover, 3).forEach(function (rec) {
           var a = px(hover), b = px(rec.q);
-          ctx.strokeStyle = 'rgba(45, 212, 191, 0.5)';
+          ctx.strokeStyle = C.lineStrong;
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -778,7 +778,7 @@
         ctx.beginPath();
         ctx.arc(pos.x, pos.y, isH ? 7 : 5, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = hover && !isH ? 0.55 : 1;
+        ctx.globalAlpha = hover && !isH ? 0.8 : 1;
         ctx.fill();
         ctx.globalAlpha = 1;
         ctx.fillStyle = isH ? C.strong : C.text;

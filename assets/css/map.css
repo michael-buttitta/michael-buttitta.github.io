@@ -233,11 +233,11 @@
 /* focus / search / filter dimming */
 #map-experience svg.is-focused .tm-node:not(.is-active):not(.is-linked),
 #map-experience svg.is-narrowed .tm-node:not(.is-match) {
-  opacity: 0.75;
+  opacity: 0.85;
 }
 #map-experience svg.is-focused g.tm-edge-g:not(.is-linked),
 #map-experience svg.is-narrowed g.tm-edge-g {
-  opacity: 0.12;
+  opacity: 0.8;
 }
 
 
@@ -357,6 +357,13 @@
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
+}
+#map-experience .tm-panel-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 #map-experience .tm-panel-links a:hover { border-color: var(--link); }
 #map-experience .tm-panel-links .tm-pill-planned {
@@ -517,6 +524,7 @@
 #map-experience .tm-path-steps li { position: relative; }
 #map-experience .tm-path-steps a {
   display: flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.65rem;
   padding: 0.34rem 0.3rem;
@@ -587,9 +595,7 @@
 }
 #map-experience .tm-card {
   display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 0.15rem;
   align-items: center;
   padding: 0.9rem 1rem;
@@ -603,17 +609,6 @@
   border-color: var(--link);
   transform: translateY(-2px);
   color: var(--ink);
-}
-#map-experience .tm-card-icon {
-  grid-row: 1 / span 2;
-  width: 2.3rem;
-  height: 2.3rem;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--link) 14%, transparent);
-  color: var(--link);
-  font-size: 0.95rem;
 }
 #map-experience .tm-card-name {
   font-size: 0.92rem;

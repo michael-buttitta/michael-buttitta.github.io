@@ -423,8 +423,6 @@
   pointer-events: none;
 }
 
-#gpu-experience .gx-svg-label-dim { fill: var(--muted); }
-
 #gpu-experience .gx-svg-die-name {
   font-family: var(--mono);
   font-size: 12px;
@@ -689,6 +687,12 @@
 
 #gpu-experience .gx-memseg[aria-hidden="true"] { display: none; }
 
+#gpu-experience .gx-memseg[data-kind='free'] {
+  background: var(--wash);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+
 #gpu-experience .gx-memseg:hover,
 #gpu-experience .gx-memseg.is-active {
   box-shadow: inset 0 0 0 2px currentColor;
@@ -712,10 +716,6 @@
 #gpu-experience .gx-memseg[data-kind='buffers']  { background: var(--series-lime); }
 #gpu-experience .gx-memseg[data-kind='weights']  { background: var(--series-amber); }
 #gpu-experience .gx-memseg[data-kind='kv']       { background: var(--series-rose); }
-#gpu-experience .gx-memseg[data-kind='free'] {
-  background: var(--wash);
-  color: var(--ink);
-}
 
 @media (max-width: 760px) {
   #gpu-experience .gx-memmap {

@@ -1369,7 +1369,7 @@
       if (selA && !selB) {
         pts.forEach(function (p) {
           if (nbSet[p.word] === undefined) { return; }
-          ctx.strokeStyle = 'rgba(45, 212, 191, ' + (0.15 + nbSet[p.word] * 0.5) + ')';
+          ctx.strokeStyle = C.lineStrong;
           ctx.lineWidth = 1 + nbSet[p.word] * 2;
           ctx.beginPath();
           ctx.moveTo(selA.x, selA.y);
@@ -1378,7 +1378,7 @@
         });
       }
       if (selA && selB) {
-        ctx.strokeStyle = 'rgba(139, 92, 246, 0.7)';
+        ctx.strokeStyle = C.violet;
         ctx.lineWidth = 2;
         ctx.setLineDash([5, 4]);
         ctx.beginPath();
@@ -1394,7 +1394,7 @@
         var r = 3 + Math.min(p.freq, 30) * 0.12 + (isSel ? 3 : 0);
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = isSel ? C.teal : (isNb ? 'rgba(45, 212, 191, 0.75)' : (isHover ? C.text : 'rgba(19, 41, 75, 0.55)'));
+        ctx.fillStyle = isSel ? C.teal : (isNb ? C.lineStrong : (isHover ? C.text : 'rgba(19, 41, 75, 0.55)'));
         ctx.fill();
         ctx.font = (isSel || isNb || isHover ? '700 12px' : '500 10px') + ' "IBM Plex Sans", sans-serif';
         ctx.fillStyle = isSel ? C.strong : (isNb ? C.teal : (isHover ? C.strong : C.muted));

@@ -450,8 +450,10 @@
   color: var(--ink);
 }
 
+/* Read-only probability rows still carry the token and its percentage. */
 #llm-experience .llm-bar[disabled] {
   cursor: default;
+  opacity: 1;
 }
 
 #llm-experience .llm-bar:not([disabled]):hover {
@@ -462,10 +464,6 @@
 #llm-experience .llm-bar.is-hot {
   border-color: var(--focus);
   background: var(--wash);
-}
-
-#llm-experience .llm-bar.is-killed {
-  opacity: 0.35;
 }
 
 #llm-experience .llm-bar.is-killed .llm-bar-label {
@@ -955,12 +953,8 @@
   white-space: nowrap;
 }
 
-#llm-experience .llm-ctx-msg.is-lost {
-  opacity: 0.32;
-}
-
 #llm-experience .llm-ctx-msg.is-lost .llm-ctx-bar {
-  background: var(--focus);
+  background: var(--muted);
 }
 
 #llm-experience .llm-ctx-msg.is-lost .llm-ctx-n {

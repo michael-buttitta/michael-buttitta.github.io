@@ -1,8 +1,15 @@
-<ul class="archive-list">
+<ul class="archive-list post-list">
   {% for post in include.posts %}
     <li>
-      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <p class="post-list-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <span>{% include reading-time.html content=post.content %}</span>
+      </p>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      {% assign summary = post.subtitle | default: post.description | strip %}
+      {% if summary != empty %}
+        <p class="archive-summary">{{ summary | escape }}</p>
+      {% endif %}
     </li>
   {% else %}
     <li>No posts yet.</li>

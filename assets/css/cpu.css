@@ -335,18 +335,16 @@
   border-radius: 6px;
   border: 1px solid transparent;
   font-size: 0.875rem;
-  color: var(--link);
-  opacity: 0.35;
+  color: var(--muted);
 }
 
 #cpu-experience .cx-flow-instrs code.is-shown {
-  opacity: 1;
+  color: var(--link);
 }
 
 #cpu-experience .cx-flow-instrs code.is-live {
   border-color: var(--focus);
   color: var(--link);
-  opacity: 1;
 }
 
 #cpu-experience .cx-flow-chip svg {
@@ -636,7 +634,7 @@
 }
 
 #cpu-experience .cx-svg-sublabel {
-  fill: var(--muted);
+  fill: var(--link);
   font-size: 11.5px;
   text-anchor: middle;
   pointer-events: none;
@@ -842,7 +840,12 @@
   stroke: var(--focus);
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
-  opacity: 0.6;
+}
+
+/* The 350-unit cache line crosses two labels. Paint only the 30-unit
+   gap to Scheduler. The other gaps already have their own lines. */
+#cpu-experience .cx-fdx-paths line[x1="516"] {
+  stroke-dasharray: 5 5 5 5 5 325;
 }
 
 #cpu-experience .cx-fdx-token {
@@ -1176,8 +1179,8 @@
   color: var(--muted);
 }
 
-#cpu-experience .cx-reg-dim {
-  opacity: 0.55;
+#cpu-experience .cx-reg-dim :is(.cx-reg-name, .cx-reg-val) {
+  color: var(--muted);
 }
 
 #cpu-experience .cx-flagchips {

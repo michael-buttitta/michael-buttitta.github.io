@@ -77,7 +77,7 @@
 }
 .post-nav a { display: block; min-height: 44px; text-decoration: none; font-weight: 550; }
 .post-nav a:hover { text-decoration: underline; }
-.post-nav .next { text-align: right; }
+.post-nav .next { grid-column: 2; text-align: right; }
 .post-nav .label {
   display: block;
   font: 500 14px/1.5 var(--mono);
@@ -95,7 +95,12 @@
   font-weight: 550; text-decoration: none; font-size: 20px;
 }
 .archive-list a:hover { text-decoration: underline; }
-.archive-list time, .archive-count { font: 500 14px/1.5 var(--mono); color: var(--muted); white-space: nowrap; }
+.archive-count, .post-list-meta { font: 500 14px/1.5 var(--mono); color: var(--muted); }
+.archive-count { white-space: nowrap; }
+.archive-list.post-list li { display: block; padding: 24px 0; }
+.post-list-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.post-list h2 a { font-size: 28px; }
+.archive-summary { color: var(--muted); }
 .archive-nav { margin-top: 24px; flex-wrap: wrap; gap: 8px 24px; }
 .actions a[aria-current], .masthead a[aria-current] { color: var(--ink); text-decoration: underline; }
 .site-footer {
@@ -113,7 +118,7 @@
   .page-heading .post-kicker { letter-spacing: .035em; margin-bottom: 8px; }
   .post-body h2 { font-size: 28px; }
   .post-nav { grid-template-columns: 1fr; }
-  .post-nav .next { text-align: left; }
+  .post-nav .next { grid-column: auto; text-align: left; }
   .archive-list li { flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 16px; }
   .archive-list a { flex: auto; }
   .site-footer { flex-direction: column; align-items: start; margin-top: 32px; }

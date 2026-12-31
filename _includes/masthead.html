@@ -10,8 +10,8 @@
       </a>
       <button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button>
       <nav id="nav" aria-label="Main">
-        <a href="{{ '/' | relative_url }}#projects">Projects</a>
         <a href="{{ '/' | relative_url }}#writing">Writing</a>
+        <a href="{{ '/' | relative_url }}#projects">Projects</a>
         <a href="{{ '/' | relative_url }}#explainers">Explainers</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         <a class="contact" href="mailto:{{ site.social.email }}">Get in touch <span aria-hidden="true">↗</span></a>

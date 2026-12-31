@@ -12,8 +12,7 @@ layout: default
   <div class="post-meta">
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
     <span>By {{ site.title | escape }}</span>
-    {% assign words = content | number_of_words %}
-    <span>{{ words | divided_by: 200 | plus: 1 }} min read</span>
+    <span>{% include reading-time.html content=content %}</span>
   </div>
 
   <div class="post-body">
@@ -21,25 +20,22 @@ layout: default
   </div>
 
   {% if page.tags.size > 0 %}
-    <div class="post-tags" aria-label="Tags">
+    <nav class="post-tags" aria-label="Tags">
       {% for tag in page.tags %}
-        <a href="{{ '/tags/' | append: tag | append: '/' | relative_url }}">{{ tag | escape }}</a>
+        {% assign slug = tag | slugify %}
+        <a href="{{ '/tags/' | append: slug | append: '/' | relative_url }}">{{ tag | escape }}</a>
       {% endfor %}
-    </div>
+    </nav>
   {% endif %}
 
   {% if page.previous or page.next %}
     <nav class="post-nav" aria-label="More writing">
-      <div>
-        {% if page.previous %}
-          <a href="{{ page.previous.url | relative_url }}"><span class="label">Previous</span>{{ page.previous.title | escape }}</a>
-        {% endif %}
-      </div>
-      <div class="next">
-        {% if page.next %}
-          <a href="{{ page.next.url | relative_url }}"><span class="label">Next</span>{{ page.next.title | escape }}</a>
-        {% endif %}
-      </div>
+      {% if page.previous %}
+        <a rel="prev" href="{{ page.previous.url | relative_url }}"><span class="label">Previous</span>{{ page.previous.title | escape }}</a>
+      {% endif %}
+      {% if page.next %}
+        <a class="next" rel="next" href="{{ page.next.url | relative_url }}"><span class="label">Next</span>{{ page.next.title | escape }}</a>
+      {% endif %}
     </nav>
   {% endif %}
 </article>

@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: Categories
+description: Browse posts by category.
 order: 2
 ---
 

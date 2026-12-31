@@ -3,11 +3,21 @@ layout: null
 sitemap: false
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang }}">
+{%- assign feed_posts = site.posts | slice: 0, 10 -%}
+{%- assign latest_update = nil -%}
+{%- for post in feed_posts -%}
+  {%- assign post_update = post.last_modified_at | default: post.date -%}
+  {%- assign post_timestamp = post_update | date: '%s' | plus: 0 -%}
+  {%- if latest_update == nil or post_timestamp > latest_timestamp -%}
+    {%- assign latest_update = post_update -%}
+    {%- assign latest_timestamp = post_timestamp -%}
+  {%- endif -%}
+{%- endfor %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang | xml_escape }}">
   <id>{{ '/' | absolute_url | xml_escape }}</id>
   <title>{{ site.title | xml_escape }}</title>
   <subtitle>{{ site.description | xml_escape }}</subtitle>
-  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <updated>{{ latest_update | default: site.time | date_to_xmlschema }}</updated>
   <author>
     <name>{{ site.social.name | xml_escape }}</name>
     <uri>{{ '/' | absolute_url | xml_escape }}</uri>
@@ -15,13 +25,16 @@ sitemap: false
   <link rel="self" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url | xml_escape }}"/>
   <link rel="alternate" type="text/html" href="{{ '/' | absolute_url | xml_escape }}"/>
   <icon>{{ '/assets/img/favicons/favicon.svg' | absolute_url | xml_escape }}</icon>
-  {% for post in site.posts limit: 10 %}
-    <entry xml:base="{{ post.url | absolute_url | xml_escape }}">
-      <id>{{ post.url | absolute_url | xml_escape }}</id>
-      <link href="{{ post.url | absolute_url | xml_escape }}"/>
+  {% for post in feed_posts %}
+    {% assign post_url = post.url | absolute_url | xml_escape %}
+    {% assign summary = post.description | default: post.subtitle | strip %}
+    <entry xml:base="{{ post_url }}">
+      <id>{{ post_url }}</id>
+      <link rel="alternate" type="text/html" href="{{ post_url }}"/>
       <title>{{ post.title | xml_escape }}</title>
       <published>{{ post.date | date_to_xmlschema }}</published>
       <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+      {% if summary != empty %}<summary type="text">{{ summary | xml_escape }}</summary>{% endif %}
       {% for tag in post.tags %}<category term="{{ tag | xml_escape }}"/>{% endfor %}
       <content type="html">{{ post.content | xml_escape }}</content>
     </entry>
