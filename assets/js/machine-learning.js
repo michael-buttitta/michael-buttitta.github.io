@@ -1578,7 +1578,7 @@
     window.addEventListener('touchcancel', onUp);
 
     var handle = 1;
-    window.exhibitCanvasKeys(canvas, {
+    var keys = window.exhibitCanvasKeys(canvas, {
       hint: 'Left and right choose an end or the whole line. Up and down adjust height. Enter or Space cycles handles. Escape selects the whole line.',
       move: function (dx, dy, fast) {
         handle = clamp(handle + dx, 0, 2);
@@ -1626,7 +1626,12 @@
           yL = sL + (f.yL - sL) * p;
           yR = sR + (f.yR - sR) * p;
           draw();
-          if (p < 1) { animation = requestAnimationFrame(frame); }
+          if (p < 1) {
+            keys.positionCursor();
+            animation = requestAnimationFrame(frame);
+          } else {
+            keys.refresh();
+          }
         })(t0);
       });
     }
@@ -1778,6 +1783,7 @@
           clearInterval(iv);
           running = false;
           show();
+          keys.refresh();
         }
       }, 55);
     }
@@ -1799,7 +1805,7 @@
       draw();
     }
 
-    window.exhibitCanvasKeys(canvas, {
+    var keys = window.exhibitCanvasKeys(canvas, {
       hint: 'Arrows preview a start. Shift takes larger steps. Enter or Space places the ball. Escape returns to the current start.',
       move: function (dx, dy, fast) { candidate = clamp(candidate + (dx - dy) * (fast ? 10 : 1), 1, 99); },
       activate: function () { placeBall(candidate / 100); },

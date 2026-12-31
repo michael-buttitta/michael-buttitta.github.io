@@ -184,19 +184,11 @@
         clearFocus();
         hideTooltip();
       });
-      g.addEventListener('focus', function () {
+      g.addEventListener('focus', function (ev) {
         // A previous pan or zoom may have moved the Tab target off screen.
         if (g.matches(':focus-visible')) {
           revealTopic(t.id);
-          var box = g.getBoundingClientRect();
-          previewTopic({ clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 });
-          if (compact) {
-            // The preview can span most of a phone. Keep it off the focused label.
-            var bounds = svg.getBoundingClientRect();
-            var below = box.bottom - bounds.top + 8;
-            var above = box.top - bounds.top - tooltip.offsetHeight - 8;
-            tooltip.style.top = (below + tooltip.offsetHeight <= bounds.height ? below : Math.max(0, above)) + 'px';
-          }
+          previewTopic(ev);
         } else {
           focusNode(t.id);
         }
@@ -257,7 +249,19 @@
   function showTooltip(ev, html) {
     tooltip.innerHTML = html;
     tooltip.hidden = false;
-    moveTooltip(ev);
+    if (ev.type === 'focus') positionTopicPreview(ev.target);
+    else moveTooltip(ev);
+  }
+
+  function positionTopicPreview(node) {
+    var box = node.getBoundingClientRect();
+    var bounds = svg.getBoundingClientRect();
+    // Leave the focused topic and its label clear, including near the right edge.
+    var left = box.left + box.width / 2 - bounds.left - tooltip.offsetWidth / 2;
+    var below = box.bottom - bounds.top + 8;
+    var above = box.top - bounds.top - tooltip.offsetHeight - 8;
+    tooltip.style.left = Math.max(0, Math.min(left, bounds.width - tooltip.offsetWidth - 10)) + 'px';
+    tooltip.style.top = (below + tooltip.offsetHeight <= bounds.height ? below : Math.max(0, above)) + 'px';
   }
 
   function moveTooltip(ev) {
@@ -389,6 +393,12 @@
     } else {
       // Keep the current topic under the center through rotation or resize.
       zoomAt(VB_W / 2, VB_H / 2, view.k * home.k / previous.k);
+    }
+    // A narrower stage can clip the Tab target without firing another focus event.
+    var focused = svg.querySelector('.tm-node:focus-visible');
+    if (focused) {
+      revealTopic(focused.dataset.id);
+      if (!tooltip.hidden) positionTopicPreview(focused);
     }
   }
 

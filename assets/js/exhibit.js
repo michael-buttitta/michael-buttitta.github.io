@@ -36,17 +36,39 @@ window.exhibitCanvasKeys = (canvas, controls) => {
   canvas.setAttribute('role', 'application');
   canvas.setAttribute('aria-describedby', help.id);
 
-  function refresh() {
+  function positionCursor() {
     if (document.activeElement !== canvas) return;
     const point = controls.point();
     if (!point) return;
     cursor.style.left = point.x + 'px';
     cursor.style.top = point.y + 'px';
+    return true;
+  }
+
+  function refresh() {
+    if (!positionCursor()) return;
     const text = controls.describe();
     if (status.textContent !== text) status.textContent = text;
   }
 
   canvas.addEventListener('focus', refresh);
+  // Pointer edits can keep keyboard focus. Read the new state after the
+  // canvas handlers run, even when they were registered after this helper.
+  wrap.addEventListener('click', refresh);
+  wrap.addEventListener('pointerup', refresh);
+  wrap.addEventListener('pointercancel', refresh);
+  let pendingMove = false;
+  function refreshMove() {
+    if (pendingMove || document.activeElement !== canvas || !canvas.matches(':focus-visible')) return;
+    pendingMove = true;
+    requestAnimationFrame(() => {
+      pendingMove = false;
+      refresh();
+    });
+  }
+  wrap.addEventListener('pointermove', refreshMove);
+  wrap.addEventListener('mousemove', refreshMove);
+  wrap.addEventListener('touchmove', refreshMove, { passive: true });
   canvas.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     const key = event.key;
@@ -69,6 +91,8 @@ window.exhibitCanvasKeys = (canvas, controls) => {
   } else {
     window.addEventListener('resize', refresh);
   }
+  // Animated controls can track the drawing and announce only the final result.
+  return { positionCursor, refresh };
 };
 
 // Keep native hover titles, with just one Tab stop per set of token details.
